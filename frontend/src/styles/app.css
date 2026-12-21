@@ -140,6 +140,10 @@ body {
 .app-frame:has(> .sidebar.hidden) {
   grid-template-columns: minmax(0, 1fr);
 }
+.app-frame:has(> .sidebar.hidden) .shell {
+  margin: 0 auto;
+  max-width: 480px;
+}
 .sidebar {
   position: sticky;
   top: 76px;
