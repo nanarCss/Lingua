@@ -1,0 +1,3629 @@
+{
+  "code": "en",
+  "name": "Anglais",
+  "fullName": "Anglais",
+  "flag": "🇬🇧",
+  "country": "Royaume-Uni",
+  "city": "Londres",
+  "locale": "en-GB",
+  "themeColor": "#3156a3",
+  "enabled": true,
+  "script": "latin",
+  "grammarMode": "conjugation",
+  "pronouns": [
+    "I",
+    "You",
+    "He / she / it",
+    "We",
+    "You",
+    "They"
+  ],
+  "pronounLabels": [
+    "Je",
+    "Tu / vous",
+    "Il / elle",
+    "Nous",
+    "Vous",
+    "Ils / elles"
+  ],
+  "levels": [
+    {
+      "code": "A1",
+      "name": "Premiers pas",
+      "count": 12
+    },
+    {
+      "code": "A2",
+      "name": "Autonomie élémentaire",
+      "count": 14
+    },
+    {
+      "code": "B1",
+      "name": "Intermédiaire",
+      "count": 16
+    },
+    {
+      "code": "B2",
+      "name": "Intermédiaire avancé",
+      "count": 18
+    },
+    {
+      "code": "C1",
+      "name": "Avancé",
+      "count": 20
+    }
+  ],
+  "immersion": {
+    "names": [
+      "Lessons",
+      "Vocabulary",
+      "Exercises",
+      "Conjugation lab",
+      "Listening",
+      "Speaking",
+      "Exam",
+      "Results"
+    ],
+    "back": "Back to modules",
+    "summary": "Contents",
+    "listen": "Listen",
+    "slow": "More slowly",
+    "done": "Finish this section",
+    "verify": "Check",
+    "voice": "Automatic voice",
+    "prep": "Preparation",
+    "help": "French explanations and translation",
+    "read": "Read the sentence and identify the grammatical construction.",
+    "gap": "Complete the sentence with the appropriate form.",
+    "write": "Rephrase the sentence without changing its meaning. Then write an example from your own life.",
+    "oral": "Explain the situation in your own words. Give an example and justify your choice.",
+    "dict": "Listen and write exactly what you hear.",
+    "model": "Example in context",
+    "review": "Compare your answer with the example. Check meaning, agreement and register.",
+    "advanced": "Present a position, an objection and a reasoned conclusion.",
+    "correct": "Correct",
+    "retry": "Check the reference answer",
+    "module": "Module",
+    "secret": "Secret route",
+    "fr": "French translation activities and exam"
+  },
+  "exam": {
+    "steps": [
+      "Vocabulary",
+      "Grammar",
+      "Reading",
+      "Writing",
+      "Listening",
+      "Speaking"
+    ],
+    "step": "Step",
+    "next": "Continue",
+    "prev": "Previous",
+    "finish": "Mark exam",
+    "missing": "Answer every question and confirm marks from 0 to 15.",
+    "write": "Write about the situation: state a position, justify it, address an objection and draw a conclusion.",
+    "speak": "Explain your position, address a counterargument and conclude.",
+    "note": "Confirmed mark /15",
+    "read": "Read and complete the sentence without consulting the translation.",
+    "lex": "Complete the expression in context.",
+    "result": "Result",
+    "manual": "Manual assessment",
+    "ref": "Reference answer",
+    "pending": "Not yet taken",
+    "pass": "Passed",
+    "fail": "Review"
+  },
+  "diagnostic": [],
+  "modules": [
+    {
+      "id": 1,
+      "level": "A1",
+      "title": "Se présenter",
+      "focus": "Identité et présentation",
+      "sentences": [
+        {
+          "fr": "Je suis étudiant.",
+          "target": "I am a student."
+        },
+        {
+          "fr": "Salut, je suis Alex. Ravi de te rencontrer.",
+          "target": "Hi, I'm Alex. Nice to meet you."
+        },
+        {
+          "fr": "Nous sommes étudiants.",
+          "target": "We are students."
+        }
+      ],
+      "nativeContext": "Hi, I'm Alex. Nice to meet you.",
+      "gapWord": "am",
+      "grammarNote": "Be — être : sert à exprimer identité, état et localisation. I am a student = je suis étudiant. On emploie a/an devant une profession au singulier.",
+      "contextNote": "Nice to meet you : formule de rencontre ; I’m = I am.",
+      "pedagogy": {
+        "usage": "Identité, profession et origine : le verbe ne décrit pas nécessairement une qualité permanente.",
+        "forms": [
+          [
+            "be — être · présent",
+            [
+              "am",
+              "are",
+              "is",
+              "are",
+              "are",
+              "are"
+            ]
+          ]
+        ],
+        "note": "Be — être : sert à exprimer identité, état et localisation. I am a student = je suis étudiant. On emploie a/an devant une profession au singulier."
+      }
+    },
+    {
+      "id": 2,
+      "level": "A1",
+      "title": "La famille",
+      "focus": "Possession",
+      "sentences": [
+        {
+          "fr": "J’ai deux frères.",
+          "target": "I have two brothers."
+        },
+        {
+          "fr": "Je suis enfant unique.",
+          "target": "I'm an only child."
+        },
+        {
+          "fr": "Elle a une sœur.",
+          "target": "She has a sister."
+        }
+      ],
+      "nativeContext": "I'm an only child.",
+      "gapWord": "have",
+      "grammarNote": "Have — avoir : exprime notamment une possession. I have a car = j’ai une voiture.\nHave comme auxiliaire : I have eaten = j’ai mangé.\nThere is / there are — il y a : there is a book au singulier, there are two books au pluriel.",
+      "contextNote": "Only child : enfant unique, sans frère ni sœur.",
+      "pedagogy": {
+        "usage": "Possession, âge et sensations : distinguer le verbe lexical de l’auxiliaire qui accompagne un participe passé.",
+        "forms": [
+          [
+            "have — avoir · présent",
+            [
+              "have",
+              "have",
+              "has",
+              "have",
+              "have",
+              "have"
+            ]
+          ]
+        ],
+        "note": "Have — avoir : exprime notamment une possession. I have a car = j’ai une voiture.\nHave comme auxiliaire : I have eaten = j’ai mangé.\nThere is / there are — il y a : there is a book au singulier, there are two books au pluriel."
+      }
+    },
+    {
+      "id": 3,
+      "level": "A1",
+      "title": "La maison",
+      "focus": "Localisation",
+      "sentences": [
+        {
+          "fr": "La clé est sur la table.",
+          "target": "The key is on the table."
+        },
+        {
+          "fr": "La bouilloire est à côté de l’évier.",
+          "target": "The kettle's next to the sink."
+        },
+        {
+          "fr": "Les livres sont dans la chambre.",
+          "target": "The books are in the bedroom."
+        }
+      ],
+      "nativeContext": "The kettle's next to the sink.",
+      "gapWord": "is",
+      "grammarNote": "be : is au singulier, are au pluriel ; on = sur, in = dans.",
+      "contextNote": "Kettle : bouilloire ; kettle’s = kettle is ; next to : à côté de.",
+      "pedagogy": {
+        "usage": "Localisation : identifier ce qui est situé et le lieu ; une préposition introduit généralement ce lieu.",
+        "forms": [
+          [
+            "be — être · présent",
+            [
+              "am",
+              "are",
+              "is",
+              "are",
+              "are",
+              "are"
+            ]
+          ]
+        ],
+        "note": "Be — être : am avec I, is avec he/she/it, are avec you/we/they.\nOn — sur ; in — dans. Le choix dépend de la relation spatiale."
+      }
+    },
+    {
+      "id": 4,
+      "level": "A1",
+      "title": "Les repas",
+      "focus": "Expression des goûts",
+      "sentences": [
+        {
+          "fr": "J’aime le café.",
+          "target": "I like coffee."
+        },
+        {
+          "fr": "On va manger un morceau ?",
+          "target": "Shall we grab a bite?"
+        },
+        {
+          "fr": "Nous aimons les fruits.",
+          "target": "We like fruit."
+        }
+      ],
+      "nativeContext": "Shall we grab a bite?",
+      "gapWord": "like",
+      "grammarNote": "like : apprécier ; love : adorer ou aimer profondément.",
+      "contextNote": "Shall we + infinitif : proposition ; grab a bite : manger un morceau, informel.",
+      "pedagogy": {
+        "usage": "Goûts : distinguer une préférence ordinaire d’un enthousiasme marqué.",
+        "forms": [
+          [
+            "like — aimer, apprécier · présent",
+            [
+              "like",
+              "like",
+              "likes",
+              "like",
+              "like",
+              "like"
+            ]
+          ],
+          [
+            "love — adorer, aimer · présent",
+            [
+              "love",
+              "love",
+              "loves",
+              "love",
+              "love",
+              "love"
+            ]
+          ]
+        ],
+        "note": "like : apprécier ; love : adorer ou aimer profondément."
+      }
+    },
+    {
+      "id": 5,
+      "level": "A1",
+      "title": "Les achats",
+      "focus": "Quantité et prix",
+      "sentences": [
+        {
+          "fr": "Combien coûte ce livre ?",
+          "target": "How much does this book cost?"
+        },
+        {
+          "fr": "Puis-je payer sans contact ?",
+          "target": "Can I pay contactless?"
+        },
+        {
+          "fr": "Je veux acheter deux pommes.",
+          "target": "I want to buy two apples."
+        }
+      ],
+      "nativeContext": "Can I pay contactless?",
+      "gapWord": "cost",
+      "grammarNote": "cost : cost après does, costs dans une affirmation au singulier.",
+      "contextNote": "Contactless : sans contact ; pay contactless est courant au Royaume-Uni.",
+      "pedagogy": {
+        "usage": "Prix : la question demande un montant ; la forme verbale dépend de la construction et du sujet.",
+        "forms": [
+          [
+            "cost — coûter · présent",
+            [
+              "cost",
+              "cost",
+              "costs",
+              "cost",
+              "cost",
+              "cost"
+            ]
+          ]
+        ],
+        "note": "cost : cost après does, costs dans une affirmation au singulier."
+      }
+    },
+    {
+      "id": 6,
+      "level": "A1",
+      "title": "La ville",
+      "focus": "Direction et déplacement",
+      "sentences": [
+        {
+          "fr": "Je vais à la gare.",
+          "target": "I am going to the station."
+        },
+        {
+          "fr": "Descendez au prochain arrêt.",
+          "target": "Get off at the next stop."
+        },
+        {
+          "fr": "Nous allons au musée.",
+          "target": "We are going to the museum."
+        }
+      ],
+      "nativeContext": "Get off at the next stop.",
+      "gapWord": "going",
+      "grammarNote": "be going to + lieu indique un déplacement ; avec un infinitif, une intention.",
+      "contextNote": "Get off : descendre d’un transport ; stop : arrêt.",
+      "pedagogy": {
+        "usage": "Déplacement : distinguer la destination d’une intention future.",
+        "forms": [
+          [
+            "be — être · présent",
+            [
+              "am",
+              "are",
+              "is",
+              "are",
+              "are",
+              "are"
+            ]
+          ]
+        ],
+        "note": "be going to + lieu indique un déplacement ; avec un infinitif, une intention."
+      }
+    },
+    {
+      "id": 7,
+      "level": "A1",
+      "title": "La journée",
+      "focus": "Présent et habitudes",
+      "sentences": [
+        {
+          "fr": "Je travaille le matin.",
+          "target": "I work in the morning."
+        },
+        {
+          "fr": "Je me lève à six heures et demie.",
+          "target": "I get up at half past six."
+        },
+        {
+          "fr": "Elle étudie le soir.",
+          "target": "She studies in the evening."
+        }
+      ],
+      "nativeContext": "I get up at half past six.",
+      "gapWord": "work",
+      "grammarNote": "Présent simple : work ; works avec he/she/it.",
+      "contextNote": "Get up : se lever ; half past six : six heures et demie.",
+      "pedagogy": {
+        "usage": "Routine : le présent exprime ici une habitude, non une action forcément en cours.",
+        "forms": [
+          [
+            "work — travailler · présent",
+            [
+              "work",
+              "work",
+              "works",
+              "work",
+              "work",
+              "work"
+            ]
+          ]
+        ],
+        "note": "Présent simple : work ; works avec he/she/it."
+      }
+    },
+    {
+      "id": 8,
+      "level": "A1",
+      "title": "Le temps",
+      "focus": "Heures et rendez-vous",
+      "sentences": [
+        {
+          "fr": "Le cours commence à neuf heures.",
+          "target": "The class starts at nine."
+        },
+        {
+          "fr": "Il est huit heures moins le quart.",
+          "target": "It's a quarter to eight."
+        },
+        {
+          "fr": "La réunion finit à midi.",
+          "target": "The meeting ends at noon."
+        }
+      ],
+      "nativeContext": "It's a quarter to eight.",
+      "gapWord": "starts",
+      "grammarNote": "start et end : starts/ends à la troisième personne ; at pour l’heure.",
+      "contextNote": "A quarter to eight : huit heures moins le quart.",
+      "pedagogy": {
+        "usage": "Horaires : distinguer l’heure précise de la durée.",
+        "forms": [
+          [
+            "start — commencer · présent",
+            [
+              "start",
+              "start",
+              "starts",
+              "start",
+              "start",
+              "start"
+            ]
+          ],
+          [
+            "end — terminer · présent",
+            [
+              "end",
+              "end",
+              "ends",
+              "end",
+              "end",
+              "end"
+            ]
+          ]
+        ],
+        "note": "start et end : starts/ends à la troisième personne ; at pour l’heure."
+      }
+    },
+    {
+      "id": 9,
+      "level": "A1",
+      "title": "Le travail",
+      "focus": "Présent et profession",
+      "sentences": [
+        {
+          "fr": "Je travaille dans une entreprise.",
+          "target": "I work for a company."
+        },
+        {
+          "fr": "Je travaille au service clientèle.",
+          "target": "I work in customer support."
+        },
+        {
+          "fr": "Nous travaillons en équipe.",
+          "target": "We work as a team."
+        }
+      ],
+      "nativeContext": "I work in customer support.",
+      "gapWord": "work",
+      "grammarNote": "work for : employeur ; work in : secteur ou lieu ; work as : métier.",
+      "contextNote": "Customer support : assistance client ; work in : travailler dans un domaine.",
+      "pedagogy": {
+        "usage": "Travail : distinguer l’employeur, le secteur et la fonction exercée.",
+        "forms": [
+          [
+            "work — travailler · présent",
+            [
+              "work",
+              "work",
+              "works",
+              "work",
+              "work",
+              "work"
+            ]
+          ]
+        ],
+        "note": "work for : employeur ; work in : secteur ou lieu ; work as : métier."
+      }
+    },
+    {
+      "id": 10,
+      "level": "A1",
+      "title": "Le budget",
+      "focus": "Nombres et dépenses",
+      "sentences": [
+        {
+          "fr": "Je dépense vingt euros par jour.",
+          "target": "I spend twenty euros a day."
+        },
+        {
+          "fr": "J’ai un budget serré.",
+          "target": "I'm on a tight budget."
+        },
+        {
+          "fr": "Nous économisons cinquante euros.",
+          "target": "We save fifty euros."
+        }
+      ],
+      "nativeContext": "I'm on a tight budget.",
+      "gapWord": "spend",
+      "grammarNote": "spend : dépenser ; save : économiser ; a day = par jour.",
+      "contextNote": "On a tight budget : avec un budget serré.",
+      "pedagogy": {
+        "usage": "Budget : distinguer l’argent dépensé de l’argent mis de côté.",
+        "forms": [
+          [
+            "spend — dépenser · présent",
+            [
+              "spend",
+              "spend",
+              "spends",
+              "spend",
+              "spend",
+              "spend"
+            ]
+          ],
+          [
+            "save — économiser · présent",
+            [
+              "save",
+              "save",
+              "saves",
+              "save",
+              "save",
+              "save"
+            ]
+          ]
+        ],
+        "note": "spend : dépenser ; save : économiser ; a day = par jour."
+      }
+    },
+    {
+      "id": 11,
+      "level": "A1",
+      "title": "Les loisirs",
+      "focus": "Verbes de préférence",
+      "sentences": [
+        {
+          "fr": "Je préfère lire le soir.",
+          "target": "I prefer reading in the evening."
+        },
+        {
+          "fr": "J’adore la musique en live.",
+          "target": "I'm really into live music."
+        },
+        {
+          "fr": "Je travaille le matin.",
+          "target": "I work in the morning."
+        }
+      ],
+      "nativeContext": "I'm really into live music.",
+      "gapWord": "prefer",
+      "grammarNote": "prefer + nom, infinitif ou forme en -ing ; like exprime un goût sans comparaison.",
+      "contextNote": "Be into : aimer beaucoup, informel ; live music : musique en concert.",
+      "pedagogy": {
+        "usage": "Préférence : préciser l’activité ou l’objet préféré.",
+        "forms": [
+          [
+            "like — aimer, apprécier · présent",
+            [
+              "like",
+              "like",
+              "likes",
+              "like",
+              "like",
+              "like"
+            ]
+          ],
+          [
+            "prefer — préférer · présent",
+            [
+              "prefer",
+              "prefer",
+              "prefers",
+              "prefer",
+              "prefer",
+              "prefer"
+            ]
+          ]
+        ],
+        "note": "prefer + nom, infinitif ou forme en -ing ; like exprime un goût sans comparaison."
+      }
+    },
+    {
+      "id": 12,
+      "level": "A1",
+      "title": "La météo",
+      "focus": "Expressions impersonnelles",
+      "sentences": [
+        {
+          "fr": "Il pleut depuis ce matin.",
+          "target": "It has been raining since this morning."
+        },
+        {
+          "fr": "Il pleut à verse dehors.",
+          "target": "It's pouring outside."
+        },
+        {
+          "fr": "Je préfère lire le soir.",
+          "target": "I prefer reading in the evening."
+        }
+      ],
+      "nativeContext": "It's pouring outside.",
+      "gapWord": "raining",
+      "grammarNote": "has been + -ing : action commencée dans le passé et encore en cours ; since indique le départ.",
+      "contextNote": "Pouring : pleuvoir à verse ; it impersonnel pour la météo.",
+      "pedagogy": {
+        "usage": "Météo : la pluie est un phénomène impersonnel ; le repère temporel précise son début.",
+        "forms": [],
+        "note": "Have/has been + verbe en -ing — present perfect continuous : décrit une activité commencée dans le passé qui continue ou dont les effets sont encore perceptibles. Since indique le point de départ ; for indique la durée."
+      }
+    },
+    {
+      "id": 13,
+      "level": "A2",
+      "title": "Les vacances",
+      "focus": "Futur proche",
+      "sentences": [
+        {
+          "fr": "Nous allons visiter la côte.",
+          "target": "We are going to visit the coast."
+        },
+        {
+          "fr": "Nous sommes en congé pour le jour férié.",
+          "target": "We're off for the bank holiday."
+        },
+        {
+          "fr": "Je préfère lire le soir.",
+          "target": "I prefer reading in the evening."
+        }
+      ],
+      "nativeContext": "We're off for the bank holiday.",
+      "gapWord": "going",
+      "grammarNote": "be going to + infinitif : intention future.",
+      "contextNote": "Be off : être en congé ou partir selon le contexte ; bank holiday : jour férié britannique.",
+      "pedagogy": {
+        "usage": "Projet : l’infinitif désigne l’action envisagée.",
+        "forms": [
+          [
+            "be — être · présent",
+            [
+              "am",
+              "are",
+              "is",
+              "are",
+              "are",
+              "are"
+            ]
+          ]
+        ],
+        "note": "be going to + infinitif : intention future."
+      }
+    },
+    {
+      "id": 14,
+      "level": "A2",
+      "title": "Le restaurant",
+      "focus": "Demandes polies",
+      "sentences": [
+        {
+          "fr": "Je voudrais une table pour deux.",
+          "target": "I would like a table for two."
+        },
+        {
+          "fr": "Pourrions-nous avoir l’addition ?",
+          "target": "Could we have the bill, please?"
+        },
+        {
+          "fr": "Je préfère lire le soir.",
+          "target": "I prefer reading in the evening."
+        }
+      ],
+      "nativeContext": "Could we have the bill, please?",
+      "gapWord": "would",
+      "grammarNote": "would like + nom ou to + infinitif : demande polie ; want est plus direct.",
+      "contextNote": "Could we have : demande polie ; bill : addition au Royaume-Uni, check aux États-Unis.",
+      "pedagogy": {
+        "usage": "Demande polie : la forme atténuée laisse davantage de place à l’interlocuteur.",
+        "forms": [
+          [
+            "would like — souhaiter · demande polie",
+            [
+              "would like",
+              "would like",
+              "would like",
+              "would like",
+              "would like",
+              "would like"
+            ]
+          ]
+        ],
+        "note": "would like + nom ou to + infinitif : demande polie ; want est plus direct."
+      }
+    },
+    {
+      "id": 15,
+      "level": "A2",
+      "title": "Les transports",
+      "focus": "Obligation",
+      "sentences": [
+        {
+          "fr": "Il faut changer de train ici.",
+          "target": "You need to change trains here."
+        },
+        {
+          "fr": "De quel quai part-il ?",
+          "target": "Which platform does it leave from?"
+        },
+        {
+          "fr": "Il pleut depuis ce matin.",
+          "target": "It has been raining since this morning."
+        }
+      ],
+      "nativeContext": "Which platform does it leave from?",
+      "gapWord": "change",
+      "grammarNote": "need to + infinitif : nécessité ; must : obligation forte.",
+      "contextNote": "Platform : quai ; does + sujet + infinitif pour la question.",
+      "pedagogy": {
+        "usage": "Nécessité : distinguer une règle générale d’une obligation personnelle.",
+        "forms": [
+          [
+            "need — avoir besoin · présent",
+            [
+              "need",
+              "need",
+              "needs",
+              "need",
+              "need",
+              "need"
+            ]
+          ]
+        ],
+        "note": "need to + infinitif : nécessité ; must : obligation forte."
+      }
+    },
+    {
+      "id": 16,
+      "level": "A2",
+      "title": "La santé",
+      "focus": "Expression de la douleur",
+      "sentences": [
+        {
+          "fr": "J’ai mal à la tête.",
+          "target": "I have a headache."
+        },
+        {
+          "fr": "Je ne me sens pas très bien.",
+          "target": "I'm feeling under the weather."
+        },
+        {
+          "fr": "Nous allons visiter la côte.",
+          "target": "We are going to visit the coast."
+        }
+      ],
+      "nativeContext": "I'm feeling under the weather.",
+      "gapWord": "have",
+      "grammarNote": "have a headache : avoir mal à la tête ; hurt : faire mal.",
+      "contextNote": "Under the weather : ne pas se sentir bien, informel.",
+      "pedagogy": {
+        "usage": "Santé : exprimer le symptôme sans traduire mot à mot les constructions françaises.",
+        "forms": [
+          [
+            "have — avoir · présent",
+            [
+              "have",
+              "have",
+              "has",
+              "have",
+              "have",
+              "have"
+            ]
+          ],
+          [
+            "hurt — faire mal · présent",
+            [
+              "hurt",
+              "hurt",
+              "hurts",
+              "hurt",
+              "hurt",
+              "hurt"
+            ]
+          ]
+        ],
+        "note": "have a headache : avoir mal à la tête ; hurt : faire mal."
+      }
+    },
+    {
+      "id": 17,
+      "level": "A2",
+      "title": "Les vêtements",
+      "focus": "Comparaison",
+      "sentences": [
+        {
+          "fr": "Cette chemise est moins chère.",
+          "target": "This shirt is cheaper."
+        },
+        {
+          "fr": "Existe-t-il en taille M ?",
+          "target": "Does this come in a medium?"
+        },
+        {
+          "fr": "Je voudrais une table pour deux.",
+          "target": "I would like a table for two."
+        }
+      ],
+      "nativeContext": "Does this come in a medium?",
+      "gapWord": "is",
+      "grammarNote": "cheap → cheaper ; more expensive = plus cher.",
+      "contextNote": "Come in a medium : exister en taille M ; does + infinitif.",
+      "pedagogy": {
+        "usage": "Comparaison : identifier les deux éléments comparés et le critère de comparaison.",
+        "forms": [],
+        "note": "cheap → cheaper ; more expensive = plus cher."
+      }
+    },
+    {
+      "id": 18,
+      "level": "A2",
+      "title": "Les invitations",
+      "focus": "Propositions",
+      "sentences": [
+        {
+          "fr": "Veux-tu venir avec nous ?",
+          "target": "Do you want to come with us?"
+        },
+        {
+          "fr": "Ça te dit de venir ?",
+          "target": "Fancy coming along?"
+        },
+        {
+          "fr": "Il faut changer de train ici.",
+          "target": "You need to change trains here."
+        }
+      ],
+      "nativeContext": "Fancy coming along?",
+      "gapWord": "want",
+      "grammarNote": "would you like to : invitation polie ; do you want to : plus direct.",
+      "contextNote": "Fancy + -ing : avoir envie de, britannique informel ; come along : accompagner.",
+      "pedagogy": {
+        "usage": "Invitation : distinguer la proposition amicale de la demande formelle.",
+        "forms": [
+          [
+            "like — aimer, apprécier · présent",
+            [
+              "like",
+              "like",
+              "likes",
+              "like",
+              "like",
+              "like"
+            ]
+          ],
+          [
+            "want — vouloir · présent",
+            [
+              "want",
+              "want",
+              "wants",
+              "want",
+              "want",
+              "want"
+            ]
+          ]
+        ],
+        "note": "would you like to : invitation polie ; do you want to : plus direct."
+      }
+    },
+    {
+      "id": 19,
+      "level": "A2",
+      "title": "Les souvenirs",
+      "focus": "Passé accompli",
+      "sentences": [
+        {
+          "fr": "Hier, j’ai rencontré un ami.",
+          "target": "Yesterday I met a friend."
+        },
+        {
+          "fr": "J’ai croisé un vieil ami.",
+          "target": "I bumped into an old friend."
+        },
+        {
+          "fr": "J’ai mal à la tête.",
+          "target": "I have a headache."
+        }
+      ],
+      "nativeContext": "I bumped into an old friend.",
+      "gapWord": "met",
+      "grammarNote": "Past simple : meet → met ; yesterday situe une action terminée.",
+      "contextNote": "Bump into : rencontrer par hasard ; old friend : ami de longue date.",
+      "pedagogy": {
+        "usage": "Passé accompli : le repère temporel situe un événement terminé.",
+        "forms": [
+          [
+            "meet — rencontrer · prétérit",
+            [
+              "met",
+              "met",
+              "met",
+              "met",
+              "met",
+              "met"
+            ]
+          ],
+          [
+            "meet — rencontrer · présent",
+            [
+              "meet",
+              "meet",
+              "meets",
+              "meet",
+              "meet",
+              "meet"
+            ]
+          ]
+        ],
+        "note": "Past simple : meet → met ; yesterday situe une action terminée."
+      }
+    },
+    {
+      "id": 20,
+      "level": "A2",
+      "title": "Le logement",
+      "focus": "Description au passé",
+      "sentences": [
+        {
+          "fr": "L’appartement était très lumineux.",
+          "target": "The apartment was very bright."
+        },
+        {
+          "fr": "La taxe locale est-elle comprise dans le loyer ?",
+          "target": "Is council tax included in the rent?"
+        },
+        {
+          "fr": "Cette chemise est moins chère.",
+          "target": "This shirt is cheaper."
+        }
+      ],
+      "nativeContext": "Is council tax included in the rent?",
+      "gapWord": "was",
+      "grammarNote": "was avec I/he/she/it ; were avec you/we/they.",
+      "contextNote": "Council tax : taxe locale britannique ; included in : compris dans.",
+      "pedagogy": {
+        "usage": "Description passée : le verbe situe une caractéristique ou un état dans le passé.",
+        "forms": [
+          [
+            "be — être · prétérit",
+            [
+              "was",
+              "were",
+              "was",
+              "were",
+              "were",
+              "were"
+            ]
+          ]
+        ],
+        "note": "was avec I/he/she/it ; were avec you/we/they."
+      }
+    },
+    {
+      "id": 21,
+      "level": "A2",
+      "title": "Les projets",
+      "focus": "Intention",
+      "sentences": [
+        {
+          "fr": "Je compte déménager en juin.",
+          "target": "I intend to move in June."
+        },
+        {
+          "fr": "J’envisage de partir vivre à l’étranger.",
+          "target": "I'm thinking of moving abroad."
+        },
+        {
+          "fr": "Veux-tu venir avec nous ?",
+          "target": "Do you want to come with us?"
+        }
+      ],
+      "nativeContext": "I'm thinking of moving abroad.",
+      "gapWord": "intend",
+      "grammarNote": "intend to + infinitif : avoir l’intention ; move : déménager.",
+      "contextNote": "Think of + -ing : envisager ; abroad : à l’étranger.",
+      "pedagogy": {
+        "usage": "Intention : le projet n’est pas encore présenté comme réalisé.",
+        "forms": [
+          [
+            "intend — avoir l’intention · présent",
+            [
+              "intend",
+              "intend",
+              "intends",
+              "intend",
+              "intend",
+              "intend"
+            ]
+          ]
+        ],
+        "note": "intend to + infinitif : avoir l’intention ; move : déménager."
+      }
+    },
+    {
+      "id": 22,
+      "level": "A2",
+      "title": "Les démarches",
+      "focus": "Demande indirecte",
+      "sentences": [
+        {
+          "fr": "Pouvez-vous me dire où signer ?",
+          "target": "Could you tell me where to sign?"
+        },
+        {
+          "fr": "Je voudrais prendre rendez-vous.",
+          "target": "I'd like to book an appointment."
+        },
+        {
+          "fr": "Hier, j’ai rencontré un ami.",
+          "target": "Yesterday I met a friend."
+        }
+      ],
+      "nativeContext": "I'd like to book an appointment.",
+      "gapWord": "Could",
+      "grammarNote": "could you : demande polie ; where to sign : où signer.",
+      "contextNote": "I’d like : I would like, demande polie ; book : réserver.",
+      "pedagogy": {
+        "usage": "Question indirecte : la demande porte sur une information intégrée à une autre phrase.",
+        "forms": [
+          [
+            "could — pouvoir · modal",
+            [
+              "could",
+              "could",
+              "could",
+              "could",
+              "could",
+              "could"
+            ]
+          ]
+        ],
+        "note": "could you : demande polie ; where to sign : où signer."
+      }
+    },
+    {
+      "id": 23,
+      "level": "A2",
+      "title": "Les habitudes passées",
+      "focus": "Imparfait et habitudes",
+      "sentences": [
+        {
+          "fr": "Avant, nous prenions le bus.",
+          "target": "We used to take the bus."
+        },
+        {
+          "fr": "Je passais des heures à jouer dehors.",
+          "target": "I would spend hours playing outside."
+        },
+        {
+          "fr": "L’appartement était très lumineux.",
+          "target": "The apartment was very bright."
+        }
+      ],
+      "nativeContext": "I would spend hours playing outside.",
+      "gapWord": "used",
+      "grammarNote": "used to + infinitif : ancienne habitude ; be used to + -ing : être habitué à.",
+      "contextNote": "Would + infinitif : habitude passée dans un récit ; spend time + -ing.",
+      "pedagogy": {
+        "usage": "Habitude passée : l’action était répétée, contrairement à un événement ponctuel.",
+        "forms": [
+          [
+            "take — prendre · habitude passée (used to)",
+            [
+              "used to take",
+              "used to take",
+              "used to take",
+              "used to take",
+              "used to take",
+              "used to take"
+            ]
+          ],
+          [
+            "be — être · présent",
+            [
+              "am",
+              "are",
+              "is",
+              "are",
+              "are",
+              "are"
+            ]
+          ]
+        ],
+        "note": "used to + infinitif : ancienne habitude ; be used to + -ing : être habitué à."
+      }
+    },
+    {
+      "id": 24,
+      "level": "A2",
+      "title": "Les expériences",
+      "focus": "Bilan d’expérience",
+      "sentences": [
+        {
+          "fr": "Je n’ai jamais visité cette région.",
+          "target": "I have never visited this region."
+        },
+        {
+          "fr": "Es-tu déjà allé à Édimbourg ?",
+          "target": "Have you ever been to Edinburgh?"
+        },
+        {
+          "fr": "Je compte déménager en juin.",
+          "target": "I intend to move in June."
+        }
+      ],
+      "nativeContext": "Have you ever been to Edinburgh?",
+      "gapWord": "visited",
+      "grammarNote": "present perfect : have never + participe, bilan sans date passée précise.",
+      "contextNote": "Ever : déjà ; have been to : avoir visité un lieu.",
+      "pedagogy": {
+        "usage": "Expérience : distinguer le bilan d’expérience d’un événement daté.",
+        "forms": [
+          [
+            "have — avoir · présent",
+            [
+              "have",
+              "have",
+              "has",
+              "have",
+              "have",
+              "have"
+            ]
+          ]
+        ],
+        "note": "present perfect : have never + participe, bilan sans date passée précise."
+      }
+    },
+    {
+      "id": 25,
+      "level": "A2",
+      "title": "Les imprévus",
+      "focus": "Cause et conséquence",
+      "sentences": [
+        {
+          "fr": "Le vol a été annulé à cause du brouillard.",
+          "target": "The flight was cancelled because of fog."
+        },
+        {
+          "fr": "Mon train a été annulé.",
+          "target": "My train's been cancelled."
+        },
+        {
+          "fr": "Pouvez-vous me dire où signer ?",
+          "target": "Could you tell me where to sign?"
+        }
+      ],
+      "nativeContext": "My train's been called off.",
+      "gapWord": "cancelled",
+      "grammarNote": "was + participe : voix passive ; because of + nom.",
+      "contextNote": "Train’s been = train has been ; present perfect passif.",
+      "pedagogy": {
+        "usage": "Voix passive : le sujet subit l’action ; l’auteur peut rester non précisé.",
+        "forms": [
+          [
+            "be — être · prétérit",
+            [
+              "was",
+              "were",
+              "was",
+              "were",
+              "were",
+              "were"
+            ]
+          ]
+        ],
+        "note": "was + participe : voix passive ; because of + nom."
+      }
+    },
+    {
+      "id": 26,
+      "level": "A2",
+      "title": "Les conseils",
+      "focus": "Modalité",
+      "sentences": [
+        {
+          "fr": "Tu devrais réserver à l’avance.",
+          "target": "You should book in advance."
+        },
+        {
+          "fr": "Tu devrais peut-être réserver à l’avance.",
+          "target": "You might want to book ahead."
+        },
+        {
+          "fr": "Avant, nous prenions le bus.",
+          "target": "We used to take the bus."
+        }
+      ],
+      "nativeContext": "You might want to book ahead.",
+      "gapWord": "should",
+      "grammarNote": "should + infinitif sans to : conseil ; must : obligation.",
+      "contextNote": "Might want to : conseil atténué ; book ahead : réserver à l’avance.",
+      "pedagogy": {
+        "usage": "Conseil : distinguer une recommandation d’une obligation stricte.",
+        "forms": [
+          [
+            "should — devoir (conseil) · modal",
+            [
+              "should",
+              "should",
+              "should",
+              "should",
+              "should",
+              "should"
+            ]
+          ]
+        ],
+        "note": "should + infinitif sans to : conseil ; must : obligation."
+      }
+    },
+    {
+      "id": 27,
+      "level": "B1",
+      "title": "Les relations",
+      "focus": "Pronoms et réciprocité",
+      "sentences": [
+        {
+          "fr": "Nous nous écrivons chaque semaine.",
+          "target": "We write to each other every week."
+        },
+        {
+          "fr": "Nous nous entendons très bien.",
+          "target": "We get on really well."
+        },
+        {
+          "fr": "Je n’ai jamais visité cette région.",
+          "target": "I have never visited this region."
+        }
+      ],
+      "nativeContext": "We get on really well.",
+      "gapWord": "write",
+      "grammarNote": "each other : réciprocité ; love : aimer ; like : apprécier ou être attiré ; care about : tenir à. Like exprime le goût ou la sympathie ; love exprime l’amour ou un goût très marqué.",
+      "contextNote": "Get on well : bien s’entendre, surtout britannique ; get along aux États-Unis.",
+      "pedagogy": {
+        "usage": "Réciprocité : chaque personne accomplit l’action envers l’autre.",
+        "forms": [
+          [
+            "write — écrire · présent",
+            [
+              "write",
+              "write",
+              "writes",
+              "write",
+              "write",
+              "write"
+            ]
+          ]
+        ],
+        "note": "Each other — l’un l’autre : marque une action réciproque entre plusieurs personnes. We write to each other = Nous nous écrivons. Get on well — bien s’entendre, surtout en anglais britannique."
+      }
+    },
+    {
+      "id": 28,
+      "level": "B1",
+      "title": "Les médias",
+      "focus": "Discours rapporté",
+      "sentences": [
+        {
+          "fr": "Elle a dit que le musée était fermé.",
+          "target": "She said that the museum was closed."
+        },
+        {
+          "fr": "Le rapport affirme que les chiffres étaient erronés.",
+          "target": "The report claims the figures were wrong."
+        },
+        {
+          "fr": "Le vol a été annulé à cause du brouillard.",
+          "target": "The flight was cancelled because of fog."
+        }
+      ],
+      "nativeContext": "The report claims the figures were wrong.",
+      "gapWord": "said",
+      "grammarNote": "said that + proposition ; was peut marquer le recul temporel.",
+      "contextNote": "Claim : affirmer sans garantir la véracité ; figures : chiffres.",
+      "pedagogy": {
+        "usage": "Discours rapporté : restituer les paroles sans les citer directement.",
+        "forms": [
+          [
+            "be — être · prétérit",
+            [
+              "was",
+              "were",
+              "was",
+              "were",
+              "were",
+              "were"
+            ]
+          ]
+        ],
+        "note": "said that + proposition ; was peut marquer le recul temporel."
+      }
+    },
+    {
+      "id": 29,
+      "level": "B1",
+      "title": "Les études",
+      "focus": "But",
+      "sentences": [
+        {
+          "fr": "J’étudie pour améliorer mes compétences.",
+          "target": "I study to improve my skills."
+        },
+        {
+          "fr": "Je prépare une qualification.",
+          "target": "I'm working towards a qualification."
+        },
+        {
+          "fr": "Tu devrais réserver à l’avance.",
+          "target": "You should book in advance."
+        }
+      ],
+      "nativeContext": "I'm working towards a qualification.",
+      "gapWord": "study",
+      "grammarNote": "to + infinitif : but ; so that + proposition.",
+      "contextNote": "Work towards : travailler en vue de ; qualification : diplôme ou certification.",
+      "pedagogy": {
+        "usage": "But : la construction indique le résultat recherché, pas la cause.",
+        "forms": [],
+        "note": "to + infinitif : but ; so that + proposition."
+      }
+    },
+    {
+      "id": 30,
+      "level": "B1",
+      "title": "Les services",
+      "focus": "Condition",
+      "sentences": [
+        {
+          "fr": "Si tu as besoin d’aide, appelle-moi.",
+          "target": "If you need help, call me."
+        },
+        {
+          "fr": "Fais-moi signe si tu as besoin de quelque chose.",
+          "target": "Give me a shout if you need anything."
+        },
+        {
+          "fr": "Nous nous écrivons chaque semaine.",
+          "target": "We write to each other every week."
+        }
+      ],
+      "nativeContext": "Give me a shout if you need anything.",
+      "gapWord": "need",
+      "grammarNote": "if + présent pour une condition réelle ; impératif : call me.",
+      "contextNote": "Give me a shout : fais-moi signe, informel.",
+      "pedagogy": {
+        "usage": "Condition : la réalisation de l’action dépend d’une circonstance.",
+        "forms": [],
+        "note": "if + présent pour une condition réelle ; impératif : call me."
+      }
+    },
+    {
+      "id": 31,
+      "level": "B1",
+      "title": "La culture",
+      "focus": "Relatives",
+      "sentences": [
+        {
+          "fr": "C’est un film qui raconte une histoire vraie.",
+          "target": "It is a film that tells a true story."
+        },
+        {
+          "fr": "Cela vaut vraiment le détour.",
+          "target": "It's well worth a visit."
+        },
+        {
+          "fr": "Elle a dit que le musée était fermé.",
+          "target": "She said that the museum was closed."
+        }
+      ],
+      "nativeContext": "It's well worth a visit.",
+      "gapWord": "tells",
+      "grammarNote": "that ou which pour une chose ; who pour une personne.",
+      "contextNote": "Worth + nom ou -ing : valoir la peine ; well intensifie.",
+      "pedagogy": {
+        "usage": "Relative : la proposition apporte une information sur un nom.",
+        "forms": [],
+        "note": "that ou which pour une chose ; who pour une personne."
+      }
+    },
+    {
+      "id": 32,
+      "level": "B1",
+      "title": "Les réunions",
+      "focus": "Organisation temporelle",
+      "sentences": [
+        {
+          "fr": "Nous commencerons dès que tout le monde sera arrivé.",
+          "target": "We will start as soon as everyone has arrived."
+        },
+        {
+          "fr": "Faisons le point la semaine prochaine.",
+          "target": "Let's touch base next week."
+        },
+        {
+          "fr": "J’étudie pour améliorer mon niveau.",
+          "target": "I study to improve my level."
+        }
+      ],
+      "nativeContext": "Let's touch base next week.",
+      "gapWord": "arrived",
+      "grammarNote": "as soon as + présent ou present perfect, pas will dans la subordonnée temporelle.",
+      "contextNote": "Touch base : reprendre contact brièvement, professionnel informel.",
+      "pedagogy": {
+        "usage": "Temps futur : l’action principale dépend du moment où une autre action se réalise.",
+        "forms": [
+          [
+            "start — commencer · futur (proposition principale)",
+            [
+              "will start",
+              "will start",
+              "will start",
+              "will start",
+              "will start",
+              "will start"
+            ]
+          ]
+        ],
+        "note": "As soon as — dès que : pour parler du futur, on utilise généralement le présent ou le present perfect dans la subordonnée. As soon as they arrive, we will start = Dès leur arrivée, nous commencerons."
+      }
+    },
+    {
+      "id": 33,
+      "level": "B1",
+      "title": "Le recrutement",
+      "focus": "Expérience professionnelle",
+      "sentences": [
+        {
+          "fr": "J’ai travaillé pendant trois ans dans ce secteur.",
+          "target": "I worked in this sector for three years."
+        },
+        {
+          "fr": "Je travaille dans ce domaine depuis trois ans.",
+          "target": "I've been in this field for three years."
+        },
+        {
+          "fr": "Si tu as besoin d’aide, appelle-moi.",
+          "target": "If you need help, call me."
+        }
+      ],
+      "nativeContext": "I've been in this field for three years.",
+      "gapWord": "worked",
+      "grammarNote": "past simple + for : durée terminée ; present perfect si elle continue.",
+      "contextNote": "Have been + durée avec for : situation toujours en cours ; field : domaine.",
+      "pedagogy": {
+        "usage": "Durée : vérifier si la période est terminée ou se poursuit.",
+        "forms": [
+          [
+            "work — travailler · prétérit",
+            [
+              "worked",
+              "worked",
+              "worked",
+              "worked",
+              "worked",
+              "worked"
+            ]
+          ]
+        ],
+        "note": "past simple + for : durée terminée ; present perfect si elle continue."
+      }
+    },
+    {
+      "id": 34,
+      "level": "B1",
+      "title": "Les responsabilités",
+      "focus": "Obligation passée",
+      "sentences": [
+        {
+          "fr": "Nous avons dû modifier le calendrier.",
+          "target": "We had to change the schedule."
+        },
+        {
+          "fr": "Je suis chargé du suivi des livraisons.",
+          "target": "I'm responsible for following up on deliveries."
+        },
+        {
+          "fr": "C’est un film qui raconte une histoire vraie.",
+          "target": "It is a film that tells a true story."
+        }
+      ],
+      "nativeContext": "I'm responsible for following up on deliveries.",
+      "gapWord": "had",
+      "grammarNote": "had to : obligation passée ; must n’a pas de forme passée propre.",
+      "contextNote": "Responsible for + -ing : chargé de ; follow up on : assurer le suivi.",
+      "pedagogy": {
+        "usage": "Obligation passée : la nécessité est située dans le passé.",
+        "forms": [
+          [
+            "have to — devoir · passé",
+            [
+              "had to",
+              "had to",
+              "had to",
+              "had to",
+              "had to",
+              "had to"
+            ]
+          ]
+        ],
+        "note": "had to : obligation passée ; must n’a pas de forme passée propre."
+      }
+    },
+    {
+      "id": 35,
+      "level": "B1",
+      "title": "Les objectifs",
+      "focus": "Subordination de but",
+      "sentences": [
+        {
+          "fr": "Il faut un plan pour que chacun puisse avancer.",
+          "target": "We need a plan so that everyone can make progress."
+        },
+        {
+          "fr": "Nous visons à réduire les délais de traitement.",
+          "target": "We're aiming to cut turnaround times."
+        },
+        {
+          "fr": "Nous commencerons dès que tout le monde sera arrivé.",
+          "target": "We will start as soon as everyone has arrived."
+        }
+      ],
+      "nativeContext": "We're aiming to cut turnaround times.",
+      "gapWord": "can",
+      "grammarNote": "so that + sujet + can : expression du but.",
+      "contextNote": "Aim to : viser à ; turnaround time : délai de traitement.",
+      "pedagogy": {
+        "usage": "But : distinguer le sujet de l’action principale et celui du résultat recherché.",
+        "forms": [
+          [
+            "can — pouvoir · modal",
+            [
+              "can",
+              "can",
+              "can",
+              "can",
+              "can",
+              "can"
+            ]
+          ]
+        ],
+        "note": "so that + sujet + can : expression du but."
+      }
+    },
+    {
+      "id": 36,
+      "level": "B1",
+      "title": "Les clients",
+      "focus": "Demandes et attentes",
+      "sentences": [
+        {
+          "fr": "Le client souhaite que nous répondions rapidement.",
+          "target": "The client wants us to respond quickly."
+        },
+        {
+          "fr": "Le client nous a demandé de lui répondre.",
+          "target": "The client asked us to get back to them."
+        },
+        {
+          "fr": "J’ai travaillé pendant trois ans dans ce secteur.",
+          "target": "I worked in this sector for three years."
+        }
+      ],
+      "nativeContext": "The client asked us to get back to them.",
+      "gapWord": "respond",
+      "grammarNote": "want + personne + to + infinitif.",
+      "contextNote": "Ask someone to : demander à quelqu’un de ; get back to : répondre ultérieurement.",
+      "pedagogy": {
+        "usage": "Volonté : distinguer la personne qui formule le souhait de celle qui doit agir.",
+        "forms": [
+          [
+            "want — vouloir · présent",
+            [
+              "want",
+              "want",
+              "wants",
+              "want",
+              "want",
+              "want"
+            ]
+          ]
+        ],
+        "note": "want + personne + to + infinitif."
+      }
+    },
+    {
+      "id": 37,
+      "level": "B1",
+      "title": "Les délais",
+      "focus": "Concession",
+      "sentences": [
+        {
+          "fr": "Même si le délai est court, nous pouvons réussir.",
+          "target": "Even if the deadline is tight, we can succeed."
+        },
+        {
+          "fr": "Nous pouvons respecter le délai si rien ne prend de retard.",
+          "target": "We can make the deadline provided nothing slips."
+        },
+        {
+          "fr": "Nous avons dû modifier le calendrier.",
+          "target": "We had to change the schedule."
+        }
+      ],
+      "nativeContext": "We can make the deadline provided nothing slips.",
+      "gapWord": "is",
+      "grammarNote": "even if : hypothèse ; even though : fait reconnu.",
+      "contextNote": "Make the deadline : respecter l’échéance ; provided : à condition que ; slip : prendre du retard.",
+      "pedagogy": {
+        "usage": "Concession : un obstacle est reconnu sans empêcher la conclusion.",
+        "forms": [
+          [
+            "can — pouvoir · modal",
+            [
+              "can",
+              "can",
+              "can",
+              "can",
+              "can",
+              "can"
+            ]
+          ]
+        ],
+        "note": "Even if — même si : introduit une éventualité, sans affirmer qu’elle est réelle.\nEven though — bien que, même si : introduit généralement un fait reconnu."
+      }
+    },
+    {
+      "id": 38,
+      "level": "B1",
+      "title": "Les décisions",
+      "focus": "Hypothèse",
+      "sentences": [
+        {
+          "fr": "Si j’avais plus de temps, je vérifierais les données.",
+          "target": "If I had more time, I would check the data."
+        },
+        {
+          "fr": "Si nous l’avions su, nous aurions agi plus tôt.",
+          "target": "Had we known, we'd have acted sooner."
+        },
+        {
+          "fr": "Il faut un plan pour que chacun puisse avancer.",
+          "target": "We need a plan so that everyone can make progress."
+        }
+      ],
+      "nativeContext": "Had we known, we'd have acted sooner.",
+      "gapWord": "had",
+      "grammarNote": "if + past simple, would + infinitif : hypothèse.",
+      "contextNote": "Had we known : inversion conditionnelle de if we had known ; would have + participe passé.",
+      "pedagogy": {
+        "usage": "Hypothèse : la conséquence est envisagée, non affirmée comme réelle.",
+        "forms": [
+          [
+            "check — vérifier · conditionnel",
+            [
+              "would check",
+              "would check",
+              "would check",
+              "would check",
+              "would check",
+              "would check"
+            ]
+          ]
+        ],
+        "note": "if + past simple, would + infinitif : hypothèse.\nHad we known = If we had known : inversion conditionnelle soutenue pour une hypothèse passée ; we would have acted = nous aurions agi."
+      }
+    },
+    {
+      "id": 39,
+      "level": "B1",
+      "title": "Les revenus",
+      "focus": "Quantification",
+      "sentences": [
+        {
+          "fr": "Le chiffre d’affaires a augmenté de dix pour cent.",
+          "target": "Revenue increased by ten per cent."
+        },
+        {
+          "fr": "Le chiffre d’affaires a dépassé les prévisions.",
+          "target": "Revenue came in ahead of forecast."
+        },
+        {
+          "fr": "Le client souhaite que nous répondions rapidement.",
+          "target": "The client wants us to respond quickly."
+        }
+      ],
+      "nativeContext": "Revenue came in ahead of forecast.",
+      "gapWord": "increased",
+      "grammarNote": "increase by : variation ; increase to : valeur finale.",
+      "contextNote": "Come in ahead of forecast : dépasser les prévisions ; revenue : chiffre d’affaires.",
+      "pedagogy": {
+        "usage": "Variation : distinguer le montant de la hausse de la valeur finale.",
+        "forms": [
+          [
+            "increase — augmenter · prétérit",
+            [
+              "increased",
+              "increased",
+              "increased",
+              "increased",
+              "increased",
+              "increased"
+            ]
+          ]
+        ],
+        "note": "increase by : variation ; increase to : valeur finale."
+      }
+    },
+    {
+      "id": 40,
+      "level": "B1",
+      "title": "Les coûts",
+      "focus": "Comparaison et évolution",
+      "sentences": [
+        {
+          "fr": "Les coûts progressent plus vite que les ventes.",
+          "target": "Costs are rising faster than sales."
+        },
+        {
+          "fr": "Les frais généraux grignotent nos marges.",
+          "target": "Overheads are eating into our margins."
+        },
+        {
+          "fr": "Même si le délai est court, nous pouvons réussir.",
+          "target": "Even if the deadline is tight, we can succeed."
+        }
+      ],
+      "nativeContext": "Overheads are eating into our margins.",
+      "gapWord": "rising",
+      "grammarNote": "faster than : comparaison ; rising : évolution en cours.",
+      "contextNote": "Overheads : frais généraux ; eat into : réduire progressivement ; margins : marges.",
+      "pedagogy": {
+        "usage": "Comparaison économique : comparer le rythme de variation, non seulement les montants.",
+        "forms": [
+          [
+            "be — être · présent",
+            [
+              "am",
+              "are",
+              "is",
+              "are",
+              "are",
+              "are"
+            ]
+          ]
+        ],
+        "note": "faster than : comparaison ; rising : évolution en cours."
+      }
+    },
+    {
+      "id": 41,
+      "level": "B1",
+      "title": "Le marché",
+      "focus": "Cause",
+      "sentences": [
+        {
+          "fr": "La demande baisse lorsque les prix augmentent.",
+          "target": "Demand falls when prices rise."
+        },
+        {
+          "fr": "La demande a fortement repris.",
+          "target": "Demand has picked up sharply."
+        },
+        {
+          "fr": "Si j’avais plus de temps, je vérifierais les données.",
+          "target": "If I had more time, I would check the data."
+        }
+      ],
+      "nativeContext": "Demand has picked up sharply.",
+      "gapWord": "falls",
+      "grammarNote": "when + présent : relation habituelle ; fall et rise sont intransitifs.",
+      "contextNote": "Pick up : reprendre ou augmenter ; sharply : fortement.",
+      "pedagogy": {
+        "usage": "Relation économique : la phrase décrit une tendance, pas une loi universelle.",
+        "forms": [
+          [
+            "fall — baisser · présent",
+            [
+              "fall",
+              "fall",
+              "falls",
+              "fall",
+              "fall",
+              "fall"
+            ]
+          ],
+          [
+            "rise — augmenter · présent",
+            [
+              "rise",
+              "rise",
+              "rises",
+              "rise",
+              "rise",
+              "rise"
+            ]
+          ]
+        ],
+        "note": "when + présent : relation habituelle ; fall et rise sont intransitifs."
+      }
+    },
+    {
+      "id": 42,
+      "level": "B1",
+      "title": "L’inflation",
+      "focus": "Définition et conséquence",
+      "sentences": [
+        {
+          "fr": "L’inflation réduit le pouvoir d’achat.",
+          "target": "Inflation reduces purchasing power."
+        },
+        {
+          "fr": "L’inflation comprime les budgets des ménages.",
+          "target": "Inflation is squeezing household budgets."
+        },
+        {
+          "fr": "Le chiffre d’affaires a augmenté de dix pour cent.",
+          "target": "Revenue increased by ten per cent."
+        }
+      ],
+      "nativeContext": "Inflation is squeezing household budgets.",
+      "gapWord": "reduces",
+      "grammarNote": "reduce + objet ; purchasing power : pouvoir d’achat.",
+      "contextNote": "Squeeze : comprimer ; household budgets : budgets des ménages.",
+      "pedagogy": {
+        "usage": "Pouvoir d’achat : quantité de biens et services accessible avec un revenu donné.",
+        "forms": [
+          [
+            "reduce — réduire · présent",
+            [
+              "reduce",
+              "reduce",
+              "reduces",
+              "reduce",
+              "reduce",
+              "reduce"
+            ]
+          ]
+        ],
+        "note": "reduce + objet ; purchasing power : pouvoir d’achat."
+      }
+    },
+    {
+      "id": 43,
+      "level": "B2",
+      "title": "L’épargne",
+      "focus": "Objectif financier",
+      "sentences": [
+        {
+          "fr": "Nous mettons de l’argent de côté pour les imprévus.",
+          "target": "We set money aside for unexpected expenses."
+        },
+        {
+          "fr": "Il vaut la peine de constituer une épargne de précaution.",
+          "target": "It's worth building a rainy-day fund."
+        },
+        {
+          "fr": "Les coûts progressent plus vite que les ventes.",
+          "target": "Costs are rising faster than sales."
+        }
+      ],
+      "nativeContext": "It's worth building a rainy-day fund.",
+      "gapWord": "set",
+      "grammarNote": "set aside : mettre de côté ; save : économiser.",
+      "contextNote": "Rainy-day fund : épargne de précaution, expression imagée.",
+      "pedagogy": {
+        "usage": "Épargne : argent mis de côté pour une dépense future ou un imprévu.",
+        "forms": [
+          [
+            "save — économiser · présent",
+            [
+              "save",
+              "save",
+              "saves",
+              "save",
+              "save",
+              "save"
+            ]
+          ]
+        ],
+        "note": "set aside : mettre de côté ; save : économiser."
+      }
+    },
+    {
+      "id": 44,
+      "level": "B2",
+      "title": "Le crédit",
+      "focus": "Condition et coût",
+      "sentences": [
+        {
+          "fr": "Le coût du crédit dépend du taux d’intérêt.",
+          "target": "The cost of credit depends on the interest rate."
+        },
+        {
+          "fr": "Vérifiez le taux annuel effectif global, pas seulement la mensualité.",
+          "target": "Check the APR, not just the monthly repayment."
+        },
+        {
+          "fr": "La demande baisse lorsque les prix augmentent.",
+          "target": "Demand falls when prices rise."
+        }
+      ],
+      "nativeContext": "Check the APR, not just the monthly repayment.",
+      "gapWord": "depends",
+      "grammarNote": "depend on : dépendre de ; interest rate : taux d’intérêt.",
+      "contextNote": "APR : taux annuel effectif du crédit selon les règles locales ; repayment : remboursement.",
+      "pedagogy": {
+        "usage": "Crédit : distinguer le taux d’intérêt du coût total du financement.",
+        "forms": [
+          [
+            "depend — dépendre · présent",
+            [
+              "depend",
+              "depend",
+              "depends",
+              "depend",
+              "depend",
+              "depend"
+            ]
+          ]
+        ],
+        "note": "depend on : dépendre de ; interest rate : taux d’intérêt."
+      }
+    },
+    {
+      "id": 45,
+      "level": "B2",
+      "title": "La rentabilité",
+      "focus": "Opposition",
+      "sentences": [
+        {
+          "fr": "Une hausse du chiffre d’affaires ne garantit pas un bénéfice.",
+          "target": "An increase in revenue does not guarantee a profit."
+        },
+        {
+          "fr": "L’entreprise n’a pas encore atteint le seuil de rentabilité.",
+          "target": "The business has yet to break even."
+        },
+        {
+          "fr": "L’inflation réduit le pouvoir d’achat.",
+          "target": "Inflation reduces purchasing power."
+        }
+      ],
+      "nativeContext": "The business has yet to break even.",
+      "gapWord": "guarantee",
+      "grammarNote": "revenue : chiffre d’affaires ; profit : bénéfice.",
+      "contextNote": "Have yet to : ne pas avoir encore ; break even : atteindre le seuil de rentabilité.",
+      "pedagogy": {
+        "usage": "Rentabilité : le chiffre d’affaires ne tient pas compte de toutes les charges.",
+        "forms": [],
+        "note": "revenue : chiffre d’affaires ; profit : bénéfice."
+      }
+    },
+    {
+      "id": 46,
+      "level": "B2",
+      "title": "Le bilan",
+      "focus": "Voix passive",
+      "sentences": [
+        {
+          "fr": "Les actifs sont financés par des dettes et des capitaux propres.",
+          "target": "Assets are financed by debt and equity."
+        },
+        {
+          "fr": "Le passif courant dépasse l’actif courant.",
+          "target": "Current liabilities exceed current assets."
+        },
+        {
+          "fr": "Nous mettons de l’argent de côté pour les imprévus.",
+          "target": "We set money aside for unexpected expenses."
+        }
+      ],
+      "nativeContext": "Current liabilities exceed current assets.",
+      "gapWord": "financed",
+      "grammarNote": "be + participe : passive ; equity : capitaux propres.",
+      "contextNote": "Current liabilities : passifs courants ; current assets : actifs courants.",
+      "pedagogy": {
+        "usage": "Bilan : les actifs sont financés par des dettes et des capitaux propres.",
+        "forms": [
+          [
+            "be — être · présent",
+            [
+              "am",
+              "are",
+              "is",
+              "are",
+              "are",
+              "are"
+            ]
+          ]
+        ],
+        "note": "be + participe : passive ; equity : capitaux propres."
+      }
+    },
+    {
+      "id": 47,
+      "level": "B2",
+      "title": "La trésorerie",
+      "focus": "Contraste",
+      "sentences": [
+        {
+          "fr": "Une entreprise rentable peut manquer de liquidités.",
+          "target": "A profitable company can run out of cash."
+        },
+        {
+          "fr": "Les retards de paiement ont mis la trésorerie sous pression.",
+          "target": "Late payments have put cash flow under strain."
+        },
+        {
+          "fr": "Le coût du crédit dépend du taux d’intérêt.",
+          "target": "The cost of credit depends on the interest rate."
+        }
+      ],
+      "nativeContext": "Late payments have put cash flow under strain.",
+      "gapWord": "run",
+      "grammarNote": "run out of : manquer de ; cash : trésorerie.",
+      "contextNote": "Put under strain : mettre sous tension ; cash flow : flux de trésorerie.",
+      "pedagogy": {
+        "usage": "Trésorerie : un bénéfice comptable ne garantit pas des liquidités disponibles.",
+        "forms": [
+          [
+            "can — pouvoir · modal",
+            [
+              "can",
+              "can",
+              "can",
+              "can",
+              "can",
+              "can"
+            ]
+          ]
+        ],
+        "note": "run out of : manquer de ; cash : trésorerie."
+      }
+    },
+    {
+      "id": 48,
+      "level": "B2",
+      "title": "Les investissements",
+      "focus": "Hypothèse et risque",
+      "sentences": [
+        {
+          "fr": "Si les rendements diminuent, le risque de perte augmente.",
+          "target": "If returns decline, the risk of loss increases."
+        },
+        {
+          "fr": "Les performances passées ne garantissent pas les rendements futurs.",
+          "target": "Past performance is no guarantee of future returns."
+        },
+        {
+          "fr": "Une hausse du chiffre d’affaires ne garantit pas un bénéfice.",
+          "target": "An increase in revenue does not guarantee a profit."
+        }
+      ],
+      "nativeContext": "Past performance is no guarantee of future returns.",
+      "gapWord": "decline",
+      "grammarNote": "if + présent : condition générale ; return : rendement.",
+      "contextNote": "Returns : rendements ; past performance : performance passée.",
+      "pedagogy": {
+        "usage": "Risque : le rendement attendu ne constitue pas une garantie.",
+        "forms": [],
+        "note": "if + présent : condition générale ; return : rendement."
+      }
+    },
+    {
+      "id": 49,
+      "level": "B2",
+      "title": "La concurrence",
+      "focus": "Comparaison stratégique",
+      "sentences": [
+        {
+          "fr": "Notre offre se distingue par sa qualité.",
+          "target": "Our offering stands out for its quality."
+        },
+        {
+          "fr": "Notre avantage réside dans le service après-vente.",
+          "target": "Our edge lies in after-sales support."
+        },
+        {
+          "fr": "Les actifs sont financés par des dettes et des capitaux propres.",
+          "target": "Assets are financed by debt and equity."
+        }
+      ],
+      "nativeContext": "Our edge lies in after-sales support.",
+      "gapWord": "stands",
+      "grammarNote": "stand out for : se distinguer par.",
+      "contextNote": "Edge : avantage concurrentiel ; lie in : résider dans.",
+      "pedagogy": {
+        "usage": "Différenciation : caractéristique qui distingue une offre de ses concurrentes.",
+        "forms": [],
+        "note": "stand out for : se distinguer par."
+      }
+    },
+    {
+      "id": 50,
+      "level": "B2",
+      "title": "La négociation",
+      "focus": "Conditionnel de politesse",
+      "sentences": [
+        {
+          "fr": "Nous accepterions ce prix si le délai était garanti.",
+          "target": "We would accept this price if the deadline were guaranteed."
+        },
+        {
+          "fr": "Nous pourrions trouver un terrain d’entente sur le prix.",
+          "target": "We could meet you halfway on price."
+        },
+        {
+          "fr": "Une entreprise rentable peut manquer de liquidités.",
+          "target": "A profitable company can run out of cash."
+        }
+      ],
+      "nativeContext": "We could meet you halfway on price.",
+      "gapWord": "accept",
+      "grammarNote": "would + infinitif ; if + were : hypothèse.",
+      "contextNote": "Meet halfway : faire chacun une concession ; could atténue la proposition.",
+      "pedagogy": {
+        "usage": "Négociation : une condition doit être satisfaite pour que l’accord soit envisageable.",
+        "forms": [
+          [
+            "accept — accepter · conditionnel",
+            [
+              "would accept",
+              "would accept",
+              "would accept",
+              "would accept",
+              "would accept",
+              "would accept"
+            ]
+          ]
+        ],
+        "note": "would + infinitif ; if + were : hypothèse."
+      }
+    },
+    {
+      "id": 51,
+      "level": "B2",
+      "title": "Les contrats",
+      "focus": "Obligation juridique",
+      "sentences": [
+        {
+          "fr": "Chaque partie doit respecter les clauses convenues.",
+          "target": "Each party must comply with the agreed terms."
+        },
+        {
+          "fr": "Le contrat prévoit une pénalité en cas de manquement.",
+          "target": "The agreement provides for a penalty for breach."
+        },
+        {
+          "fr": "Si les rendements diminuent, le risque de perte augmente.",
+          "target": "If returns decline, the risk of loss increases."
+        }
+      ],
+      "nativeContext": "The agreement provides for a penalty for breach.",
+      "gapWord": "must",
+      "grammarNote": "must + infinitif ; comply with : respecter une règle.",
+      "contextNote": "Provide for : prévoir juridiquement ; breach : violation du contrat.",
+      "pedagogy": {
+        "usage": "Contrat : une clause fixe un droit, une obligation ou une condition.",
+        "forms": [
+          [
+            "must — devoir · modal",
+            [
+              "must",
+              "must",
+              "must",
+              "must",
+              "must",
+              "must"
+            ]
+          ]
+        ],
+        "note": "must + infinitif ; comply with : respecter une règle."
+      }
+    },
+    {
+      "id": 52,
+      "level": "B2",
+      "title": "Les litiges",
+      "focus": "Concession et résolution",
+      "sentences": [
+        {
+          "fr": "Malgré le désaccord, les parties ont trouvé un compromis.",
+          "target": "Despite the disagreement, the parties reached a compromise."
+        },
+        {
+          "fr": "Les deux parties ont choisi un règlement extrajudiciaire.",
+          "target": "Both sides opted for an out-of-court settlement."
+        },
+        {
+          "fr": "Notre offre se distingue par sa qualité.",
+          "target": "Our offering stands out for its quality."
+        }
+      ],
+      "nativeContext": "Both sides opted for an out-of-court settlement.",
+      "gapWord": "reached",
+      "grammarNote": "despite + nom ; reach a compromise : trouver un compromis.",
+      "contextNote": "Opt for : choisir ; out-of-court settlement : règlement extrajudiciaire.",
+      "pedagogy": {
+        "usage": "Concession : le désaccord initial n’empêche pas un accord final.",
+        "forms": [
+          [
+            "reach — atteindre · prétérit",
+            [
+              "reached",
+              "reached",
+              "reached",
+              "reached",
+              "reached",
+              "reached"
+            ]
+          ]
+        ],
+        "note": "despite + nom ; reach a compromise : trouver un compromis."
+      }
+    },
+    {
+      "id": 53,
+      "level": "B2",
+      "title": "La stratégie",
+      "focus": "Priorisation",
+      "sentences": [
+        {
+          "fr": "Il convient de privilégier les projets les plus utiles.",
+          "target": "The most useful projects should be prioritised."
+        },
+        {
+          "fr": "Nous devons peser les avantages et les inconvénients.",
+          "target": "We need to weigh up the trade-offs."
+        },
+        {
+          "fr": "Nous accepterions ce prix si le délai était garanti.",
+          "target": "We would accept this price if the deadline were guaranteed."
+        }
+      ],
+      "nativeContext": "We need to weigh up the trade-offs.",
+      "gapWord": "should",
+      "grammarNote": "should be + participe : recommandation à la voix passive.",
+      "contextNote": "Weigh up : évaluer ; trade-offs : arbitrages entre avantages et coûts.",
+      "pedagogy": {
+        "usage": "Priorisation : comparer les options selon leur utilité et les ressources disponibles.",
+        "forms": [
+          [
+            "should be prioritised — devoir être priorisé · passif modal",
+            [
+              "should be prioritised",
+              "should be prioritised",
+              "should be prioritised",
+              "should be prioritised",
+              "should be prioritised",
+              "should be prioritised"
+            ]
+          ]
+        ],
+        "note": "should be + participe : recommandation à la voix passive."
+      }
+    },
+    {
+      "id": 54,
+      "level": "B2",
+      "title": "La productivité",
+      "focus": "Relation de cause",
+      "sentences": [
+        {
+          "fr": "L’automatisation permet de réduire les tâches répétitives.",
+          "target": "Automation helps reduce repetitive tasks."
+        },
+        {
+          "fr": "Le changement a rationalisé notre processus de travail.",
+          "target": "The change has streamlined our workflow."
+        },
+        {
+          "fr": "Chaque partie doit respecter les clauses convenues.",
+          "target": "Each party must comply with the agreed terms."
+        }
+      ],
+      "nativeContext": "The change has streamlined our workflow.",
+      "gapWord": "helps",
+      "grammarNote": "help + infinitif avec ou sans to ; enable + objet + to.",
+      "contextNote": "Streamline : rationaliser ; workflow : processus de travail.",
+      "pedagogy": {
+        "usage": "Automatisation : distinguer le moyen technique du résultat obtenu.",
+        "forms": [],
+        "note": "help + infinitif avec ou sans to ; enable + objet + to."
+      }
+    },
+    {
+      "id": 55,
+      "level": "B2",
+      "title": "Les données",
+      "focus": "Prudence analytique",
+      "sentences": [
+        {
+          "fr": "Une corrélation ne prouve pas une causalité.",
+          "target": "Correlation does not prove causation."
+        },
+        {
+          "fr": "Les résultats ne suffisent pas à établir un lien causal.",
+          "target": "The findings fall short of establishing causality."
+        },
+        {
+          "fr": "Malgré le désaccord, les parties ont trouvé un compromis.",
+          "target": "Despite the disagreement, the parties reached a compromise."
+        }
+      ],
+      "nativeContext": "The findings fall short of establishing causality.",
+      "gapWord": "prove",
+      "grammarNote": "prove : prouver ; causation : causalité.",
+      "contextNote": "Fall short of + -ing : ne pas suffire à ; causality : causalité.",
+      "pedagogy": {
+        "usage": "Causalité : une association statistique ne suffit pas à démontrer une cause.",
+        "forms": [
+          [
+            "prove — prouver · présent",
+            [
+              "prove",
+              "prove",
+              "proves",
+              "prove",
+              "prove",
+              "prove"
+            ]
+          ]
+        ],
+        "note": "prove : prouver ; causation : causalité."
+      }
+    },
+    {
+      "id": 56,
+      "level": "B2",
+      "title": "La communication",
+      "focus": "Reformulation",
+      "sentences": [
+        {
+          "fr": "Autrement dit, nous devons revoir nos hypothèses.",
+          "target": "In other words, we must reconsider our assumptions."
+        },
+        {
+          "fr": "Autrement dit, nous devons repenser le périmètre.",
+          "target": "To put it another way, we need to rethink the scope."
+        },
+        {
+          "fr": "Il convient de privilégier les projets les plus utiles.",
+          "target": "The most useful projects should be prioritised."
+        }
+      ],
+      "nativeContext": "To put it another way, we need to rethink the scope.",
+      "gapWord": "must",
+      "grammarNote": "in other words : reformulation ; reconsider : réexaminer.",
+      "contextNote": "To put it another way : autrement dit ; scope : périmètre.",
+      "pedagogy": {
+        "usage": "Reformulation : présenter la même idée sous une forme plus claire.",
+        "forms": [
+          [
+            "reconsider — réexaminer · présent",
+            [
+              "reconsider",
+              "reconsider",
+              "reconsiders",
+              "reconsider",
+              "reconsider",
+              "reconsider"
+            ]
+          ]
+        ],
+        "note": "in other words : reformulation ; reconsider : réexaminer."
+      }
+    },
+    {
+      "id": 57,
+      "level": "B2",
+      "title": "La gestion des risques",
+      "focus": "Condition et prévention",
+      "sentences": [
+        {
+          "fr": "À moins que les risques soient maîtrisés, le projet sera reporté.",
+          "target": "Unless the risks are controlled, the project will be postponed."
+        },
+        {
+          "fr": "Si le risque se concrétise, nous activerons le plan de secours.",
+          "target": "Should the risk materialise, we'll trigger the contingency plan."
+        },
+        {
+          "fr": "L’automatisation permet de réduire les tâches répétitives.",
+          "target": "Automation helps reduce repetitive tasks."
+        }
+      ],
+      "nativeContext": "Should the risk materialise, we'll trigger the contingency plan.",
+      "gapWord": "controlled",
+      "grammarNote": "unless + présent : à moins que ; will be postponed : futur passif.",
+      "contextNote": "Should + sujet + infinitif : condition formelle ; trigger : déclencher.",
+      "pedagogy": {
+        "usage": "Condition restrictive : la conséquence se produit sauf si la condition est remplie.",
+        "forms": [
+          [
+            "be postponed — être reporté · futur passif",
+            [
+              "will be postponed",
+              "will be postponed",
+              "will be postponed",
+              "will be postponed",
+              "will be postponed",
+              "will be postponed"
+            ]
+          ]
+        ],
+        "note": "unless + présent : à moins que ; will be postponed : futur passif."
+      }
+    },
+    {
+      "id": 58,
+      "level": "B2",
+      "title": "La croissance",
+      "focus": "Nuance",
+      "sentences": [
+        {
+          "fr": "La croissance pourrait ralentir malgré la reprise de la demande.",
+          "target": "Growth could slow despite the recovery in demand."
+        },
+        {
+          "fr": "La reprise s’est essoufflée.",
+          "target": "The recovery has run out of steam."
+        },
+        {
+          "fr": "Une corrélation ne prouve pas une causalité.",
+          "target": "Correlation does not prove causation."
+        }
+      ],
+      "nativeContext": "The recovery has run out of steam.",
+      "gapWord": "slow",
+      "grammarNote": "could + infinitif : possibilité ; despite + nom.",
+      "contextNote": "Run out of steam : perdre son élan, expression imagée.",
+      "pedagogy": {
+        "usage": "Projection : la possibilité exprimée ne constitue pas une certitude.",
+        "forms": [
+          [
+            "could — pouvoir · modal",
+            [
+              "could",
+              "could",
+              "could",
+              "could",
+              "could",
+              "could"
+            ]
+          ]
+        ],
+        "note": "could + infinitif : possibilité ; despite + nom."
+      }
+    },
+    {
+      "id": 59,
+      "level": "B2",
+      "title": "La politique monétaire",
+      "focus": "But et mécanisme",
+      "sentences": [
+        {
+          "fr": "La banque centrale relève ses taux afin de freiner l’inflation.",
+          "target": "The central bank raises rates to curb inflation."
+        },
+        {
+          "fr": "Des taux directeurs plus élevés peuvent freiner la demande.",
+          "target": "Higher policy rates can dampen demand."
+        },
+        {
+          "fr": "Autrement dit, nous devons revoir nos hypothèses.",
+          "target": "In other words, we must reconsider our assumptions."
+        }
+      ],
+      "nativeContext": "Higher policy rates can dampen demand.",
+      "gapWord": "raises",
+      "grammarNote": "to curb : but ; raise est transitif, rise intransitif.",
+      "contextNote": "Policy rates : taux directeurs ; dampen : atténuer.",
+      "pedagogy": {
+        "usage": "Politique monétaire : le but indiqué est de freiner l’inflation.",
+        "forms": [
+          [
+            "rise — augmenter · présent",
+            [
+              "rise",
+              "rise",
+              "rises",
+              "rise",
+              "rise",
+              "rise"
+            ]
+          ],
+          [
+            "raise — augmenter (quelque chose) · présent",
+            [
+              "raise",
+              "raise",
+              "raises",
+              "raise",
+              "raise",
+              "raise"
+            ]
+          ]
+        ],
+        "note": "to curb : but ; raise est transitif, rise intransitif."
+      }
+    },
+    {
+      "id": 60,
+      "level": "B2",
+      "title": "Le commerce international",
+      "focus": "Concession",
+      "sentences": [
+        {
+          "fr": "Bien que les exportations progressent, le déficit persiste.",
+          "target": "Although exports are growing, the deficit persists."
+        },
+        {
+          "fr": "La balance commerciale ne dit qu’une partie de l’histoire.",
+          "target": "The trade balance tells only part of the story."
+        },
+        {
+          "fr": "À moins que les risques soient maîtrisés, le projet sera reporté.",
+          "target": "Unless the risks are controlled, the project will be postponed."
+        }
+      ],
+      "nativeContext": "The trade balance tells only part of the story.",
+      "gapWord": "growing",
+      "grammarNote": "although + proposition ; despite + nom.",
+      "contextNote": "Trade balance : balance commerciale ; only part of the story : vision incomplète.",
+      "pedagogy": {
+        "usage": "Concession économique : deux évolutions peuvent coexister malgré leur contraste.",
+        "forms": [
+          [
+            "be — être · présent",
+            [
+              "am",
+              "are",
+              "is",
+              "are",
+              "are",
+              "are"
+            ]
+          ]
+        ],
+        "note": "although + proposition ; despite + nom."
+      }
+    },
+    {
+      "id": 61,
+      "level": "C1",
+      "title": "Les devises",
+      "focus": "Hypothèse économique",
+      "sentences": [
+        {
+          "fr": "Une monnaie plus faible peut rendre les exportations moins chères.",
+          "target": "A weaker currency can make exports cheaper."
+        },
+        {
+          "fr": "Une livre plus faible renchérit les importations.",
+          "target": "A weaker pound pushes up import costs."
+        },
+        {
+          "fr": "La croissance pourrait ralentir malgré la reprise de la demande.",
+          "target": "Growth could slow despite the recovery in demand."
+        }
+      ],
+      "nativeContext": "A weaker pound pushes up import costs.",
+      "gapWord": "make",
+      "grammarNote": "can make + objet + adjectif : rendre.",
+      "contextNote": "Push up : faire augmenter ; pound : livre sterling.",
+      "pedagogy": {
+        "usage": "Change : une monnaie moins chère peut modifier le prix relatif des exportations.",
+        "forms": [
+          [
+            "can — pouvoir · modal",
+            [
+              "can",
+              "can",
+              "can",
+              "can",
+              "can",
+              "can"
+            ]
+          ]
+        ],
+        "note": "can make + objet + adjectif : rendre."
+      }
+    },
+    {
+      "id": 62,
+      "level": "C1",
+      "title": "La fiscalité",
+      "focus": "Distinction",
+      "sentences": [
+        {
+          "fr": "Il faut distinguer le bénéfice imposable du bénéfice comptable.",
+          "target": "Taxable profit must be distinguished from accounting profit."
+        },
+        {
+          "fr": "Toute charge comptable n’est pas fiscalement déductible.",
+          "target": "Not every accounting expense is tax-deductible."
+        },
+        {
+          "fr": "La banque centrale relève ses taux afin de freiner l’inflation.",
+          "target": "The central bank raises rates to curb inflation."
+        }
+      ],
+      "nativeContext": "Not every accounting expense is tax-deductible.",
+      "gapWord": "distinguished",
+      "grammarNote": "distinguish X from Y ; must be distinguished : passif.",
+      "contextNote": "Tax-deductible : fiscalement déductible ; expense : charge ou dépense selon le contexte.",
+      "pedagogy": {
+        "usage": "Fiscalité : le résultat comptable et la base imposable peuvent différer.",
+        "forms": [
+          [
+            "be — être · présent",
+            [
+              "am",
+              "are",
+              "is",
+              "are",
+              "are",
+              "are"
+            ]
+          ],
+          [
+            "distinguish — distinguer · présent",
+            [
+              "distinguish",
+              "distinguish",
+              "distinguishes",
+              "distinguish",
+              "distinguish",
+              "distinguish"
+            ]
+          ]
+        ],
+        "note": "distinguish X from Y ; must be distinguished : passif."
+      }
+    },
+    {
+      "id": 63,
+      "level": "C1",
+      "title": "La gouvernance",
+      "focus": "Responsabilité",
+      "sentences": [
+        {
+          "fr": "Le conseil veille à ce que les décisions soient transparentes.",
+          "target": "The board ensures that decisions are transparent."
+        },
+        {
+          "fr": "Le conseil est chargé de superviser la gestion.",
+          "target": "The board is tasked with overseeing management."
+        },
+        {
+          "fr": "Bien que les exportations progressent, le déficit persiste.",
+          "target": "Although exports are growing, the deficit persists."
+        }
+      ],
+      "nativeContext": "The board is tasked with overseeing management.",
+      "gapWord": "are",
+      "grammarNote": "ensure that + proposition : veiller à ce que.",
+      "contextNote": "Be tasked with + -ing : être chargé de ; oversee : superviser.",
+      "pedagogy": {
+        "usage": "Gouvernance : le conseil exerce une fonction de surveillance ou de direction selon le système.",
+        "forms": [],
+        "note": "ensure that + proposition : veiller à ce que."
+      }
+    },
+    {
+      "id": 64,
+      "level": "C1",
+      "title": "L’éthique",
+      "focus": "Argumentation",
+      "sentences": [
+        {
+          "fr": "La rentabilité ne saurait justifier toutes les pratiques.",
+          "target": "Profitability cannot justify every practice."
+        },
+        {
+          "fr": "Le profit ne justifie pas les entorses à l’éthique.",
+          "target": "Profit is no excuse for cutting ethical corners."
+        },
+        {
+          "fr": "Une monnaie plus faible peut rendre les exportations moins chères.",
+          "target": "A weaker currency can make exports cheaper."
+        }
+      ],
+      "nativeContext": "Profit is no excuse for cutting ethical corners.",
+      "gapWord": "justify",
+      "grammarNote": "cannot + infinitif : impossibilité ou interdiction.",
+      "contextNote": "Cut corners : prendre des raccourcis au détriment de la qualité ; ethical : éthique.",
+      "pedagogy": {
+        "usage": "Éthique : la rentabilité ne dispense pas de respecter les obligations morales ou légales.",
+        "forms": [
+          [
+            "cannot — ne pas pouvoir · modal",
+            [
+              "cannot",
+              "cannot",
+              "cannot",
+              "cannot",
+              "cannot",
+              "cannot"
+            ]
+          ]
+        ],
+        "note": "cannot + infinitif : impossibilité ou interdiction."
+      }
+    },
+    {
+      "id": 65,
+      "level": "C1",
+      "title": "Le développement durable",
+      "focus": "Arbitrage",
+      "sentences": [
+        {
+          "fr": "Il importe de concilier croissance et protection de l’environnement.",
+          "target": "It is important to reconcile growth with environmental protection."
+        },
+        {
+          "fr": "Les externalités environnementales doivent être prises en compte.",
+          "target": "Environmental externalities must be factored in."
+        },
+        {
+          "fr": "Il faut distinguer le bénéfice imposable du résultat comptable.",
+          "target": "Taxable profit must be distinguished from the accounting result."
+        }
+      ],
+      "nativeContext": "Environmental externalities must be factored in.",
+      "gapWord": "reconcile",
+      "grammarNote": "it is important to + infinitif ; reconcile X with Y.",
+      "contextNote": "Factor in : intégrer à l’analyse ; externalities : effets sur des tiers.",
+      "pedagogy": {
+        "usage": "Arbitrage : concilier des objectifs potentiellement concurrents.",
+        "forms": [
+          [
+            "reconcile — concilier · présent",
+            [
+              "reconcile",
+              "reconcile",
+              "reconciles",
+              "reconcile",
+              "reconcile",
+              "reconcile"
+            ]
+          ]
+        ],
+        "note": "it is important to + infinitif ; reconcile X with Y."
+      }
+    },
+    {
+      "id": 66,
+      "level": "C1",
+      "title": "La recherche",
+      "focus": "Réserve méthodologique",
+      "sentences": [
+        {
+          "fr": "Les résultats doivent être interprétés avec prudence.",
+          "target": "The results must be interpreted with caution."
+        },
+        {
+          "fr": "Les résultats ne peuvent pas facilement être généralisés.",
+          "target": "The findings cannot readily be generalised."
+        },
+        {
+          "fr": "Le conseil veille à ce que les décisions soient transparentes.",
+          "target": "The board ensures that decisions are transparent."
+        }
+      ],
+      "nativeContext": "The findings cannot readily be generalised.",
+      "gapWord": "interpreted",
+      "grammarNote": "must be + participe : obligation passive.",
+      "contextNote": "Readily : facilement ; generalise : généraliser, orthographe britannique.",
+      "pedagogy": {
+        "usage": "Prudence scientifique : ne pas généraliser au-delà de ce que les données permettent.",
+        "forms": [
+          [
+            "must be interpreted — devoir être interprété · passif modal",
+            [
+              "must be interpreted",
+              "must be interpreted",
+              "must be interpreted",
+              "must be interpreted",
+              "must be interpreted",
+              "must be interpreted"
+            ]
+          ]
+        ],
+        "note": "must be + participe : obligation passive."
+      }
+    },
+    {
+      "id": 67,
+      "level": "C1",
+      "title": "L’innovation",
+      "focus": "Hypothèse contrefactuelle",
+      "sentences": [
+        {
+          "fr": "Sans ce financement, le projet n’aurait pas abouti.",
+          "target": "Without that funding, the project would not have succeeded."
+        },
+        {
+          "fr": "Sans le financement initial, l’entreprise aurait échoué.",
+          "target": "But for the initial funding, the venture would have failed."
+        },
+        {
+          "fr": "La rentabilité ne saurait justifier toutes les pratiques.",
+          "target": "Profitability cannot justify every practice."
+        }
+      ],
+      "nativeContext": "But for the initial funding, the venture would have failed.",
+      "gapWord": "would",
+      "grammarNote": "would have + participe : hypothèse passée.",
+      "contextNote": "But for + nom : sans, condition contrefactuelle ; venture : entreprise ou projet.",
+      "pedagogy": {
+        "usage": "Hypothèse passée : imaginer un résultat différent si une condition avait changé.",
+        "forms": [
+          [
+            "would have succeeded — aurait réussi · conditionnel passé",
+            [
+              "would have succeeded",
+              "would have succeeded",
+              "would have succeeded",
+              "would have succeeded",
+              "would have succeeded",
+              "would have succeeded"
+            ]
+          ]
+        ],
+        "note": "would have + participe : hypothèse passée."
+      }
+    },
+    {
+      "id": 68,
+      "level": "C1",
+      "title": "Le leadership",
+      "focus": "Subordination et nuance",
+      "sentences": [
+        {
+          "fr": "Il est essentiel que chacun puisse exprimer ses réserves.",
+          "target": "It is essential that everyone be able to express their concerns."
+        },
+        {
+          "fr": "Les opinions divergentes devraient être entendues équitablement.",
+          "target": "Dissenting views ought to be given a fair hearing."
+        },
+        {
+          "fr": "Il importe de concilier croissance et protection de l’environnement.",
+          "target": "It is important to reconcile growth with environmental protection."
+        }
+      ],
+      "nativeContext": "Dissenting views ought to be given a fair hearing.",
+      "gapWord": "be",
+      "grammarNote": "it is essential that + base verbale : be able to.",
+      "contextNote": "Dissenting views : opinions divergentes ; fair hearing : écoute équitable.",
+      "pedagogy": {
+        "usage": "Délibération : permettre aux participants de formuler leurs objections.",
+        "forms": [
+          [
+            "be able to — être capable de · subjonctif présent",
+            [
+              "be able to",
+              "be able to",
+              "be able to",
+              "be able to",
+              "be able to",
+              "be able to"
+            ]
+          ]
+        ],
+        "note": "it is essential that + base verbale : be able to."
+      }
+    },
+    {
+      "id": 69,
+      "level": "C1",
+      "title": "La médiation",
+      "focus": "Discours indirect",
+      "sentences": [
+        {
+          "fr": "Elle a expliqué qu’il aurait fallu consulter les équipes.",
+          "target": "She explained that the teams should have been consulted."
+        },
+        {
+          "fr": "L’impasse a été levée grâce à des concessions mutuelles.",
+          "target": "The deadlock was broken through mutual concessions."
+        },
+        {
+          "fr": "Les résultats doivent être interprétés avec prudence.",
+          "target": "The results must be interpreted with caution."
+        }
+      ],
+      "nativeContext": "The deadlock was broken through mutual concessions.",
+      "gapWord": "should",
+      "grammarNote": "Should have been + participe : aurait dû être suivi du participe passé ; exprime une recommandation ou obligation passée non satisfaite.",
+      "contextNote": "Deadlock : impasse ; mutual concessions : concessions réciproques.",
+      "pedagogy": {
+        "usage": "Regret ou nécessité passée : distinguer ce qui aurait été souhaitable de ce qui a réellement eu lieu.",
+        "forms": [
+          [
+            "should have been consulted — aurait dû être consulté · passif modal passé",
+            [
+              "should have been consulted",
+              "should have been consulted",
+              "should have been consulted",
+              "should have been consulted",
+              "should have been consulted",
+              "should have been consulted"
+            ]
+          ]
+        ],
+        "note": "Should have been + participe passé — aurait dû être : exprime une recommandation ou une obligation passée généralement non satisfaite. They should have been consulted = Ils auraient dû être consultés."
+      }
+    },
+    {
+      "id": 70,
+      "level": "C1",
+      "title": "Les politiques publiques",
+      "focus": "Évaluation",
+      "sentences": [
+        {
+          "fr": "Encore faut-il que les mesures produisent les effets attendus.",
+          "target": "The measures must actually produce the intended effects."
+        },
+        {
+          "fr": "Reste à voir si la politique portera ses fruits.",
+          "target": "Whether the policy will deliver remains to be seen."
+        },
+        {
+          "fr": "Sans ce financement, le projet n’aurait pas abouti.",
+          "target": "Without that funding, the project would not have succeeded."
+        }
+      ],
+      "nativeContext": "Whether the policy will deliver remains to be seen.",
+      "gapWord": "produce",
+      "grammarNote": "must + infinitif : nécessité ; actually : réellement, effectivement.",
+      "contextNote": "Remains to be seen : reste à voir ; deliver : produire les résultats attendus.",
+      "pedagogy": {
+        "usage": "Évaluation : distinguer l’objectif annoncé de l’effet réellement obtenu.",
+        "forms": [
+          [
+            "must — devoir · modal",
+            [
+              "must",
+              "must",
+              "must",
+              "must",
+              "must",
+              "must"
+            ]
+          ]
+        ],
+        "note": "must + infinitif : nécessité ; actually : réellement, effectivement."
+      }
+    },
+    {
+      "id": 71,
+      "level": "C1",
+      "title": "La démographie",
+      "focus": "Projection",
+      "sentences": [
+        {
+          "fr": "Le vieillissement pourrait peser sur les finances publiques.",
+          "target": "Population ageing could put pressure on public finances."
+        },
+        {
+          "fr": "Le vieillissement de la population met les retraites sous pression.",
+          "target": "An ageing population puts pressure on pension provision."
+        },
+        {
+          "fr": "Il est essentiel que chacun puisse exprimer ses réserves.",
+          "target": "It is essential that everyone be able to express their concerns."
+        }
+      ],
+      "nativeContext": "An ageing population puts pressure on pension provision.",
+      "gapWord": "put",
+      "grammarNote": "could + infinitif : projection incertaine.",
+      "contextNote": "Ageing : vieillissement, orthographe britannique ; pension provision : financement ou organisation des retraites.",
+      "pedagogy": {
+        "usage": "Démographie : la projection reste incertaine et dépend de plusieurs facteurs.",
+        "forms": [
+          [
+            "could — pouvoir · modal",
+            [
+              "could",
+              "could",
+              "could",
+              "could",
+              "could",
+              "could"
+            ]
+          ]
+        ],
+        "note": "could + infinitif : projection incertaine."
+      }
+    },
+    {
+      "id": 72,
+      "level": "C1",
+      "title": "Les inégalités",
+      "focus": "Argument nuancé",
+      "sentences": [
+        {
+          "fr": "Une croissance soutenue ne suffit pas à réduire les inégalités.",
+          "target": "Sustained growth alone is not enough to reduce inequality."
+        },
+        {
+          "fr": "La croissance ne se traduit pas nécessairement par des résultats plus équitables.",
+          "target": "Growth does not necessarily translate into fairer outcomes."
+        },
+        {
+          "fr": "Elle a expliqué qu’il aurait fallu consulter les équipes.",
+          "target": "She explained that the teams should have been consulted."
+        }
+      ],
+      "nativeContext": "Growth does not necessarily translate into fairer outcomes.",
+      "gapWord": "is",
+      "grammarNote": "not enough to + infinitif : insuffisance.",
+      "contextNote": "Translate into : se traduire par ; outcomes : résultats.",
+      "pedagogy": {
+        "usage": "Inégalités : la croissance globale ne garantit pas une répartition plus équitable.",
+        "forms": [],
+        "note": "not enough to + infinitif : insuffisance."
+      }
+    },
+    {
+      "id": 73,
+      "level": "C1",
+      "title": "La réglementation",
+      "focus": "Restriction",
+      "sentences": [
+        {
+          "fr": "Sous réserve d’autorisation, le projet pourra être lancé.",
+          "target": "Subject to approval, the project may be launched."
+        },
+        {
+          "fr": "La mise en œuvre dépend de l’autorisation réglementaire.",
+          "target": "Implementation is contingent on regulatory approval."
+        },
+        {
+          "fr": "Encore faut-il que les mesures produisent les effets attendus.",
+          "target": "The measures must actually produce the intended effects."
+        }
+      ],
+      "nativeContext": "Implementation is contingent on regulatory approval.",
+      "gapWord": "may",
+      "grammarNote": "subject to + nom : sous réserve de ; may be + participe.",
+      "contextNote": "Contingent on : subordonné à ; regulatory approval : autorisation réglementaire.",
+      "pedagogy": {
+        "usage": "Autorisation : l’action dépend d’une décision préalable.",
+        "forms": [
+          [
+            "may be launched — pouvoir être lancé · passif modal",
+            [
+              "may be launched",
+              "may be launched",
+              "may be launched",
+              "may be launched",
+              "may be launched",
+              "may be launched"
+            ]
+          ]
+        ],
+        "note": "subject to + nom : sous réserve de ; may be + participe."
+      }
+    },
+    {
+      "id": 74,
+      "level": "C1",
+      "title": "La prospective",
+      "focus": "Scénarios",
+      "sentences": [
+        {
+          "fr": "Il serait imprudent d’écarter un scénario défavorable.",
+          "target": "It would be unwise to rule out an adverse scenario."
+        },
+        {
+          "fr": "On ne peut exclure une dégradation des perspectives.",
+          "target": "A deterioration in the outlook cannot be ruled out."
+        },
+        {
+          "fr": "Le vieillissement pourrait peser sur les finances publiques.",
+          "target": "Population ageing could put pressure on public finances."
+        }
+      ],
+      "nativeContext": "A deterioration in the outlook cannot be ruled out.",
+      "gapWord": "would",
+      "grammarNote": "would be + adjectif + to : jugement hypothétique.",
+      "contextNote": "Rule out : exclure ; outlook : perspectives.",
+      "pedagogy": {
+        "usage": "Scénario : ne pas confondre possibilité et prévision certaine.",
+        "forms": [
+          [
+            "would be — serait · conditionnel",
+            [
+              "would be",
+              "would be",
+              "would be",
+              "would be",
+              "would be",
+              "would be"
+            ]
+          ]
+        ],
+        "note": "would be + adjectif + to : jugement hypothétique."
+      }
+    },
+    {
+      "id": 75,
+      "level": "C1",
+      "title": "La synthèse",
+      "focus": "Hiérarchisation",
+      "sentences": [
+        {
+          "fr": "Au-delà des chiffres, il faut examiner les facteurs structurels.",
+          "target": "Beyond the figures, we must examine structural factors."
+        },
+        {
+          "fr": "Au vu des éléments probants, l’hypothèse mérite d’être revue.",
+          "target": "In light of the evidence, the hypothesis warrants revision."
+        },
+        {
+          "fr": "Une croissance soutenue ne suffit pas à réduire les inégalités.",
+          "target": "Sustained growth alone is not enough to reduce inequality."
+        }
+      ],
+      "nativeContext": "In light of the evidence, the hypothesis warrants revision.",
+      "gapWord": "examine",
+      "grammarNote": "beyond + nom ; must + infinitif.",
+      "contextNote": "In light of : à la lumière de ; warrant : justifier.",
+      "pedagogy": {
+        "usage": "Analyse : dépasser les chiffres pour examiner les mécanismes sous-jacents.",
+        "forms": [
+          [
+            "must — devoir · modal",
+            [
+              "must",
+              "must",
+              "must",
+              "must",
+              "must",
+              "must"
+            ]
+          ]
+        ],
+        "note": "beyond + nom ; must + infinitif."
+      }
+    },
+    {
+      "id": 76,
+      "level": "C1",
+      "title": "La présentation",
+      "focus": "Argumentation structurée",
+      "sentences": [
+        {
+          "fr": "Je soulignerai d’abord les limites de cette approche.",
+          "target": "I will first highlight the limitations of this approach."
+        },
+        {
+          "fr": "Il convient de signaler les limites de l’étude.",
+          "target": "It is worth flagging the limitations of the study."
+        },
+        {
+          "fr": "Sous réserve d’autorisation, le projet pourra être lancé.",
+          "target": "Subject to approval, the project may be launched."
+        }
+      ],
+      "nativeContext": "It is worth flagging the limitations of the study.",
+      "gapWord": "highlight",
+      "grammarNote": "will + infinitif ; first : d’abord.",
+      "contextNote": "Flag : signaler, professionnel ; worth + -ing : valoir la peine.",
+      "pedagogy": {
+        "usage": "Présentation : annoncer l’ordre des arguments pour guider l’auditeur.",
+        "forms": [
+          [
+            "highlight — souligner · futur",
+            [
+              "will highlight",
+              "will highlight",
+              "will highlight",
+              "will highlight",
+              "will highlight",
+              "will highlight"
+            ]
+          ]
+        ],
+        "note": "will + infinitif ; first : d’abord."
+      }
+    },
+    {
+      "id": 77,
+      "level": "C1",
+      "title": "Le débat",
+      "focus": "Réfutation",
+      "sentences": [
+        {
+          "fr": "Cet argument repose sur une prémisse contestable.",
+          "target": "That argument rests on a questionable premise."
+        },
+        {
+          "fr": "Même en admettant la prémisse, la conclusion n’en découle pas.",
+          "target": "Even granting the premise, the conclusion does not follow."
+        },
+        {
+          "fr": "Il serait imprudent d’écarter un scénario défavorable.",
+          "target": "It would be unwise to rule out an adverse scenario."
+        }
+      ],
+      "nativeContext": "Even granting the premise, the conclusion does not follow.",
+      "gapWord": "rests",
+      "grammarNote": "rest on : reposer sur ; premise : prémisse.",
+      "contextNote": "Even granting : même en admettant ; follow : découler logiquement.",
+      "pedagogy": {
+        "usage": "Argumentation : distinguer la prémisse de la conclusion qui en est tirée.",
+        "forms": [],
+        "note": "rest on : reposer sur ; premise : prémisse."
+      }
+    },
+    {
+      "id": 78,
+      "level": "C1",
+      "title": "La rédaction formelle",
+      "focus": "Registre soutenu",
+      "sentences": [
+        {
+          "fr": "Nous vous saurions gré de nous transmettre ces documents.",
+          "target": "We would be grateful if you could send us these documents."
+        },
+        {
+          "fr": "Nous vous serions reconnaissants de transmettre les documents.",
+          "target": "We would appreciate it if you could forward the documents."
+        },
+        {
+          "fr": "Au-delà des chiffres, il faut examiner les facteurs structurels.",
+          "target": "Beyond the figures, we must examine structural factors."
+        }
+      ],
+      "nativeContext": "We would appreciate it if you could forward the documents.",
+      "gapWord": "send",
+      "grammarNote": "would be grateful if + could : demande formelle.",
+      "contextNote": "Would appreciate it if : formule de demande polie ; forward : transmettre.",
+      "pedagogy": {
+        "usage": "Correspondance : la demande atténuée convient à un échange professionnel formel.",
+        "forms": [
+          [
+            "would be grateful — serais reconnaissant · conditionnel",
+            [
+              "would be grateful",
+              "would be grateful",
+              "would be grateful",
+              "would be grateful",
+              "would be grateful",
+              "would be grateful"
+            ]
+          ]
+        ],
+        "note": "Would be grateful if + sujet + could — être reconnaissant si quelqu’un pouvait : formule de demande polie, fréquente dans les courriels professionnels. We would be grateful if you could reply = Nous vous serions reconnaissants de bien vouloir répondre."
+      }
+    },
+    {
+      "id": 79,
+      "level": "C1",
+      "title": "La prise de décision",
+      "focus": "Arbitrage complexe",
+      "sentences": [
+        {
+          "fr": "Il s’agit de déterminer si les avantages l’emportent sur les risques.",
+          "target": "The aim is to determine whether the benefits outweigh the risks."
+        },
+        {
+          "fr": "La question est de savoir si les avantages l’emportent sur les risques.",
+          "target": "The question hinges on whether the benefits outweigh the risks."
+        },
+        {
+          "fr": "Je soulignerai d’abord les limites de cette approche.",
+          "target": "I will first highlight the limitations of this approach."
+        }
+      ],
+      "nativeContext": "The question hinges on whether the benefits outweigh the risks.",
+      "gapWord": "outweigh",
+      "grammarNote": "whether : si dans une interrogation indirecte ; outweigh : l’emporter sur.",
+      "contextNote": "Hinge on : dépendre de façon déterminante ; outweigh : l’emporter sur.",
+      "pedagogy": {
+        "usage": "Arbitrage : comparer les bénéfices et les risques sans présupposer le résultat.",
+        "forms": [
+          [
+            "outweigh — l’emporter sur · présent",
+            [
+              "outweigh",
+              "outweigh",
+              "outweighs",
+              "outweigh",
+              "outweigh",
+              "outweigh"
+            ]
+          ]
+        ],
+        "note": "whether : si dans une interrogation indirecte ; outweigh : l’emporter sur."
+      }
+    },
+    {
+      "id": 80,
+      "level": "C1",
+      "title": "La synthèse finale",
+      "focus": "Concession et conclusion",
+      "sentences": [
+        {
+          "fr": "Quelles que soient les circonstances, notre analyse doit rester rigoureuse.",
+          "target": "Whatever the circumstances, our analysis must remain rigorous."
+        },
+        {
+          "fr": "Si convaincants que soient les éléments probants, une incertitude subsiste.",
+          "target": "Compelling though the evidence may be, uncertainty remains."
+        },
+        {
+          "fr": "Cet argument repose sur une prémisse contestable.",
+          "target": "That argument rests on a questionable premise."
+        }
+      ],
+      "nativeContext": "Compelling though the evidence may be, uncertainty remains.",
+      "gapWord": "remain",
+      "grammarNote": "whatever + proposition : quelles que soient les circonstances.",
+      "contextNote": "Adjectif + though + sujet + verbe : concession soutenue avec adjectif placé en tête ; compelling : convaincant.",
+      "pedagogy": {
+        "usage": "Conclusion : maintenir la rigueur du raisonnement quelles que soient les circonstances.",
+        "forms": [
+          [
+            "must — devoir · modal",
+            [
+              "must",
+              "must",
+              "must",
+              "must",
+              "must",
+              "must"
+            ]
+          ]
+        ],
+        "note": "whatever + proposition : quelles que soient les circonstances."
+      }
+    }
+  ],
+  "secrets": [
+    {
+      "id": 101,
+      "unlockAt": 26,
+      "title": "🇺🇸 États-Unis · En ville",
+      "description": "Lexique américain : subway, elevator",
+      "sentences": [
+        {
+          "fr": "Je prends le métro.",
+          "target": "I take the subway."
+        },
+        {
+          "fr": "L’ascenseur est ici.",
+          "target": "The elevator is here."
+        }
+      ],
+      "gapWord": "take",
+      "contextNote": "Subway : métro aux États-Unis ; elevator : ascenseur, lift au Royaume-Uni.",
+      "reward": null
+    },
+    {
+      "id": 102,
+      "unlockAt": 44,
+      "title": "🇨🇦 Canada · La météo",
+      "description": "Vie quotidienne au Canada",
+      "sentences": [
+        {
+          "fr": "Il neige depuis ce matin.",
+          "target": "It has been snowing since this morning."
+        },
+        {
+          "fr": "La route est glissante.",
+          "target": "The road is slippery."
+        }
+      ],
+      "gapWord": "has been snowing",
+      "contextNote": "Has been snowing : neige commencée dans le passé et encore en cours ; since indique le départ.",
+      "reward": null
+    },
+    {
+      "id": 103,
+      "unlockAt": 62,
+      "title": "🇦🇺 Australie · Au café",
+      "description": "Lexique australien : takeaway",
+      "sentences": [
+        {
+          "fr": "Je voudrais un café à emporter.",
+          "target": "I would like a takeaway coffee."
+        },
+        {
+          "fr": "On se voit cet après-midi.",
+          "target": "See you this afternoon."
+        }
+      ],
+      "gapWord": "would like",
+      "contextNote": "Would like : demande polie ; takeaway coffee : café à emporter, courant en Australie.",
+      "reward": null
+    }
+  ],
+  "grading": {
+    "synonyms": [
+      [
+        "i am",
+        "i m"
+      ],
+      [
+        "we are",
+        "we re"
+      ],
+      [
+        "they are",
+        "they re"
+      ],
+      [
+        "do not",
+        "don t"
+      ],
+      [
+        "does not",
+        "doesn t"
+      ],
+      [
+        "cannot",
+        "can t"
+      ],
+      [
+        "will not",
+        "won t"
+      ],
+      [
+        "colour",
+        "color"
+      ],
+      [
+        "centre",
+        "center"
+      ]
+    ],
+    "extraSynonyms": [
+      [
+        "i would like",
+        "i d like"
+      ],
+      [
+        "we would like",
+        "we d like"
+      ],
+      [
+        "every day",
+        "daily"
+      ],
+      [
+        "in other words",
+        "put differently"
+      ],
+      [
+        "despite",
+        "in spite of"
+      ],
+      [
+        "save money",
+        "put money aside"
+      ],
+      [
+        "interest rate",
+        "rate of interest"
+      ],
+      [
+        "mobile phone",
+        "cell phone"
+      ],
+      [
+        "underground train",
+        "subway train"
+      ],
+      [
+        "petrol",
+        "gasoline"
+      ],
+      [
+        "rubbish bin",
+        "trash can"
+      ],
+      [
+        "organise",
+        "organize"
+      ],
+      [
+        "recognise",
+        "recognize"
+      ],
+      [
+        "travelling",
+        "traveling"
+      ],
+      [
+        "cancelled",
+        "canceled"
+      ],
+      [
+        "is not",
+        "isn t"
+      ],
+      [
+        "are not",
+        "aren t"
+      ],
+      [
+        "was not",
+        "wasn t"
+      ],
+      [
+        "were not",
+        "weren t"
+      ],
+      [
+        "have not",
+        "haven t"
+      ],
+      [
+        "has not",
+        "hasn t"
+      ],
+      [
+        "did not",
+        "didn t"
+      ],
+      [
+        "would not",
+        "wouldn t"
+      ],
+      [
+        "should not",
+        "shouldn t"
+      ],
+      [
+        "could not",
+        "couldn t"
+      ]
+    ],
+    "nuances": [
+      [
+        "flat|apartment",
+        "Flat est courant en anglais britannique ; apartment en anglais américain, mais aussi ailleurs."
+      ],
+      [
+        "lift|elevator",
+        "Lift est britannique ; elevator est américain."
+      ],
+      [
+        "holiday|vacation",
+        "Holiday désigne souvent les vacances en anglais britannique ; vacation en anglais américain. Holiday peut aussi désigner un jour férié."
+      ],
+      [
+        "colour|color|centre|center",
+        "Variantes orthographiques britanniques et américaines."
+      ],
+      [
+        "live|reside",
+        "Live est courant ; reside est plus formel pour parler du domicile."
+      ],
+      [
+        "like|love",
+        "Like exprime une appréciation ; love une affection ou une préférence plus intense."
+      ],
+      [
+        "want|would like",
+        "Want exprime une volonté directe ; would like est généralement plus poli."
+      ],
+      [
+        "say|tell",
+        "Say introduit les paroles ; tell prend généralement un destinataire."
+      ],
+      [
+        "speak|talk",
+        "Speak peut être plus formel ou désigner une compétence linguistique ; talk insiste souvent sur la conversation."
+      ],
+      [
+        "make|do",
+        "Make insiste souvent sur la création ou le résultat ; do sur une activité. Les expressions figées doivent être apprises."
+      ]
+    ],
+    "readings": {}
+  },
+  "rewards": {
+    "local": [
+      "Casquette londonienne",
+      "Parapluie",
+      "Tasse de thé",
+      "Maillot de football"
+    ],
+    "secrets": []
+  }
+}

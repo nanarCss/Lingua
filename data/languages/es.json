@@ -1,0 +1,2813 @@
+{
+  "code": "es",
+  "name": "Espagnol",
+  "fullName": "Espagnol",
+  "flag": "🇪🇸",
+  "country": "Espagne",
+  "city": "Madrid",
+  "locale": "es-ES",
+  "themeColor": "#c64532",
+  "enabled": true,
+  "script": "latin",
+  "grammarMode": "conjugation",
+  "pronouns": [
+    "Yo",
+    "Tú",
+    "Él / ella / usted",
+    "Nosotros / nosotras",
+    "Vosotros / vosotras",
+    "Ellos / ellas / ustedes"
+  ],
+  "pronounLabels": [
+    "Je",
+    "Tu",
+    "Il / elle / vous (politesse)",
+    "Nous",
+    "Vous (Espagne)",
+    "Ils / elles / vous (pluriel)"
+  ],
+  "levels": [
+    {
+      "code": "A1",
+      "name": "Premiers pas",
+      "count": 10
+    },
+    {
+      "code": "A2",
+      "name": "Autonomie élémentaire",
+      "count": 10
+    },
+    {
+      "code": "B1",
+      "name": "Intermédiaire",
+      "count": 12
+    },
+    {
+      "code": "B2",
+      "name": "Intermédiaire avancé",
+      "count": 16
+    },
+    {
+      "code": "C1",
+      "name": "Avancé",
+      "count": 16
+    }
+  ],
+  "immersion": {
+    "names": [
+      "Lecciones",
+      "Vocabulario",
+      "Ejercicios",
+      "Laboratorio de conjugación",
+      "Comprensión oral",
+      "Expresión oral",
+      "Examen",
+      "Resultados"
+    ],
+    "back": "Volver a los módulos",
+    "summary": "Índice",
+    "listen": "Escuchar",
+    "slow": "Más despacio",
+    "done": "Terminar esta sección",
+    "verify": "Comprobar",
+    "voice": "Voz automática",
+    "prep": "Preparación",
+    "help": "Explicaciones y traducción en francés",
+    "read": "Lee la frase e identifica la construcción gramatical.",
+    "gap": "Completa la frase con la forma adecuada.",
+    "write": "Reformula la frase sin cambiar el sentido. Después, escribe un ejemplo de tu vida.",
+    "oral": "Explica la situación con tus propias palabras. Da un ejemplo y justifica tu elección.",
+    "dict": "Escucha y escribe exactamente lo que oyes.",
+    "model": "Ejemplo en contexto",
+    "review": "Compara tu respuesta con el ejemplo. Comprueba el sentido, la concordancia y el registro.",
+    "advanced": "Presenta una postura, una objeción y una conclusión fundamentada.",
+    "correct": "Correcto",
+    "retry": "Consulta la respuesta de referencia",
+    "module": "Módulo",
+    "secret": "Recorrido secreto",
+    "fr": "Actividades de traducción y examen en francés"
+  },
+  "exam": {
+    "steps": [
+      "Vocabulario",
+      "Gramática",
+      "Lectura",
+      "Escritura",
+      "Escucha",
+      "Expresión oral"
+    ],
+    "step": "Etapa",
+    "next": "Continuar",
+    "prev": "Anterior",
+    "finish": "Corregir",
+    "missing": "Responde a todas las preguntas y confirma las notas de 0 a 15.",
+    "write": "Redacta un texto sobre la situación: presenta una postura, una justificación, una objeción y una conclusión.",
+    "speak": "Expón tu postura, presenta un contraargumento y concluye.",
+    "note": "Nota confirmada /15",
+    "read": "Lee y completa la frase sin consultar la traducción.",
+    "lex": "Completa la expresión en su contexto.",
+    "result": "Resultado",
+    "manual": "Evaluación manual",
+    "ref": "Respuesta de referencia",
+    "pending": "Aún no realizado",
+    "pass": "Aprobado",
+    "fail": "Repasar"
+  },
+  "diagnostic": [],
+  "modules": [
+    {
+      "id": 1,
+      "level": "A1",
+      "title": "Se présenter",
+      "focus": "Identité et présentation",
+      "sentences": [
+        {
+          "fr": "Je suis étudiant.",
+          "target": "Soy estudiante."
+        },
+        {
+          "fr": "Enchanté, je m’appelle Pablo.",
+          "target": "Encantado, me llamo Pablo."
+        },
+        {
+          "fr": "Nous sommes étudiants.",
+          "target": "Somos estudiantes."
+        }
+      ],
+      "nativeContext": "Encantado, me llamo Pablo.",
+      "gapWord": "Soy",
+      "grammarNote": "Ser — être : identité, origine, profession ou caractéristique. Soy estudiante = je suis étudiant.\nEstar — être : état ou localisation. Estoy en casa = je suis chez moi. La distinction ne se réduit pas à permanent/temporaire.",
+      "contextNote": "Encantado/a : formule de rencontre ; llamarse : s’appeler.",
+      "pedagogy": {
+        "usage": "Identité, profession et origine : le verbe ne décrit pas nécessairement une qualité permanente.",
+        "forms": [
+          [
+            "ser — être · présent",
+            [
+              "soy",
+              "eres",
+              "es",
+              "somos",
+              "sois",
+              "son"
+            ]
+          ],
+          [
+            "estar — être (état, lieu) · présent",
+            [
+              "estoy",
+              "estás",
+              "está",
+              "estamos",
+              "estáis",
+              "están"
+            ]
+          ]
+        ],
+        "note": "Ser — être : identité, origine, profession ou caractéristique. Soy estudiante = je suis étudiant.\nEstar — être : état ou localisation. Estoy en casa = je suis chez moi. La distinction ne se réduit pas à permanent/temporaire."
+      }
+    },
+    {
+      "id": 2,
+      "level": "A1",
+      "title": "La famille",
+      "focus": "Possession",
+      "sentences": [
+        {
+          "fr": "J’ai deux frères.",
+          "target": "Tengo dos hermanos."
+        },
+        {
+          "fr": "J’ai une sœur aînée.",
+          "target": "Tengo una hermana mayor."
+        },
+        {
+          "fr": "Elle a une sœur.",
+          "target": "Ella tiene una hermana."
+        }
+      ],
+      "nativeContext": "Tengo una hermana mayor.",
+      "gapWord": "Tengo",
+      "grammarNote": "Tener — avoir : exprime une possession, un âge ou une sensation. Tengo hambre = j’ai faim.\nHaber — avoir comme auxiliaire : he comido = j’ai mangé. Il aide à former les temps composés, sans exprimer une possession.\nHay — il y a : forme impersonnelle de haber, identique au singulier et au pluriel. Hay dos restaurantes = il y a deux restaurants.",
+      "contextNote": "Hermana mayor : sœur aînée ; mayor indique ici l’âge.",
+      "pedagogy": {
+        "usage": "Possession, âge et sensations : distinguer le verbe lexical de l’auxiliaire qui accompagne un participe passé.",
+        "forms": [
+          [
+            "tener — avoir · présent",
+            [
+              "tengo",
+              "tienes",
+              "tiene",
+              "tenemos",
+              "tenéis",
+              "tienen"
+            ]
+          ],
+          [
+            "haber — avoir (auxiliaire) · présent",
+            [
+              "he",
+              "has",
+              "ha",
+              "hemos",
+              "habéis",
+              "han"
+            ]
+          ]
+        ],
+        "note": "Tener — avoir : exprime une possession, un âge ou une sensation. Tengo dos hermanos = j’ai deux frères. Tengo hambre = j’ai faim.\nHaber — avoir (auxiliaire) : sert à former les temps composés avec un participe passé. He comido = j’ai mangé. Hemos trabajado = nous avons travaillé.\nHay — il y a : forme impersonnelle de haber, identique au singulier et au pluriel. Hay un banco / Hay dos bancos = il y a une banque / deux banques."
+      }
+    },
+    {
+      "id": 3,
+      "level": "A1",
+      "title": "La maison",
+      "focus": "Localisation",
+      "sentences": [
+        {
+          "fr": "La clé est sur la table.",
+          "target": "La llave está en la mesa."
+        },
+        {
+          "fr": "Où sont les clés ?",
+          "target": "¿Dónde están las llaves?"
+        },
+        {
+          "fr": "Les livres sont dans la chambre.",
+          "target": "Los libros están en el dormitorio."
+        }
+      ],
+      "nativeContext": "¿Dónde están las llaves?",
+      "gapWord": "está",
+      "grammarNote": "estar : lieu d’une personne ou d’un objet ; ser : lieu d’un événement.",
+      "contextNote": "Dónde : où interrogatif ; están s’accorde avec llaves.",
+      "pedagogy": {
+        "usage": "Localisation : identifier ce qui est situé et le lieu ; une préposition introduit généralement ce lieu.",
+        "forms": [
+          [
+            "ser — être · présent",
+            [
+              "soy",
+              "eres",
+              "es",
+              "somos",
+              "sois",
+              "son"
+            ]
+          ],
+          [
+            "estar — être (état, lieu) · présent",
+            [
+              "estoy",
+              "estás",
+              "está",
+              "estamos",
+              "estáis",
+              "están"
+            ]
+          ]
+        ],
+        "note": "estar : lieu d’une personne ou d’un objet ; ser : lieu d’un événement."
+      }
+    },
+    {
+      "id": 4,
+      "level": "A1",
+      "title": "Les repas",
+      "focus": "Expression des goûts",
+      "sentences": [
+        {
+          "fr": "J’aime le café.",
+          "target": "Me gusta el café."
+        },
+        {
+          "fr": "Ça te dit de boire quelque chose ?",
+          "target": "¿Te apetece tomar algo?"
+        },
+        {
+          "fr": "Nous aimons les fruits.",
+          "target": "Nos gustan las frutas."
+        }
+      ],
+      "nativeContext": "¿Te apetece tomar algo?",
+      "gapWord": "gusta",
+      "grammarNote": "Gustar — aimer, plaire : la chose appréciée commande le verbe. Me gusta el café = j’aime le café ; me gustan los libros = j’aime les livres.\nEncantar — adorer : même construction, goût plus marqué. Me encanta bailar = j’adore danser.",
+      "contextNote": "Apetecer : faire envie ; te apetece + infinitif, courant en Espagne.",
+      "pedagogy": {
+        "usage": "Goûts : distinguer une préférence ordinaire d’un enthousiasme marqué.",
+        "forms": [],
+        "note": "Gustar — aimer, plaire : la chose appréciée commande le verbe. Me gusta el café = j’aime le café ; me gustan los libros = j’aime les livres.\nEncantar — adorer : même construction, goût plus marqué. Me encanta bailar = j’adore danser.\nA mí me gusta, a ti te gusta, a él / ella / usted le gusta, a nosotros nos gusta, a vosotros os gusta, a ellos / ellas / ustedes les gusta. Au pluriel de la chose appréciée, gusta devient gustan.\nA usted le gusta et a ustedes les gusta sont les formes de politesse ; ustedes est aussi le pluriel courant en Amérique latine."
+      }
+    },
+    {
+      "id": 5,
+      "level": "A1",
+      "title": "Les achats",
+      "focus": "Quantité et prix",
+      "sentences": [
+        {
+          "fr": "Combien coûte ce livre ?",
+          "target": "¿Cuánto cuesta este libro?"
+        },
+        {
+          "fr": "Peut-on payer par carte ?",
+          "target": "¿Se puede pagar con tarjeta?"
+        },
+        {
+          "fr": "Je veux acheter deux pommes.",
+          "target": "Quiero comprar dos manzanas."
+        }
+      ],
+      "nativeContext": "¿Se puede pagar con tarjeta?",
+      "gapWord": "cuesta",
+      "grammarNote": "costar : cuesta au singulier, cuestan au pluriel ; ¿cuánto cuesta?",
+      "contextNote": "Se puede + infinitif : possibilité impersonnelle ; tarjeta : carte bancaire.",
+      "pedagogy": {
+        "usage": "Prix : la question demande un montant ; la forme verbale dépend de la construction et du sujet.",
+        "forms": [
+          [
+            "costar — coûter · présent",
+            [
+              "cuesto",
+              "cuestas",
+              "cuesta",
+              "costamos",
+              "costáis",
+              "cuestan"
+            ]
+          ]
+        ],
+        "note": "costar : cuesta au singulier, cuestan au pluriel ; ¿cuánto cuesta?"
+      }
+    },
+    {
+      "id": 6,
+      "level": "A1",
+      "title": "La ville",
+      "focus": "Direction et déplacement",
+      "sentences": [
+        {
+          "fr": "Je vais à la gare.",
+          "target": "Voy a la estación."
+        },
+        {
+          "fr": "Par où va-t-on au centre ?",
+          "target": "¿Por dónde se va al centro?"
+        },
+        {
+          "fr": "Nous allons au musée.",
+          "target": "Vamos al museo."
+        }
+      ],
+      "nativeContext": "¿Por dónde se va al centro?",
+      "gapWord": "Voy",
+      "grammarNote": "ir : voy, vas, va, vamos, vais, van ; a + el = al.",
+      "contextNote": "Por dónde : par quel chemin ; se va : tournure impersonnelle.",
+      "pedagogy": {
+        "usage": "Déplacement : distinguer la destination d’une intention future.",
+        "forms": [
+          [
+            "ir — aller · présent",
+            [
+              "voy",
+              "vas",
+              "va",
+              "vamos",
+              "vais",
+              "van"
+            ]
+          ]
+        ],
+        "note": "ir : voy, vas, va, vamos, vais, van ; a + el = al."
+      }
+    },
+    {
+      "id": 7,
+      "level": "A1",
+      "title": "La journée",
+      "focus": "Présent et habitudes",
+      "sentences": [
+        {
+          "fr": "Je travaille le matin.",
+          "target": "Trabajo por la mañana."
+        },
+        {
+          "fr": "J’ai l’habitude de me lever tôt.",
+          "target": "Suelo levantarme temprano."
+        },
+        {
+          "fr": "Elle étudie le soir.",
+          "target": "Ella estudia por la noche."
+        }
+      ],
+      "nativeContext": "Suelo levantarme temprano.",
+      "gapWord": "Trabajo",
+      "grammarNote": "Présent en -ar : trabajo, trabajas, trabaja, trabajamos, trabajáis, trabajan.",
+      "contextNote": "Soler + infinitif : avoir l’habitude ; levantarme : me lever.",
+      "pedagogy": {
+        "usage": "Routine : le présent exprime ici une habitude, non une action forcément en cours.",
+        "forms": [
+          [
+            "trabajar — travailler · présent",
+            [
+              "trabajo",
+              "trabajas",
+              "trabaja",
+              "trabajamos",
+              "trabajáis",
+              "trabajan"
+            ]
+          ]
+        ],
+        "note": "Présent en -ar : trabajo, trabajas, trabaja, trabajamos, trabajáis, trabajan."
+      }
+    },
+    {
+      "id": 8,
+      "level": "A1",
+      "title": "Le temps",
+      "focus": "Heures et rendez-vous",
+      "sentences": [
+        {
+          "fr": "Le cours commence à neuf heures.",
+          "target": "La clase empieza a las nueve."
+        },
+        {
+          "fr": "Il est huit heures moins le quart.",
+          "target": "Son las ocho menos cuarto."
+        },
+        {
+          "fr": "La réunion finit à midi.",
+          "target": "La reunión termina al mediodía."
+        }
+      ],
+      "nativeContext": "Son las ocho menos cuarto.",
+      "gapWord": "empieza",
+      "grammarNote": "empezar : empieza (e devient ie) ; terminar : termina. A las nueve indique l’heure.",
+      "contextNote": "Menos cuarto : moins le quart ; son las avec les heures plurielles.",
+      "pedagogy": {
+        "usage": "Horaires : distinguer l’heure précise de la durée.",
+        "forms": [
+          [
+            "empezar — commencer · présent",
+            [
+              "empiezo",
+              "empiezas",
+              "empieza",
+              "empezamos",
+              "empezáis",
+              "empiezan"
+            ]
+          ],
+          [
+            "terminar — terminer · présent",
+            [
+              "termino",
+              "terminas",
+              "termina",
+              "terminamos",
+              "termináis",
+              "terminan"
+            ]
+          ]
+        ],
+        "note": "empezar : empieza (e devient ie) ; terminar : termina. A las nueve indique l’heure."
+      }
+    },
+    {
+      "id": 9,
+      "level": "A1",
+      "title": "Le travail",
+      "focus": "Présent et profession",
+      "sentences": [
+        {
+          "fr": "Je travaille dans une entreprise.",
+          "target": "Trabajo en una empresa."
+        },
+        {
+          "fr": "Je travaille dans le graphisme.",
+          "target": "Me dedico al diseño gráfico."
+        },
+        {
+          "fr": "Nous travaillons en équipe.",
+          "target": "Trabajamos en equipo."
+        }
+      ],
+      "nativeContext": "Me dedico al diseño gráfico.",
+      "gapWord": "Trabajo",
+      "grammarNote": "trabajar en : travailler dans ; trabajar para : travailler pour.",
+      "contextNote": "Dedicarse a : exercer une activité ; diseño gráfico : graphisme.",
+      "pedagogy": {
+        "usage": "Travail : distinguer l’employeur, le secteur et la fonction exercée.",
+        "forms": [
+          [
+            "trabajar — travailler · présent",
+            [
+              "trabajo",
+              "trabajas",
+              "trabaja",
+              "trabajamos",
+              "trabajáis",
+              "trabajan"
+            ]
+          ]
+        ],
+        "note": "trabajar en : travailler dans ; trabajar para : travailler pour."
+      }
+    },
+    {
+      "id": 10,
+      "level": "A1",
+      "title": "Le budget",
+      "focus": "Nombres et dépenses",
+      "sentences": [
+        {
+          "fr": "Je dépense vingt euros par jour.",
+          "target": "Gasto veinte euros al día."
+        },
+        {
+          "fr": "Il me reste vingt euros.",
+          "target": "Me quedan veinte euros."
+        },
+        {
+          "fr": "Nous économisons cinquante euros.",
+          "target": "Ahorramos cincuenta euros."
+        }
+      ],
+      "nativeContext": "Me quedan veinte euros.",
+      "gapWord": "Gasto",
+      "grammarNote": "gastar : dépenser ; ahorrar : économiser ; al día = par jour.",
+      "contextNote": "Quedar : rester ; me quedan s’accorde avec veinte euros.",
+      "pedagogy": {
+        "usage": "Budget : distinguer l’argent dépensé de l’argent mis de côté.",
+        "forms": [
+          [
+            "gastar — dépenser · présent",
+            [
+              "gasto",
+              "gastas",
+              "gasta",
+              "gastamos",
+              "gastáis",
+              "gastan"
+            ]
+          ],
+          [
+            "ahorrar — économiser · présent",
+            [
+              "ahorro",
+              "ahorras",
+              "ahorra",
+              "ahorramos",
+              "ahorráis",
+              "ahorran"
+            ]
+          ]
+        ],
+        "note": "gastar : dépenser ; ahorrar : économiser ; al día = par jour."
+      }
+    },
+    {
+      "id": 11,
+      "level": "A2",
+      "title": "Les loisirs",
+      "focus": "Verbes de préférence",
+      "sentences": [
+        {
+          "fr": "Je préfère lire le soir.",
+          "target": "Prefiero leer por la noche."
+        },
+        {
+          "fr": "J’adore sortir manger des tapas.",
+          "target": "Me encanta salir de tapas."
+        },
+        {
+          "fr": "Je travaille le matin.",
+          "target": "Trabajo por la mañana."
+        }
+      ],
+      "nativeContext": "Me encanta salir de tapas.",
+      "gapWord": "Prefiero",
+      "grammarNote": "preferir : prefiero, prefiere ; gustar : apprécier.",
+      "contextNote": "Salir de tapas : sortir manger des tapas, usage espagnol.",
+      "pedagogy": {
+        "usage": "Préférence : préciser l’activité ou l’objet préféré.",
+        "forms": [
+          [
+            "preferir — préférer · présent",
+            [
+              "prefiero",
+              "prefieres",
+              "prefiere",
+              "preferimos",
+              "preferís",
+              "prefieren"
+            ]
+          ]
+        ],
+        "note": "preferir : prefiero, prefiere ; gustar : apprécier."
+      }
+    },
+    {
+      "id": 12,
+      "level": "A2",
+      "title": "La météo",
+      "focus": "Expressions impersonnelles",
+      "sentences": [
+        {
+          "fr": "Il pleut depuis ce matin.",
+          "target": "Llueve desde esta mañana."
+        },
+        {
+          "fr": "Il fait une chaleur incroyable.",
+          "target": "Hace un calor que no veas."
+        },
+        {
+          "fr": "Je préfère lire le soir.",
+          "target": "Prefiero leer por la noche."
+        }
+      ],
+      "nativeContext": "Hace un calor que no veas.",
+      "gapWord": "Llueve",
+      "grammarNote": "llover : llueve, forme impersonnelle ; desde indique le point de départ.",
+      "contextNote": "Que no veas : intensif familier ; hace calor : il fait chaud.",
+      "pedagogy": {
+        "usage": "Météo : la pluie est un phénomène impersonnel ; le repère temporel précise son début.",
+        "forms": [],
+        "note": "Llover — pleuvoir : verbe normalement impersonnel. Llueve = il pleut. Está lloviendo = il est en train de pleuvoir.\nDesde — depuis : indique le point de départ."
+      }
+    },
+    {
+      "id": 13,
+      "level": "A2",
+      "title": "Le restaurant",
+      "focus": "Demandes polies",
+      "sentences": [
+        {
+          "fr": "Je voudrais une table pour deux.",
+          "target": "Quisiera una mesa para dos."
+        },
+        {
+          "fr": "Vous nous apportez l’addition, s’il vous plaît ?",
+          "target": "¿Nos trae la cuenta, por favor?"
+        },
+        {
+          "fr": "Je préfère lire le soir.",
+          "target": "Prefiero leer por la noche."
+        }
+      ],
+      "nativeContext": "¿Nos trae la cuenta, por favor?",
+      "gapWord": "Quisiera",
+      "grammarNote": "quisiera + nom ou infinitif : demande polie ; quiero est plus direct.",
+      "contextNote": "Traer : apporter ; nos trae formule une demande polie avec usted.",
+      "pedagogy": {
+        "usage": "Demande polie : la forme atténuée laisse davantage de place à l’interlocuteur.",
+        "forms": [
+          [
+            "querer — vouloir · imparfait du subjonctif (demande polie)",
+            [
+              "quisiera",
+              "quisieras",
+              "quisiera",
+              "quisiéramos",
+              "quisierais",
+              "quisieran"
+            ]
+          ]
+        ],
+        "note": "quisiera + nom ou infinitif : demande polie ; quiero est plus direct."
+      }
+    },
+    {
+      "id": 14,
+      "level": "A2",
+      "title": "Les transports",
+      "focus": "Obligation",
+      "sentences": [
+        {
+          "fr": "Il faut changer de train ici.",
+          "target": "Hay que cambiar de tren aquí."
+        },
+        {
+          "fr": "Dois-je changer de ligne ?",
+          "target": "¿Tengo que hacer transbordo?"
+        },
+        {
+          "fr": "Il pleut depuis ce matin.",
+          "target": "Llueve desde esta mañana."
+        }
+      ],
+      "nativeContext": "¿Tengo que hacer transbordo?",
+      "gapWord": "cambiar",
+      "grammarNote": "hay que + infinitif : nécessité générale ; tener que : obligation personnelle.",
+      "contextNote": "Hacer transbordo : changer de transport ; tener que : devoir.",
+      "pedagogy": {
+        "usage": "Nécessité : distinguer une règle générale d’une obligation personnelle.",
+        "forms": [
+          [
+            "tener que — devoir · présent",
+            [
+              "tengo que",
+              "tienes que",
+              "tiene que",
+              "tenemos que",
+              "tenéis que",
+              "tienen que"
+            ]
+          ]
+        ],
+        "note": "hay que + infinitif : nécessité générale ; tener que : obligation personnelle."
+      }
+    },
+    {
+      "id": 15,
+      "level": "A2",
+      "title": "La santé",
+      "focus": "Expression de la douleur",
+      "sentences": [
+        {
+          "fr": "J’ai mal à la tête.",
+          "target": "Me duele la cabeza."
+        },
+        {
+          "fr": "J’ai un peu le vertige.",
+          "target": "Me encuentro un poco mareado."
+        },
+        {
+          "fr": "Nous allons visiter la côte.",
+          "target": "Vamos a visitar la costa."
+        }
+      ],
+      "nativeContext": "Me encuentro un poco mareado.",
+      "gapWord": "duele",
+      "grammarNote": "doler : me duele + singulier, me duelen + pluriel ; tener dolor de est aussi possible.",
+      "contextNote": "Encontrarse : se sentir ; mareado : étourdi ou nauséeux selon le contexte.",
+      "pedagogy": {
+        "usage": "Santé : exprimer le symptôme sans traduire mot à mot les constructions françaises.",
+        "forms": [],
+        "note": "Doler — faire mal. Me duele la cabeza : j’ai mal à la tête. Me duelen los pies : j’ai mal aux pieds. Le verbe s’accorde avec la partie du corps ; me, te, le, nos, os, les indiquent la personne qui ressent la douleur."
+      }
+    },
+    {
+      "id": 16,
+      "level": "A2",
+      "title": "Les invitations",
+      "focus": "Propositions",
+      "sentences": [
+        {
+          "fr": "Veux-tu venir avec nous ?",
+          "target": "¿Quieres venir con nosotros?"
+        },
+        {
+          "fr": "Tu viens dîner ?",
+          "target": "¿Te vienes a cenar?"
+        },
+        {
+          "fr": "Il faut changer de train ici.",
+          "target": "Hay que cambiar de tren aquí."
+        }
+      ],
+      "nativeContext": "¿Te vienes a cenar?",
+      "gapWord": "Quieres",
+      "grammarNote": "querer : vouloir ; quisiera : demande plus polie.",
+      "contextNote": "Venirse : venir avec quelqu’un, courant en Espagne ; a cenar : pour dîner.",
+      "pedagogy": {
+        "usage": "Invitation : distinguer la proposition amicale de la demande formelle.",
+        "forms": [
+          [
+            "querer — vouloir, aimer · présent",
+            [
+              "quiero",
+              "quieres",
+              "quiere",
+              "queremos",
+              "queréis",
+              "quieren"
+            ]
+          ]
+        ],
+        "note": "querer : vouloir ; quisiera : demande plus polie."
+      }
+    },
+    {
+      "id": 17,
+      "level": "A2",
+      "title": "Les souvenirs",
+      "focus": "Passé accompli",
+      "sentences": [
+        {
+          "fr": "Hier, j’ai rencontré un ami.",
+          "target": "Ayer me encontré con un amigo."
+        },
+        {
+          "fr": "J’ai croisé une amie.",
+          "target": "Me crucé con una amiga."
+        },
+        {
+          "fr": "J’ai mal à la tête.",
+          "target": "Me duele la cabeza."
+        }
+      ],
+      "nativeContext": "Me crucé con una amiga.",
+      "gapWord": "encontré",
+      "grammarNote": "Encontrarse con alguien : rencontrer quelqu’un, souvent par hasard. Conocer a alguien : faire sa connaissance.",
+      "contextNote": "Cruzarse con : croiser par hasard ; me crucé est au passé simple.",
+      "pedagogy": {
+        "usage": "Passé accompli : le repère temporel situe un événement terminé.",
+        "forms": [
+          [
+            "encontrarse — rencontrer · passé simple",
+            [
+              "me encontré",
+              "te encontraste",
+              "se encontró",
+              "nos encontramos",
+              "os encontrasteis",
+              "se encontraron"
+            ]
+          ]
+        ],
+        "note": "Encontrarse con alguien : rencontrer quelqu’un, souvent par hasard. Conocer a alguien : faire sa connaissance."
+      }
+    },
+    {
+      "id": 18,
+      "level": "A2",
+      "title": "Le logement",
+      "focus": "Description au passé",
+      "sentences": [
+        {
+          "fr": "L’appartement était très lumineux.",
+          "target": "El apartamento era muy luminoso."
+        },
+        {
+          "fr": "L’appartement donne sur une cour intérieure.",
+          "target": "El piso da a un patio interior."
+        },
+        {
+          "fr": "Cette chemise est moins chère.",
+          "target": "Esta camisa es más barata."
+        }
+      ],
+      "nativeContext": "El piso da a un patio interior.",
+      "gapWord": "era",
+      "grammarNote": "Imparfait : era, estaba ; description ou état passé.",
+      "contextNote": "Piso : appartement en Espagne ; dar a : donner sur.",
+      "pedagogy": {
+        "usage": "Description passée : le verbe situe une caractéristique ou un état dans le passé.",
+        "forms": [
+          [
+            "ser — être · imparfait",
+            [
+              "era",
+              "eras",
+              "era",
+              "éramos",
+              "erais",
+              "eran"
+            ]
+          ]
+        ],
+        "note": "Imparfait : era, estaba ; description ou état passé."
+      }
+    },
+    {
+      "id": 19,
+      "level": "A2",
+      "title": "Les projets",
+      "focus": "Intention",
+      "sentences": [
+        {
+          "fr": "Je compte déménager en juin.",
+          "target": "Tengo pensado mudarme en junio."
+        },
+        {
+          "fr": "Je compte m’inscrire à un cours.",
+          "target": "Tengo pensado apuntarme a un curso."
+        },
+        {
+          "fr": "Veux-tu venir avec nous ?",
+          "target": "¿Quieres venir con nosotros?"
+        }
+      ],
+      "nativeContext": "Tengo pensado apuntarme a un curso.",
+      "gapWord": "pensado",
+      "grammarNote": "tener pensado + infinitif : avoir l’intention ; mudarse : déménager.",
+      "contextNote": "Tener pensado + infinitif : avoir l’intention ; apuntarse a : s’inscrire.",
+      "pedagogy": {
+        "usage": "Intention : le projet n’est pas encore présenté comme réalisé.",
+        "forms": [
+          [
+            "tener — avoir · présent",
+            [
+              "tengo",
+              "tienes",
+              "tiene",
+              "tenemos",
+              "tenéis",
+              "tienen"
+            ]
+          ]
+        ],
+        "note": "tener pensado + infinitif : avoir l’intention ; mudarse : déménager."
+      }
+    },
+    {
+      "id": 20,
+      "level": "A2",
+      "title": "Les habitudes passées",
+      "focus": "Imparfait et habitudes",
+      "sentences": [
+        {
+          "fr": "Avant, nous prenions le bus.",
+          "target": "Antes tomábamos el autobús."
+        },
+        {
+          "fr": "Enfant, je jouais habituellement dans la rue.",
+          "target": "De pequeño solía jugar en la calle."
+        },
+        {
+          "fr": "L’appartement était très lumineux.",
+          "target": "El apartamento era muy luminoso."
+        }
+      ],
+      "nativeContext": "De pequeño solía jugar en la calle.",
+      "gapWord": "tomábamos",
+      "grammarNote": "Imparfait en -aba : tomábamos, habitude passée.",
+      "contextNote": "De pequeño : enfant ; solía + infinitif : habitude passée.",
+      "pedagogy": {
+        "usage": "Habitude passée : l’action était répétée, contrairement à un événement ponctuel.",
+        "forms": [
+          [
+            "tomar — prendre · imparfait",
+            [
+              "tomaba",
+              "tomabas",
+              "tomaba",
+              "tomábamos",
+              "tomabais",
+              "tomaban"
+            ]
+          ]
+        ],
+        "note": "Imparfait en -aba : tomábamos, habitude passée."
+      }
+    },
+    {
+      "id": 21,
+      "level": "B1",
+      "title": "Les expériences",
+      "focus": "Bilan d’expérience",
+      "sentences": [
+        {
+          "fr": "Je n’ai jamais visité cette région.",
+          "target": "Nunca he visitado esta región."
+        },
+        {
+          "fr": "Es-tu déjà allé à Lima ?",
+          "target": "¿Alguna vez has estado en Lima?"
+        },
+        {
+          "fr": "Je compte déménager en juin.",
+          "target": "Tengo pensado mudarme en junio."
+        }
+      ],
+      "nativeContext": "¿Alguna vez has estado en Lima?",
+      "gapWord": "visitado",
+      "grammarNote": "nunca + haber au présent + participe : nunca he visitado ; usage variable selon la région.",
+      "contextNote": "Alguna vez : déjà ; has estado : expérience au passé composé.",
+      "pedagogy": {
+        "usage": "Expérience : distinguer le bilan d’expérience d’un événement daté.",
+        "forms": [
+          [
+            "haber — avoir (auxiliaire) · présent",
+            [
+              "he",
+              "has",
+              "ha",
+              "hemos",
+              "habéis",
+              "han"
+            ]
+          ]
+        ],
+        "note": "nunca + haber au présent + participe : nunca he visitado ; usage variable selon la région."
+      }
+    },
+    {
+      "id": 22,
+      "level": "B1",
+      "title": "Les imprévus",
+      "focus": "Cause et conséquence",
+      "sentences": [
+        {
+          "fr": "Le vol a été annulé à cause du brouillard.",
+          "target": "El vuelo fue cancelado por la niebla."
+        },
+        {
+          "fr": "J’ai égaré ma valise.",
+          "target": "Se me ha perdido la maleta."
+        },
+        {
+          "fr": "Pouvez-vous me dire où signer ?",
+          "target": "¿Puede decirme dónde firmar?"
+        }
+      ],
+      "nativeContext": "Se me ha perdido la maleta.",
+      "gapWord": "cancelado",
+      "grammarNote": "ser + participe : fue cancelado ; por introduit la cause.",
+      "contextNote": "Se me ha perdido : perte involontaire ; maleta : valise.",
+      "pedagogy": {
+        "usage": "Voix passive : le sujet subit l’action ; l’auteur peut rester non précisé.",
+        "forms": [
+          [
+            "ser cancelado — être annulé · passé simple",
+            [
+              "fui cancelado",
+              "fuiste cancelado",
+              "fue cancelado",
+              "fuimos cancelados",
+              "fuisteis cancelados",
+              "fueron cancelados"
+            ]
+          ]
+        ],
+        "note": "ser + participe : fue cancelado ; por introduit la cause."
+      }
+    },
+    {
+      "id": 23,
+      "level": "B1",
+      "title": "Les relations",
+      "focus": "Pronoms et réciprocité",
+      "sentences": [
+        {
+          "fr": "Nous nous écrivons chaque semaine.",
+          "target": "Nos escribimos cada semana."
+        },
+        {
+          "fr": "Nous nous entendons à merveille.",
+          "target": "Nos llevamos de maravilla."
+        },
+        {
+          "fr": "Je n’ai jamais visité cette région.",
+          "target": "Nunca he visitado esta región."
+        }
+      ],
+      "nativeContext": "Nos llevamos de maravilla.",
+      "gapWord": "escribimos",
+      "grammarNote": "nos escribimos : réciprocité ; te quiero et te amo expriment l’amour, avec intensité variable selon la région ; me gustas : attirance. Querer exprime une affection ou un désir ; amar exprime l’amour, souvent plus intense selon la région et la relation. Te quiero et te amo peuvent tous deux signifier je t’aime.",
+      "contextNote": "Llevarse bien : bien s’entendre ; de maravilla intensifie.",
+      "pedagogy": {
+        "usage": "Réciprocité : chaque personne accomplit l’action envers l’autre.",
+        "forms": [],
+        "note": "nos escribimos : réciprocité ; te quiero et te amo expriment l’amour, avec intensité variable selon la région ; me gustas : attirance. Querer exprime une affection ou un désir ; amar exprime l’amour, souvent plus intense selon la région et la relation. Te quiero et te amo peuvent tous deux signifier je t’aime. Les formes réciproques concernent les sujets pluriels : nosotros nos escribimos ; vosotros os escribís ; ellos se escriben."
+      }
+    },
+    {
+      "id": 24,
+      "level": "B1",
+      "title": "Les médias",
+      "focus": "Discours rapporté",
+      "sentences": [
+        {
+          "fr": "Elle a dit que le musée était fermé.",
+          "target": "Dijo que el museo estaba cerrado."
+        },
+        {
+          "fr": "Apparemment, ils ont reporté la diffusion de la nouvelle.",
+          "target": "Al parecer, han aplazado la noticia."
+        },
+        {
+          "fr": "Le vol a été annulé à cause du brouillard.",
+          "target": "El vuelo fue cancelado por la niebla."
+        }
+      ],
+      "nativeContext": "Al parecer, han aplazado la noticia.",
+      "gapWord": "Dijo",
+      "grammarNote": "dijo que : discours rapporté ; estaba décrit un état passé.",
+      "contextNote": "Al parecer : apparemment ; aplazar : reporter.",
+      "pedagogy": {
+        "usage": "Discours rapporté : restituer les paroles sans les citer directement.",
+        "forms": [
+          [
+            "estar — être · imparfait",
+            [
+              "estaba",
+              "estabas",
+              "estaba",
+              "estábamos",
+              "estabais",
+              "estaban"
+            ]
+          ]
+        ],
+        "note": "dijo que : discours rapporté ; estaba décrit un état passé."
+      }
+    },
+    {
+      "id": 25,
+      "level": "B1",
+      "title": "Les études",
+      "focus": "But",
+      "sentences": [
+        {
+          "fr": "J’étudie pour améliorer mon niveau.",
+          "target": "Estudio para mejorar mi nivel."
+        },
+        {
+          "fr": "Je prépare un concours de la fonction publique.",
+          "target": "Estoy preparando una oposición."
+        },
+        {
+          "fr": "Tu devrais réserver à l’avance.",
+          "target": "Deberías reservar con antelación."
+        }
+      ],
+      "nativeContext": "Estoy preparando una oposición.",
+      "gapWord": "Estudio",
+      "grammarNote": "para + infinitif : but avec le même sujet ; para que + subjonctif sinon.",
+      "contextNote": "Oposición : concours de la fonction publique en Espagne.",
+      "pedagogy": {
+        "usage": "But : la construction indique le résultat recherché, pas la cause.",
+        "forms": [],
+        "note": "para + infinitif : but avec le même sujet ; para que + subjonctif sinon."
+      }
+    },
+    {
+      "id": 26,
+      "level": "B1",
+      "title": "La culture",
+      "focus": "Relatives",
+      "sentences": [
+        {
+          "fr": "C’est un film qui raconte une histoire vraie.",
+          "target": "Es una película que cuenta una historia real."
+        },
+        {
+          "fr": "Le musée mérite une visite.",
+          "target": "Merece la pena visitar el museo."
+        },
+        {
+          "fr": "Elle a dit que le musée était fermé.",
+          "target": "Dijo que el museo estaba cerrado."
+        }
+      ],
+      "nativeContext": "Merece la pena visitar el museo.",
+      "gapWord": "cuenta",
+      "grammarNote": "que : relatif sujet ou objet ; contar : raconter.",
+      "contextNote": "Merecer la pena : valoir le coup ; visitar sans préposition.",
+      "pedagogy": {
+        "usage": "Relative : la proposition apporte une information sur un nom.",
+        "forms": [
+          [
+            "contar — raconter, compter · présent",
+            [
+              "cuento",
+              "cuentas",
+              "cuenta",
+              "contamos",
+              "contáis",
+              "cuentan"
+            ]
+          ]
+        ],
+        "note": "que : relatif sujet ou objet ; contar : raconter."
+      }
+    },
+    {
+      "id": 27,
+      "level": "B1",
+      "title": "Les réunions",
+      "focus": "Organisation temporelle",
+      "sentences": [
+        {
+          "fr": "Nous commencerons dès que tout le monde sera arrivé.",
+          "target": "Empezaremos en cuanto lleguen todos."
+        },
+        {
+          "fr": "Nous sommes convenus de revoir le procès-verbal.",
+          "target": "Quedamos en revisar el acta."
+        },
+        {
+          "fr": "J’étudie pour améliorer mon niveau.",
+          "target": "Estudio para mejorar mi nivel."
+        }
+      ],
+      "nativeContext": "Quedamos en revisar el acta.",
+      "gapWord": "lleguen",
+      "grammarNote": "en cuanto + subjonctif présent pour le futur : lleguen.",
+      "contextNote": "Quedar en + infinitif : convenir de ; acta : procès-verbal.",
+      "pedagogy": {
+        "usage": "Temps futur : l’action principale dépend du moment où une autre action se réalise.",
+        "forms": [
+          [
+            "llegar — arriver · subjonctif présent",
+            [
+              "llegue",
+              "llegues",
+              "llegue",
+              "lleguemos",
+              "lleguéis",
+              "lleguen"
+            ]
+          ]
+        ],
+        "note": "en cuanto + subjonctif présent pour le futur : lleguen."
+      }
+    },
+    {
+      "id": 28,
+      "level": "B1",
+      "title": "Le recrutement",
+      "focus": "Expérience professionnelle",
+      "sentences": [
+        {
+          "fr": "J’ai travaillé pendant trois ans dans ce secteur.",
+          "target": "Trabajé durante tres años en ese sector."
+        },
+        {
+          "fr": "Je travaille dans le secteur depuis trois ans.",
+          "target": "Llevo tres años trabajando en el sector."
+        },
+        {
+          "fr": "Si tu as besoin d’aide, appelle-moi.",
+          "target": "Si necesitas ayuda, llámame."
+        }
+      ],
+      "nativeContext": "Llevo tres años trabajando en el sector.",
+      "gapWord": "Trabajé",
+      "grammarNote": "trabajé : passé accompli ; durante indique une durée.",
+      "contextNote": "Llevar + durée + gérondif : action toujours en cours.",
+      "pedagogy": {
+        "usage": "Durée : vérifier si la période est terminée ou se poursuit.",
+        "forms": [
+          [
+            "trabajar — travailler · passé simple",
+            [
+              "trabajé",
+              "trabajaste",
+              "trabajó",
+              "trabajamos",
+              "trabajasteis",
+              "trabajaron"
+            ]
+          ]
+        ],
+        "note": "trabajé : passé accompli ; durante indique une durée."
+      }
+    },
+    {
+      "id": 29,
+      "level": "B1",
+      "title": "Les responsabilités",
+      "focus": "Obligation passée",
+      "sentences": [
+        {
+          "fr": "Nous avons dû modifier le calendrier.",
+          "target": "Tuvimos que modificar el calendario."
+        },
+        {
+          "fr": "On m’a chargé de coordonner l’équipe.",
+          "target": "Me encargaron coordinar al equipo."
+        },
+        {
+          "fr": "C’est un film qui raconte une histoire vraie.",
+          "target": "Es una película que cuenta una historia real."
+        }
+      ],
+      "nativeContext": "Me encargaron coordinar al equipo.",
+      "gapWord": "Tuvimos",
+      "grammarNote": "tener que au passé : tuvimos que + infinitif.",
+      "contextNote": "Encargar a alguien + infinitif : confier une tâche ; coordinar : coordonner.",
+      "pedagogy": {
+        "usage": "Obligation passée : la nécessité est située dans le passé.",
+        "forms": [
+          [
+            "tener que — devoir · passé",
+            [
+              "tuve que",
+              "tuviste que",
+              "tuvo que",
+              "tuvimos que",
+              "tuvisteis que",
+              "tuvieron que"
+            ]
+          ],
+          [
+            "tener — avoir · présent",
+            [
+              "tengo",
+              "tienes",
+              "tiene",
+              "tenemos",
+              "tenéis",
+              "tienen"
+            ]
+          ]
+        ],
+        "note": "tener que au passé : tuvimos que + infinitif."
+      }
+    },
+    {
+      "id": 30,
+      "level": "B1",
+      "title": "Les clients",
+      "focus": "Demandes et attentes",
+      "sentences": [
+        {
+          "fr": "Le client souhaite que nous répondions rapidement.",
+          "target": "El cliente desea que respondamos rápidamente."
+        },
+        {
+          "fr": "Le client nous a demandé de le prévenir.",
+          "target": "El cliente nos ha pedido que le avisemos."
+        },
+        {
+          "fr": "J’ai travaillé pendant trois ans dans ce secteur.",
+          "target": "Trabajé durante tres años en ese sector."
+        }
+      ],
+      "nativeContext": "El cliente nos ha pedido que le avisemos.",
+      "gapWord": "respondamos",
+      "grammarNote": "querer que + subjonctif : respondamos.",
+      "contextNote": "Pedir que + subjonctif : demander que ; avisemos : que nous prévenions.",
+      "pedagogy": {
+        "usage": "Volonté : distinguer la personne qui formule le souhait de celle qui doit agir.",
+        "forms": [
+          [
+            "responder — répondre · subjonctif présent",
+            [
+              "responda",
+              "respondas",
+              "responda",
+              "respondamos",
+              "respondáis",
+              "respondan"
+            ]
+          ]
+        ],
+        "note": "querer que + subjonctif : respondamos."
+      }
+    },
+    {
+      "id": 31,
+      "level": "B1",
+      "title": "Les délais",
+      "focus": "Concession",
+      "sentences": [
+        {
+          "fr": "Même si le délai est court, nous pouvons réussir.",
+          "target": "Aunque el plazo sea corto, podemos tener éxito."
+        },
+        {
+          "fr": "Nous arriverons à temps à condition qu’il n’y ait pas de retard.",
+          "target": "Llegaremos a tiempo con tal de que no haya retrasos."
+        },
+        {
+          "fr": "Nous avons dû modifier le calendrier.",
+          "target": "Tuvimos que modificar el calendario."
+        }
+      ],
+      "nativeContext": "Llegaremos a tiempo con tal de que no haya retrasos.",
+      "gapWord": "sea",
+      "grammarNote": "aunque + subjonctif : concession hypothétique ; indicatif pour un fait affirmé.",
+      "contextNote": "Con tal de que + subjonctif : à condition que ; haya : forme de haber.",
+      "pedagogy": {
+        "usage": "Concession : un obstacle est reconnu sans empêcher la conclusion.",
+        "forms": [
+          [
+            "ser — être · subjonctif présent",
+            [
+              "sea",
+              "seas",
+              "sea",
+              "seamos",
+              "seáis",
+              "sean"
+            ]
+          ]
+        ],
+        "note": "aunque + subjonctif : concession hypothétique ; indicatif pour un fait affirmé."
+      }
+    },
+    {
+      "id": 32,
+      "level": "B1",
+      "title": "Les décisions",
+      "focus": "Hypothèse",
+      "sentences": [
+        {
+          "fr": "Si j’avais plus de temps, je vérifierais les données.",
+          "target": "Si tuviera más tiempo, comprobaría los datos."
+        },
+        {
+          "fr": "Si je l’avais su, j’aurais agi plus tôt.",
+          "target": "De haberlo sabido, habría actuado antes."
+        },
+        {
+          "fr": "Il faut un plan pour que chacun puisse avancer.",
+          "target": "Hace falta un plan para que todos puedan avanzar."
+        }
+      ],
+      "nativeContext": "De haberlo sabido, habría actuado antes.",
+      "gapWord": "tuviera",
+      "grammarNote": "si + imparfait du subjonctif, conditionnel : tuviera, comprobaría.",
+      "contextNote": "De haberlo sabido : si je l’avais su ; habría actuado : conditionnel passé.",
+      "pedagogy": {
+        "usage": "Hypothèse : la conséquence est envisagée, non affirmée comme réelle.",
+        "forms": [
+          [
+            "tener — avoir · imparfait du subjonctif",
+            [
+              "tuviera",
+              "tuvieras",
+              "tuviera",
+              "tuviéramos",
+              "tuvierais",
+              "tuvieran"
+            ]
+          ]
+        ],
+        "note": "si + imparfait du subjonctif, conditionnel : tuviera, comprobaría."
+      }
+    },
+    {
+      "id": 33,
+      "level": "B2",
+      "title": "Les coûts",
+      "focus": "Comparaison et évolution",
+      "sentences": [
+        {
+          "fr": "Les coûts progressent plus vite que les ventes.",
+          "target": "Los costes crecen más rápido que las ventas."
+        },
+        {
+          "fr": "Les dépenses ont explosé.",
+          "target": "Los gastos se han disparado."
+        },
+        {
+          "fr": "Même si le délai est court, nous pouvons réussir.",
+          "target": "Aunque el plazo sea corto, podemos tener éxito."
+        }
+      ],
+      "nativeContext": "Los gastos se han disparado.",
+      "gapWord": "crecen",
+      "grammarNote": "más rápido que : plus vite que ; costes : coûts.",
+      "contextNote": "Dispararse : augmenter brutalement ; gastos : dépenses.",
+      "pedagogy": {
+        "usage": "Comparaison économique : comparer le rythme de variation, non seulement les montants.",
+        "forms": [
+          [
+            "crecer — croître · présent",
+            [
+              "crezco",
+              "creces",
+              "crece",
+              "crecemos",
+              "crecéis",
+              "crecen"
+            ]
+          ]
+        ],
+        "note": "más rápido que : plus vite que ; costes : coûts."
+      }
+    },
+    {
+      "id": 34,
+      "level": "B2",
+      "title": "Le marché",
+      "focus": "Cause",
+      "sentences": [
+        {
+          "fr": "La demande baisse lorsque les prix augmentent.",
+          "target": "La demanda cae cuando suben los precios."
+        },
+        {
+          "fr": "La demande connaît un regain.",
+          "target": "Hay un repunte de la demanda."
+        },
+        {
+          "fr": "Si j’avais plus de temps, je vérifierais les données.",
+          "target": "Si tuviera más tiempo, comprobaría los datos."
+        }
+      ],
+      "nativeContext": "Hay un repunte de la demanda.",
+      "gapWord": "cae",
+      "grammarNote": "cuando + indicatif : relation habituelle ; caer : baisser.",
+      "contextNote": "Repunte : reprise ou hausse ; demanda : demande économique.",
+      "pedagogy": {
+        "usage": "Relation économique : la phrase décrit une tendance, pas une loi universelle.",
+        "forms": [
+          [
+            "caer — tomber, baisser · présent",
+            [
+              "caigo",
+              "caes",
+              "cae",
+              "caemos",
+              "caéis",
+              "caen"
+            ]
+          ]
+        ],
+        "note": "cuando + indicatif : relation habituelle ; caer : baisser."
+      }
+    },
+    {
+      "id": 35,
+      "level": "B2",
+      "title": "L’inflation",
+      "focus": "Définition et conséquence",
+      "sentences": [
+        {
+          "fr": "L’inflation réduit le pouvoir d’achat.",
+          "target": "La inflación reduce el poder adquisitivo."
+        },
+        {
+          "fr": "Le panier de courses a renchéri.",
+          "target": "La cesta de la compra se ha encarecido."
+        },
+        {
+          "fr": "Le chiffre d’affaires a augmenté de dix pour cent.",
+          "target": "La facturación aumentó un diez por ciento."
+        }
+      ],
+      "nativeContext": "La cesta de la compra se ha encarecido.",
+      "gapWord": "reduce",
+      "grammarNote": "reducir : reduce ; poder adquisitivo : pouvoir d’achat.",
+      "contextNote": "Cesta de la compra : panier de courses ; encarecerse : devenir plus cher.",
+      "pedagogy": {
+        "usage": "Pouvoir d’achat : quantité de biens et services accessible avec un revenu donné.",
+        "forms": [
+          [
+            "poder — pouvoir · présent",
+            [
+              "puedo",
+              "puedes",
+              "puede",
+              "podemos",
+              "podéis",
+              "pueden"
+            ]
+          ],
+          [
+            "reducir — réduire · présent",
+            [
+              "reduzco",
+              "reduces",
+              "reduce",
+              "reducimos",
+              "reducís",
+              "reducen"
+            ]
+          ]
+        ],
+        "note": "reducir : reduce ; poder adquisitivo : pouvoir d’achat."
+      }
+    },
+    {
+      "id": 36,
+      "level": "B2",
+      "title": "Le crédit",
+      "focus": "Condition et coût",
+      "sentences": [
+        {
+          "fr": "Le coût du crédit dépend du taux d’intérêt.",
+          "target": "El coste del crédito depende del tipo de interés."
+        },
+        {
+          "fr": "La mensualité ne reflète pas tout le coût du prêt.",
+          "target": "La cuota mensual no refleja todo el coste del préstamo."
+        },
+        {
+          "fr": "La demande baisse lorsque les prix augmentent.",
+          "target": "La demanda cae cuando suben los precios."
+        }
+      ],
+      "nativeContext": "La cuota mensual no refleja todo el coste del préstamo.",
+      "gapWord": "depende",
+      "grammarNote": "depender de : dépendre de ; tipo de interés : taux d’intérêt.",
+      "contextNote": "Cuota : échéance ; préstamo : prêt ; coste : coût, courant en Espagne.",
+      "pedagogy": {
+        "usage": "Crédit : distinguer le taux d’intérêt du coût total du financement.",
+        "forms": [
+          [
+            "depender — dépendre · présent",
+            [
+              "dependo",
+              "dependes",
+              "depende",
+              "dependemos",
+              "dependéis",
+              "dependen"
+            ]
+          ]
+        ],
+        "note": "depender de : dépendre de ; tipo de interés : taux d’intérêt."
+      }
+    },
+    {
+      "id": 37,
+      "level": "B2",
+      "title": "La rentabilité",
+      "focus": "Opposition",
+      "sentences": [
+        {
+          "fr": "Une hausse du chiffre d’affaires ne garantit pas un bénéfice.",
+          "target": "Un aumento de la facturación no garantiza beneficios."
+        },
+        {
+          "fr": "L’entreprise n’a pas encore atteint le seuil de rentabilité.",
+          "target": "La empresa aún no ha alcanzado el punto de equilibrio."
+        },
+        {
+          "fr": "L’inflation réduit le pouvoir d’achat.",
+          "target": "La inflación reduce el poder adquisitivo."
+        }
+      ],
+      "nativeContext": "La empresa aún no ha alcanzado el punto de equilibrio.",
+      "gapWord": "garantiza",
+      "grammarNote": "facturación : chiffre d’affaires ; beneficio : bénéfice.",
+      "contextNote": "Punto de equilibrio : seuil de rentabilité ; aún no : pas encore.",
+      "pedagogy": {
+        "usage": "Rentabilité : le chiffre d’affaires ne tient pas compte de toutes les charges.",
+        "forms": [],
+        "note": "facturación : chiffre d’affaires ; beneficio : bénéfice."
+      }
+    },
+    {
+      "id": 38,
+      "level": "B2",
+      "title": "Le bilan",
+      "focus": "Voix passive",
+      "sentences": [
+        {
+          "fr": "Les actifs sont financés par des dettes et des capitaux propres.",
+          "target": "Los activos se financian con deuda y patrimonio neto."
+        },
+        {
+          "fr": "Le passif courant dépasse l’actif courant.",
+          "target": "El pasivo corriente supera el activo corriente."
+        },
+        {
+          "fr": "Nous mettons de l’argent de côté pour les imprévus.",
+          "target": "Ahorramos dinero para imprevistos."
+        }
+      ],
+      "nativeContext": "El pasivo corriente supera el activo corriente.",
+      "gapWord": "financian",
+      "grammarNote": "se + verbe au pluriel : se financian ; patrimonio neto : capitaux propres.",
+      "contextNote": "Pasivo corriente : passif à court terme ; activo corriente : actif courant.",
+      "pedagogy": {
+        "usage": "Bilan : les actifs sont financés par des dettes et des capitaux propres.",
+        "forms": [],
+        "note": "se + verbe au pluriel : se financian ; patrimonio neto : capitaux propres."
+      }
+    },
+    {
+      "id": 39,
+      "level": "B2",
+      "title": "La trésorerie",
+      "focus": "Contraste",
+      "sentences": [
+        {
+          "fr": "Une entreprise rentable peut manquer de liquidités.",
+          "target": "Una empresa rentable puede quedarse sin liquidez."
+        },
+        {
+          "fr": "Il existe un décalage entre encaissements et paiements.",
+          "target": "Hay un desfase entre cobros y pagos."
+        },
+        {
+          "fr": "Le coût du crédit dépend du taux d’intérêt.",
+          "target": "El coste del crédito depende del tipo de interés."
+        }
+      ],
+      "nativeContext": "Hay un desfase entre cobros y pagos.",
+      "gapWord": "quedarse",
+      "grammarNote": "quedarse sin : se retrouver sans ; liquidez : liquidités.",
+      "contextNote": "Desfase : décalage ; cobros : encaissements ; pagos : paiements.",
+      "pedagogy": {
+        "usage": "Trésorerie : un bénéfice comptable ne garantit pas des liquidités disponibles.",
+        "forms": [],
+        "note": "quedarse sin : se retrouver sans ; liquidez : liquidités."
+      }
+    },
+    {
+      "id": 40,
+      "level": "B2",
+      "title": "La concurrence",
+      "focus": "Comparaison stratégique",
+      "sentences": [
+        {
+          "fr": "Notre offre se distingue par sa qualité.",
+          "target": "Nuestra oferta se distingue por su calidad."
+        },
+        {
+          "fr": "Notre avantage réside dans le service après-vente.",
+          "target": "Nuestra ventaja radica en el servicio posventa."
+        },
+        {
+          "fr": "Les actifs sont financés par des dettes et des capitaux propres.",
+          "target": "Los activos se financian con deuda y patrimonio neto."
+        }
+      ],
+      "nativeContext": "Nuestra ventaja radica en el servicio posventa.",
+      "gapWord": "distingue",
+      "grammarNote": "distinguirse por : se distinguer par.",
+      "contextNote": "Radicar en : résider dans, registre soutenu ; posventa : après-vente.",
+      "pedagogy": {
+        "usage": "Différenciation : caractéristique qui distingue une offre de ses concurrentes.",
+        "forms": [],
+        "note": "distinguirse por : se distinguer par."
+      }
+    },
+    {
+      "id": 41,
+      "level": "B2",
+      "title": "La négociation",
+      "focus": "Conditionnel de politesse",
+      "sentences": [
+        {
+          "fr": "Nous accepterions ce prix si le délai était garanti.",
+          "target": "Aceptaríamos ese precio si se garantizara el plazo."
+        },
+        {
+          "fr": "Nous serions disposés à faire une concession sur le prix.",
+          "target": "Estaríamos dispuestos a ceder en el precio."
+        },
+        {
+          "fr": "Une entreprise rentable peut manquer de liquidités.",
+          "target": "Una empresa rentable puede quedarse sin liquidez."
+        }
+      ],
+      "nativeContext": "Estaríamos dispuestos a ceder en el precio.",
+      "gapWord": "Aceptaríamos",
+      "grammarNote": "conditionnel + si + imparfait du subjonctif : aceptaríamos, garantizara.",
+      "contextNote": "Estar dispuesto a : être disposé à ; ceder : faire une concession.",
+      "pedagogy": {
+        "usage": "Négociation : une condition doit être satisfaite pour que l’accord soit envisageable.",
+        "forms": [
+          [
+            "aceptar — accepter · conditionnel",
+            [
+              "aceptaría",
+              "aceptarías",
+              "aceptaría",
+              "aceptaríamos",
+              "aceptaríais",
+              "aceptarían"
+            ]
+          ]
+        ],
+        "note": "conditionnel + si + imparfait du subjonctif : aceptaríamos, garantizara."
+      }
+    },
+    {
+      "id": 42,
+      "level": "B2",
+      "title": "Les contrats",
+      "focus": "Obligation juridique",
+      "sentences": [
+        {
+          "fr": "Chaque partie doit respecter les clauses convenues.",
+          "target": "Cada parte debe respetar las cláusulas acordadas."
+        },
+        {
+          "fr": "Le contrat contient une clause pénale.",
+          "target": "El contrato recoge una cláusula de penalización."
+        },
+        {
+          "fr": "Si les rendements diminuent, le risque de perte augmente.",
+          "target": "Si disminuyen los rendimientos, aumenta el riesgo de pérdida."
+        }
+      ],
+      "nativeContext": "El contrato recoge una cláusula de penalización.",
+      "gapWord": "debe",
+      "grammarNote": "deber + infinitif : obligation ; cláusulas acordadas : clauses convenues.",
+      "contextNote": "Recoger : stipuler ici ; cláusula de penalización : clause pénale.",
+      "pedagogy": {
+        "usage": "Contrat : une clause fixe un droit, une obligation ou une condition.",
+        "forms": [
+          [
+            "deber — devoir · présent",
+            [
+              "debo",
+              "debes",
+              "debe",
+              "debemos",
+              "debéis",
+              "deben"
+            ]
+          ]
+        ],
+        "note": "deber + infinitif : obligation ; cláusulas acordadas : clauses convenues."
+      }
+    },
+    {
+      "id": 43,
+      "level": "B2",
+      "title": "La stratégie",
+      "focus": "Priorisation",
+      "sentences": [
+        {
+          "fr": "Il convient de privilégier les projets les plus utiles.",
+          "target": "Conviene priorizar los proyectos más útiles."
+        },
+        {
+          "fr": "Il convient de peser les alternatives avant d’agir.",
+          "target": "Conviene sopesar las alternativas antes de actuar."
+        },
+        {
+          "fr": "Nous accepterions ce prix si le délai était garanti.",
+          "target": "Aceptaríamos ese precio si se garantizara el plazo."
+        }
+      ],
+      "nativeContext": "Conviene sopesar las alternativas antes de actuar.",
+      "gapWord": "Conviene",
+      "grammarNote": "conviene + infinitif : il convient de ; priorizar : privilégier.",
+      "contextNote": "Sopesar : peser les avantages et inconvénients ; conviene : il convient.",
+      "pedagogy": {
+        "usage": "Priorisation : comparer les options selon leur utilité et les ressources disponibles.",
+        "forms": [],
+        "note": "conviene + infinitif : il convient de ; priorizar : privilégier."
+      }
+    },
+    {
+      "id": 44,
+      "level": "B2",
+      "title": "La productivité",
+      "focus": "Relation de cause",
+      "sentences": [
+        {
+          "fr": "L’automatisation permet de réduire les tâches répétitives.",
+          "target": "La automatización permite reducir las tareas repetitivas."
+        },
+        {
+          "fr": "Les procédures internes ont été accélérées.",
+          "target": "Se han agilizado los trámites internos."
+        },
+        {
+          "fr": "Chaque partie doit respecter les clauses convenues.",
+          "target": "Cada parte debe respetar las cláusulas acordadas."
+        }
+      ],
+      "nativeContext": "Se han agilizado los trámites internos.",
+      "gapWord": "permite",
+      "grammarNote": "permitir + infinitif : permettre de ; reducir : réduire.",
+      "contextNote": "Agilizar : accélérer ou simplifier ; trámites : démarches.",
+      "pedagogy": {
+        "usage": "Automatisation : distinguer le moyen technique du résultat obtenu.",
+        "forms": [
+          [
+            "reducir — réduire · présent",
+            [
+              "reduzco",
+              "reduces",
+              "reduce",
+              "reducimos",
+              "reducís",
+              "reducen"
+            ]
+          ],
+          [
+            "permitir — permettre · présent",
+            [
+              "permito",
+              "permites",
+              "permite",
+              "permitimos",
+              "permitís",
+              "permiten"
+            ]
+          ]
+        ],
+        "note": "permitir + infinitif : permettre de ; reducir : réduire."
+      }
+    },
+    {
+      "id": 45,
+      "level": "B2",
+      "title": "Les données",
+      "focus": "Prudence analytique",
+      "sentences": [
+        {
+          "fr": "Une corrélation ne prouve pas une causalité.",
+          "target": "Una correlación no demuestra causalidad."
+        },
+        {
+          "fr": "Les données ne permettent pas d’établir un lien causal.",
+          "target": "Los datos no permiten establecer un nexo causal."
+        },
+        {
+          "fr": "Malgré le désaccord, les parties ont trouvé un compromis.",
+          "target": "A pesar del desacuerdo, las partes llegaron a un acuerdo mediante concesiones mutuas."
+        }
+      ],
+      "nativeContext": "Los datos no permiten establecer un nexo causal.",
+      "gapWord": "demuestra",
+      "grammarNote": "demostrar : démontrer ; correlación : corrélation.",
+      "contextNote": "Nexo causal : lien de causalité ; establecer : établir.",
+      "pedagogy": {
+        "usage": "Causalité : une association statistique ne suffit pas à démontrer une cause.",
+        "forms": [
+          [
+            "demostrar — démontrer · présent",
+            [
+              "demuestro",
+              "demuestras",
+              "demuestra",
+              "demostramos",
+              "demostráis",
+              "demuestran"
+            ]
+          ]
+        ],
+        "note": "demostrar : démontrer ; correlación : corrélation."
+      }
+    },
+    {
+      "id": 46,
+      "level": "B2",
+      "title": "La gestion des risques",
+      "focus": "Condition et prévention",
+      "sentences": [
+        {
+          "fr": "À moins que les risques soient maîtrisés, le projet sera reporté.",
+          "target": "A menos que se controlen los riesgos, el proyecto se aplazará."
+        },
+        {
+          "fr": "Si le risque se concrétisait, nous activerions le plan de secours.",
+          "target": "De materializarse el riesgo, activaríamos el plan de contingencia."
+        },
+        {
+          "fr": "L’automatisation permet de réduire les tâches répétitives.",
+          "target": "La automatización permite reducir las tareas repetitivas."
+        }
+      ],
+      "nativeContext": "De materializarse el riesgo, activaríamos el plan de contingencia.",
+      "gapWord": "controlen",
+      "grammarNote": "a menos que + subjonctif : controlen ; se aplazará : futur.",
+      "contextNote": "De + infinitif pronominal : condition formelle ; materializarse : se concrétiser.",
+      "pedagogy": {
+        "usage": "Condition restrictive : la conséquence se produit sauf si la condition est remplie.",
+        "forms": [
+          [
+            "controlar — contrôler · subjonctif présent",
+            [
+              "controle",
+              "controles",
+              "controle",
+              "controlemos",
+              "controléis",
+              "controlen"
+            ]
+          ]
+        ],
+        "note": "a menos que + subjonctif : controlen ; se aplazará : futur."
+      }
+    },
+    {
+      "id": 47,
+      "level": "B2",
+      "title": "La croissance",
+      "focus": "Nuance",
+      "sentences": [
+        {
+          "fr": "La croissance pourrait ralentir malgré la reprise de la demande.",
+          "target": "El crecimiento podría desacelerarse pese a la recuperación de la demanda."
+        },
+        {
+          "fr": "La reprise s’est essoufflée.",
+          "target": "La recuperación ha perdido fuelle."
+        },
+        {
+          "fr": "Une corrélation ne prouve pas une causalité.",
+          "target": "Una correlación no demuestra causalidad."
+        }
+      ],
+      "nativeContext": "La recuperación ha perdido fuelle.",
+      "gapWord": "desacelerarse",
+      "grammarNote": "podría + infinitif : possibilité ; pese a + nom : concession.",
+      "contextNote": "Perder fuelle : perdre de l’élan, expression imagée.",
+      "pedagogy": {
+        "usage": "Projection : la possibilité exprimée ne constitue pas une certitude.",
+        "forms": [
+          [
+            "poder — pouvoir · conditionnel",
+            [
+              "podría",
+              "podrías",
+              "podría",
+              "podríamos",
+              "podríais",
+              "podrían"
+            ]
+          ]
+        ],
+        "note": "podría + infinitif : possibilité ; pese a + nom : concession."
+      }
+    },
+    {
+      "id": 48,
+      "level": "B2",
+      "title": "La politique monétaire",
+      "focus": "But et mécanisme",
+      "sentences": [
+        {
+          "fr": "La banque centrale relève ses taux afin de freiner l’inflation.",
+          "target": "El banco central sube los tipos para frenar la inflación."
+        },
+        {
+          "fr": "Une hausse des taux peut freiner la demande.",
+          "target": "Una subida de tipos puede enfriar la demanda."
+        },
+        {
+          "fr": "Autrement dit, nous devons revoir nos hypothèses.",
+          "target": "En otras palabras, debemos revisar nuestras hipótesis."
+        }
+      ],
+      "nativeContext": "Una subida de tipos puede enfriar la demanda.",
+      "gapWord": "sube",
+      "grammarNote": "para + infinitif : but ; frenar : freiner.",
+      "contextNote": "Tipos : taux d’intérêt ici ; enfriar : ralentir la demande.",
+      "pedagogy": {
+        "usage": "Politique monétaire : le but indiqué est de freiner l’inflation.",
+        "forms": [
+          [
+            "frenar — freiner · présent",
+            [
+              "freno",
+              "frenas",
+              "frena",
+              "frenamos",
+              "frenáis",
+              "frenan"
+            ]
+          ]
+        ],
+        "note": "para + infinitif : but ; frenar : freiner."
+      }
+    },
+    {
+      "id": 49,
+      "level": "C1",
+      "title": "Le commerce international",
+      "focus": "Concession",
+      "sentences": [
+        {
+          "fr": "Bien que les exportations progressent, le déficit persiste.",
+          "target": "Aunque aumenten las exportaciones, el déficit persiste."
+        },
+        {
+          "fr": "Le solde commercial ne reflète pas à lui seul la compétitivité.",
+          "target": "El saldo comercial no refleja por sí solo la competitividad."
+        },
+        {
+          "fr": "À moins que les risques soient maîtrisés, le projet sera reporté.",
+          "target": "A menos que se controlen los riesgos, el proyecto se aplazará."
+        }
+      ],
+      "nativeContext": "El saldo comercial no refleja por sí solo la competitividad.",
+      "gapWord": "aumenten",
+      "grammarNote": "aunque + subjonctif : aumenten, concession.",
+      "contextNote": "Saldo comercial : balance commerciale ; por sí solo : à lui seul.",
+      "pedagogy": {
+        "usage": "Concession économique : deux évolutions peuvent coexister malgré leur contraste.",
+        "forms": [
+          [
+            "aumentar — augmenter · subjonctif présent",
+            [
+              "aumente",
+              "aumentes",
+              "aumente",
+              "aumentemos",
+              "aumentéis",
+              "aumenten"
+            ]
+          ]
+        ],
+        "note": "aunque + subjonctif : aumenten, concession."
+      }
+    },
+    {
+      "id": 50,
+      "level": "C1",
+      "title": "La fiscalité",
+      "focus": "Distinction",
+      "sentences": [
+        {
+          "fr": "Il faut distinguer le bénéfice imposable du résultat comptable.",
+          "target": "Hay que distinguir el beneficio imponible del resultado contable."
+        },
+        {
+          "fr": "Toute charge comptable n’est pas fiscalement déductible.",
+          "target": "No todo gasto contable es fiscalmente deducible."
+        },
+        {
+          "fr": "La banque centrale relève ses taux afin de freiner l’inflation.",
+          "target": "El banco central sube los tipos para frenar la inflación."
+        }
+      ],
+      "nativeContext": "No todo gasto contable es fiscalmente deducible.",
+      "gapWord": "distinguir",
+      "grammarNote": "distinguir X de Y ; beneficio imponible : bénéfice imposable.",
+      "contextNote": "Fiscalmente deducible : déductible fiscalement ; gasto : charge ici.",
+      "pedagogy": {
+        "usage": "Fiscalité : le résultat comptable et la base imposable peuvent différer.",
+        "forms": [
+          [
+            "distinguir — distinguer · présent",
+            [
+              "distingo",
+              "distingues",
+              "distingue",
+              "distinguimos",
+              "distinguís",
+              "distinguen"
+            ]
+          ]
+        ],
+        "note": "distinguir X de Y ; beneficio imponible : bénéfice imposable."
+      }
+    },
+    {
+      "id": 51,
+      "level": "C1",
+      "title": "La gouvernance",
+      "focus": "Responsabilité",
+      "sentences": [
+        {
+          "fr": "Le conseil veille à ce que les décisions soient transparentes.",
+          "target": "El consejo vela por que las decisiones sean transparentes."
+        },
+        {
+          "fr": "Il appartient au conseil de superviser la gestion.",
+          "target": "Corresponde al consejo supervisar la gestión."
+        },
+        {
+          "fr": "Bien que les exportations progressent, le déficit persiste.",
+          "target": "Aunque aumenten las exportaciones, el déficit persiste."
+        }
+      ],
+      "nativeContext": "Corresponde al consejo supervisar la gestión.",
+      "gapWord": "sean",
+      "grammarNote": "velar por que + subjonctif : sean.",
+      "contextNote": "Corresponder a : incomber à ; supervisar : surveiller.",
+      "pedagogy": {
+        "usage": "Gouvernance : le conseil exerce une fonction de surveillance ou de direction selon le système.",
+        "forms": [
+          [
+            "ser — être · subjonctif présent",
+            [
+              "sea",
+              "seas",
+              "sea",
+              "seamos",
+              "seáis",
+              "sean"
+            ]
+          ]
+        ],
+        "note": "velar por que + subjonctif : sean."
+      }
+    },
+    {
+      "id": 52,
+      "level": "C1",
+      "title": "L’éthique",
+      "focus": "Argumentation",
+      "sentences": [
+        {
+          "fr": "La rentabilité ne saurait justifier toutes les pratiques.",
+          "target": "La rentabilidad no puede justificar todas las prácticas."
+        },
+        {
+          "fr": "La recherche du profit n’exonère pas de responsabilité.",
+          "target": "El afán de lucro no exime de responsabilidad."
+        },
+        {
+          "fr": "Une monnaie plus faible peut rendre les exportations moins chères.",
+          "target": "Una moneda más débil puede abaratar las exportaciones."
+        }
+      ],
+      "nativeContext": "El afán de lucro no exime de responsabilidad.",
+      "gapWord": "justificar",
+      "grammarNote": "no puede + infinitif : impossibilité ou interdiction.",
+      "contextNote": "Afán de lucro : recherche du profit ; eximir de : dispenser de.",
+      "pedagogy": {
+        "usage": "Éthique : la rentabilité ne dispense pas de respecter les obligations morales ou légales.",
+        "forms": [],
+        "note": "no puede + infinitif : impossibilité ou interdiction."
+      }
+    },
+    {
+      "id": 53,
+      "level": "C1",
+      "title": "La recherche",
+      "focus": "Réserve méthodologique",
+      "sentences": [
+        {
+          "fr": "Les résultats doivent être interprétés avec prudence.",
+          "target": "Los resultados deben interpretarse con cautela."
+        },
+        {
+          "fr": "Les résultats ne sont pas extrapolables sans précaution.",
+          "target": "Los hallazgos no son extrapolables sin más."
+        },
+        {
+          "fr": "Le conseil veille à ce que les décisions soient transparentes.",
+          "target": "El consejo vela por que las decisiones sean transparentes."
+        }
+      ],
+      "nativeContext": "Los hallazgos no son extrapolables sin más.",
+      "gapWord": "interpretarse",
+      "grammarNote": "deben + infinitif pronominal : interpretarse, passif.",
+      "contextNote": "Hallazgos : résultats de recherche ; sin más : sans autre précaution.",
+      "pedagogy": {
+        "usage": "Prudence scientifique : ne pas généraliser au-delà de ce que les données permettent.",
+        "forms": [],
+        "note": "deben + infinitif pronominal : interpretarse, passif."
+      }
+    },
+    {
+      "id": 54,
+      "level": "C1",
+      "title": "L’innovation",
+      "focus": "Hypothèse contrefactuelle",
+      "sentences": [
+        {
+          "fr": "Sans ce financement, le projet n’aurait pas abouti.",
+          "target": "Sin esa financiación, el proyecto no habría salido adelante."
+        },
+        {
+          "fr": "Sans financement, l’initiative aurait échoué.",
+          "target": "De no haber mediado financiación, la iniciativa habría fracasado."
+        },
+        {
+          "fr": "La rentabilité ne saurait justifier toutes les pratiques.",
+          "target": "La rentabilidad no puede justificar todas las prácticas."
+        }
+      ],
+      "nativeContext": "De no haber mediado financiación, la iniciativa habría fracasado.",
+      "gapWord": "habría",
+      "grammarNote": "habría + participe : conditionnel passé ; sin : sans.",
+      "contextNote": "De no haber mediado : sans l’intervention de ; habría fracasado : conditionnel passé.",
+      "pedagogy": {
+        "usage": "Hypothèse passée : imaginer un résultat différent si une condition avait changé.",
+        "forms": [
+          [
+            "haber — avoir (auxiliaire) · conditionnel",
+            [
+              "habría",
+              "habrías",
+              "habría",
+              "habríamos",
+              "habríais",
+              "habrían"
+            ]
+          ]
+        ],
+        "note": "Haber au conditionnel + participe passé : exprime une conséquence hypothétique passée. Habríamos aceptado = nous aurions accepté.\nSin — sans : peut introduire la condition qui n’a pas été remplie."
+      }
+    },
+    {
+      "id": 55,
+      "level": "C1",
+      "title": "Le leadership",
+      "focus": "Subordination et nuance",
+      "sentences": [
+        {
+          "fr": "Il est essentiel que chacun puisse exprimer ses réserves.",
+          "target": "Es esencial que todos puedan expresar sus reservas."
+        },
+        {
+          "fr": "Il convient de faire place aux voix discordantes.",
+          "target": "Conviene dar cabida a las voces discrepantes."
+        },
+        {
+          "fr": "Il importe de concilier croissance et protection de l’environnement.",
+          "target": "Importa conciliar crecimiento y protección ambiental."
+        }
+      ],
+      "nativeContext": "Conviene dar cabida a las voces discrepantes.",
+      "gapWord": "puedan",
+      "grammarNote": "es esencial que + subjonctif : puedan.",
+      "contextNote": "Dar cabida a : faire une place à ; discrepante : divergent.",
+      "pedagogy": {
+        "usage": "Délibération : permettre aux participants de formuler leurs objections.",
+        "forms": [
+          [
+            "poder — pouvoir · subjonctif présent",
+            [
+              "pueda",
+              "puedas",
+              "pueda",
+              "podamos",
+              "podáis",
+              "puedan"
+            ]
+          ]
+        ],
+        "note": "es esencial que + subjonctif : puedan."
+      }
+    },
+    {
+      "id": 56,
+      "level": "C1",
+      "title": "Les politiques publiques",
+      "focus": "Évaluation",
+      "sentences": [
+        {
+          "fr": "Encore faut-il que les mesures produisent les effets attendus.",
+          "target": "Aún es necesario que las medidas produzcan los efectos esperados."
+        },
+        {
+          "fr": "Reste à voir si la mesure produira ses effets.",
+          "target": "Queda por ver si la medida surtirá efecto."
+        },
+        {
+          "fr": "Sans ce financement, le projet n’aurait pas abouti.",
+          "target": "Sin esa financiación, el proyecto no habría salido adelante."
+        }
+      ],
+      "nativeContext": "Queda por ver si la medida surtirá efecto.",
+      "gapWord": "produzcan",
+      "grammarNote": "es necesario que + subjonctif : produzcan.",
+      "contextNote": "Queda por ver : reste à voir ; surtir efecto : produire un effet.",
+      "pedagogy": {
+        "usage": "Évaluation : distinguer l’objectif annoncé de l’effet réellement obtenu.",
+        "forms": [
+          [
+            "producir — produire · subjonctif présent",
+            [
+              "produzca",
+              "produzcas",
+              "produzca",
+              "produzcamos",
+              "produzcáis",
+              "produzcan"
+            ]
+          ]
+        ],
+        "note": "es necesario que + subjonctif : produzcan."
+      }
+    },
+    {
+      "id": 57,
+      "level": "C1",
+      "title": "La démographie",
+      "focus": "Projection",
+      "sentences": [
+        {
+          "fr": "Le vieillissement pourrait peser sur les finances publiques.",
+          "target": "El envejecimiento podría presionar las finanzas públicas."
+        },
+        {
+          "fr": "Le vieillissement pose des défis au système de retraite.",
+          "target": "El envejecimiento plantea retos al sistema de pensiones."
+        },
+        {
+          "fr": "Il est essentiel que chacun puisse exprimer ses réserves.",
+          "target": "Es esencial que todos puedan expresar sus reservas."
+        }
+      ],
+      "nativeContext": "El envejecimiento plantea retos al sistema de pensiones.",
+      "gapWord": "presionar",
+      "grammarNote": "podría + infinitif : projection incertaine.",
+      "contextNote": "Plantear retos : poser des défis ; pensiones : retraites ici.",
+      "pedagogy": {
+        "usage": "Démographie : la projection reste incertaine et dépend de plusieurs facteurs.",
+        "forms": [
+          [
+            "poder — pouvoir · conditionnel",
+            [
+              "podría",
+              "podrías",
+              "podría",
+              "podríamos",
+              "podríais",
+              "podrían"
+            ]
+          ]
+        ],
+        "note": "podría + infinitif : projection incertaine."
+      }
+    },
+    {
+      "id": 58,
+      "level": "C1",
+      "title": "Les inégalités",
+      "focus": "Argument nuancé",
+      "sentences": [
+        {
+          "fr": "Une croissance soutenue ne suffit pas à réduire les inégalités.",
+          "target": "Un crecimiento sostenido no basta para reducir las desigualdades."
+        },
+        {
+          "fr": "La croissance ne se traduit pas nécessairement par une répartition plus équitable.",
+          "target": "El crecimiento no se traduce necesariamente en una distribución más equitativa."
+        },
+        {
+          "fr": "Elle a expliqué qu’il aurait fallu consulter les équipes.",
+          "target": "Explicó que habría sido necesario consultar a los equipos."
+        }
+      ],
+      "nativeContext": "El crecimiento no se traduce necesariamente en una distribución más equitativa.",
+      "gapWord": "basta",
+      "grammarNote": "no basta para + infinitif : ne suffit pas à.",
+      "contextNote": "Traducirse en : se traduire par ; equitativa : équitable.",
+      "pedagogy": {
+        "usage": "Inégalités : la croissance globale ne garantit pas une répartition plus équitable.",
+        "forms": [],
+        "note": "no basta para + infinitif : ne suffit pas à."
+      }
+    },
+    {
+      "id": 59,
+      "level": "C1",
+      "title": "La réglementation",
+      "focus": "Restriction",
+      "sentences": [
+        {
+          "fr": "Sous réserve d’autorisation, le projet pourra être lancé.",
+          "target": "Previa autorización, el proyecto podrá iniciarse."
+        },
+        {
+          "fr": "Le lancement est subordonné à l’autorisation.",
+          "target": "La puesta en marcha queda supeditada a la autorización."
+        },
+        {
+          "fr": "Encore faut-il que les mesures produisent les effets attendus.",
+          "target": "Aún es necesario que las medidas produzcan los efectos esperados."
+        }
+      ],
+      "nativeContext": "La puesta en marcha queda supeditada a la autorización.",
+      "gapWord": "podrá",
+      "grammarNote": "previa + nom : sous réserve de ; podrá + infinitif.",
+      "contextNote": "Puesta en marcha : lancement ; supeditado a : subordonné à.",
+      "pedagogy": {
+        "usage": "Autorisation : l’action dépend d’une décision préalable.",
+        "forms": [
+          [
+            "poder — pouvoir · futur",
+            [
+              "podré",
+              "podrás",
+              "podrá",
+              "podremos",
+              "podréis",
+              "podrán"
+            ]
+          ]
+        ],
+        "note": "previa + nom : sous réserve de ; podrá + infinitif."
+      }
+    },
+    {
+      "id": 60,
+      "level": "C1",
+      "title": "La synthèse",
+      "focus": "Hiérarchisation",
+      "sentences": [
+        {
+          "fr": "Au-delà des chiffres, il faut examiner les facteurs structurels.",
+          "target": "Más allá de las cifras, hay que examinar los factores estructurales."
+        },
+        {
+          "fr": "Au vu des données, il convient de revoir l’hypothèse.",
+          "target": "A la luz de los datos, procede revisar la hipótesis."
+        },
+        {
+          "fr": "Une croissance soutenue ne suffit pas à réduire les inégalités.",
+          "target": "Un crecimiento sostenido no basta para reducir las desigualdades."
+        }
+      ],
+      "nativeContext": "A la luz de los datos, procede revisar la hipótesis.",
+      "gapWord": "examinar",
+      "grammarNote": "más allá de : au-delà de ; hay que + infinitif.",
+      "contextNote": "A la luz de : à la lumière de ; procede : il convient.",
+      "pedagogy": {
+        "usage": "Analyse : dépasser les chiffres pour examiner les mécanismes sous-jacents.",
+        "forms": [],
+        "note": "más allá de : au-delà de ; hay que + infinitif."
+      }
+    },
+    {
+      "id": 61,
+      "level": "C1",
+      "title": "La présentation",
+      "focus": "Argumentation structurée",
+      "sentences": [
+        {
+          "fr": "Je soulignerai d’abord les limites de cette approche.",
+          "target": "Destacaré primero las limitaciones de este enfoque."
+        },
+        {
+          "fr": "Il convient de signaler les limites de l’étude.",
+          "target": "Cabe señalar las limitaciones del estudio."
+        },
+        {
+          "fr": "Sous réserve d’autorisation, le projet pourra être lancé.",
+          "target": "Previa autorización, el proyecto podrá iniciarse."
+        }
+      ],
+      "nativeContext": "Cabe señalar las limitaciones del estudio.",
+      "gapWord": "Destacaré",
+      "grammarNote": "Futur simple : destacaré ; primero : d’abord.",
+      "contextNote": "Cabe señalar : il convient de signaler, registre formel.",
+      "pedagogy": {
+        "usage": "Présentation : annoncer l’ordre des arguments pour guider l’auditeur.",
+        "forms": [
+          [
+            "destacar — souligner · futur",
+            [
+              "destacaré",
+              "destacarás",
+              "destacará",
+              "destacaremos",
+              "destacaréis",
+              "destacarán"
+            ]
+          ]
+        ],
+        "note": "Futur simple : destacaré ; primero : d’abord."
+      }
+    },
+    {
+      "id": 62,
+      "level": "C1",
+      "title": "Le débat",
+      "focus": "Réfutation",
+      "sentences": [
+        {
+          "fr": "Cet argument repose sur une prémisse contestable.",
+          "target": "Ese argumento se basa en una premisa discutible."
+        },
+        {
+          "fr": "Même en admettant la prémisse, la conclusion n’en découle pas.",
+          "target": "Aun dando por válida la premisa, la conclusión no se sigue de ella."
+        },
+        {
+          "fr": "Il serait imprudent d’écarter un scénario défavorable.",
+          "target": "Sería imprudente descartar un escenario desfavorable."
+        }
+      ],
+      "nativeContext": "Aun dando por válida la premisa, la conclusión no se sigue de ella.",
+      "gapWord": "basa",
+      "grammarNote": "basarse en : se fonder sur.",
+      "contextNote": "Aun + gérondif : même en ; dar por válida : tenir pour valide.",
+      "pedagogy": {
+        "usage": "Argumentation : distinguer la prémisse de la conclusion qui en est tirée.",
+        "forms": [],
+        "note": "basarse en : se fonder sur."
+      }
+    },
+    {
+      "id": 63,
+      "level": "C1",
+      "title": "La prise de décision",
+      "focus": "Arbitrage complexe",
+      "sentences": [
+        {
+          "fr": "Il s’agit de déterminer si les avantages l’emportent sur les risques.",
+          "target": "Se trata de determinar si los beneficios superan los riesgos."
+        },
+        {
+          "fr": "L’enjeu est de savoir si les avantages compensent les risques.",
+          "target": "Lo que está en juego es si las ventajas compensan los riesgos."
+        },
+        {
+          "fr": "Je soulignerai d’abord les limites de cette approche.",
+          "target": "Destacaré primero las limitaciones de este enfoque."
+        }
+      ],
+      "nativeContext": "Lo que está en juego es si las ventajas compensan los riesgos.",
+      "gapWord": "superan",
+      "grammarNote": "se trata de + infinitif ; si : interrogation indirecte.",
+      "contextNote": "Estar en juego : être en jeu ; compensar : contrebalancer.",
+      "pedagogy": {
+        "usage": "Arbitrage : comparer les bénéfices et les risques sans présupposer le résultat.",
+        "forms": [],
+        "note": "se trata de + infinitif ; si : interrogation indirecte."
+      }
+    },
+    {
+      "id": 64,
+      "level": "C1",
+      "title": "La synthèse finale",
+      "focus": "Concession et conclusion",
+      "sentences": [
+        {
+          "fr": "Quelles que soient les circonstances, notre analyse doit rester rigoureuse.",
+          "target": "Sean cuales sean las circunstancias, nuestro análisis debe seguir siendo riguroso."
+        },
+        {
+          "fr": "Si convaincantes que soient les données, un doute subsiste.",
+          "target": "Por convincentes que sean los datos, subsiste un margen de duda."
+        },
+        {
+          "fr": "Cet argument repose sur une prémisse contestable.",
+          "target": "Ese argumento se basa en una premisa discutible."
+        }
+      ],
+      "nativeContext": "Por convincentes que sean los datos, subsiste un margen de duda.",
+      "gapWord": "sean",
+      "grammarNote": "sean cuales sean : concession au subjonctif.",
+      "contextNote": "Por + adjectif + que + subjonctif : concession ; subsistir : persister.",
+      "pedagogy": {
+        "usage": "Conclusion : maintenir la rigueur du raisonnement quelles que soient les circonstances.",
+        "forms": [
+          [
+            "ser — être · subjonctif présent",
+            [
+              "sea",
+              "seas",
+              "sea",
+              "seamos",
+              "seáis",
+              "sean"
+            ]
+          ]
+        ],
+        "note": "sean cuales sean : concession au subjonctif."
+      }
+    }
+  ],
+  "secrets": [
+    {
+      "id": 101,
+      "unlockAt": 20,
+      "title": "🇲🇽 Mexique · Au marché",
+      "description": "Lexique mexicain : platicar, camión",
+      "sentences": [
+        {
+          "fr": "Je discute avec mes amis.",
+          "target": "Platico con mis amigos."
+        },
+        {
+          "fr": "Je prends le bus.",
+          "target": "Tomo el camión."
+        }
+      ],
+      "gapWord": "Platico",
+      "contextNote": "Platicar : discuter, courant au Mexique ; camión : bus dans de nombreux contextes mexicains.",
+      "reward": null
+    },
+    {
+      "id": 102,
+      "unlockAt": 36,
+      "title": "🇦🇷 Argentine · Le voseo",
+      "description": "Voseo : vos tenés, vos querés",
+      "sentences": [
+        {
+          "fr": "Tu veux un café ?",
+          "target": "¿Vos querés un café?"
+        },
+        {
+          "fr": "Tu as le temps ?",
+          "target": "¿Vos tenés tiempo?"
+        }
+      ],
+      "gapWord": "querés",
+      "contextNote": "Vos : pronom familier du Río de la Plata ; querés : présent du voseo.",
+      "reward": null
+    },
+    {
+      "id": 103,
+      "unlockAt": 52,
+      "title": "🇨🇴 Colombie · Politesse",
+      "description": "Usages de usted",
+      "sentences": [
+        {
+          "fr": "Comment allez-vous ?",
+          "target": "¿Cómo está usted?"
+        },
+        {
+          "fr": "Merci pour votre aide.",
+          "target": "Gracias por su ayuda."
+        }
+      ],
+      "gapWord": "está",
+      "contextNote": "Usted : marque de respect ou de proximité selon la région colombienne ; verbe à la troisième personne.",
+      "reward": null
+    }
+  ],
+  "grading": {
+    "synonyms": [
+      [
+        "autobús",
+        "bus"
+      ],
+      [
+        "ordenador",
+        "computadora"
+      ]
+    ],
+    "extraSynonyms": [
+      [
+        "me gustaría",
+        "quisiera"
+      ],
+      [
+        "todos los días",
+        "cada día"
+      ],
+      [
+        "por eso",
+        "por esa razón"
+      ],
+      [
+        "en otras palabras",
+        "dicho de otro modo"
+      ],
+      [
+        "a pesar de",
+        "pese a"
+      ],
+      [
+        "tomar una decisión",
+        "decidir"
+      ],
+      [
+        "tipo de interés",
+        "tasa de interés"
+      ],
+      [
+        "zumo",
+        "jugo"
+      ],
+      [
+        "billete de tren",
+        "boleto de tren"
+      ],
+      [
+        "en este momento",
+        "ahora mismo"
+      ],
+      [
+        "sin embargo",
+        "no obstante"
+      ],
+      [
+        "por ejemplo",
+        "a modo de ejemplo"
+      ]
+    ],
+    "nuances": [
+      [
+        "vivo|resido|vivimos|residimos|vive|reside",
+        "Vivir est courant ; residir est plus formel lorsqu’il s’agit du domicile."
+      ],
+      [
+        "autobús|bus",
+        "Autobús et bus désignent le même transport ; la fréquence varie selon les régions."
+      ],
+      [
+        "ordenador|computadora",
+        "Ordenador est courant en Espagne ; computadora dans de nombreux pays d’Amérique latine."
+      ],
+      [
+        "móvil|celular",
+        "Móvil est courant en Espagne ; celular dans de nombreux pays d’Amérique latine."
+      ],
+      [
+        "quiero|querer|amo|amar",
+        "Te quiero exprime l’affection ou l’amour ; te amo peut être plus intense, selon la région et la relation. Querer signifie aussi vouloir."
+      ],
+      [
+        "gusta|gustar|encanta|encantar",
+        "Gustar exprime une préférence ; encantar est plus intense. Me gusta et me encanta se construisent avec la chose appréciée comme sujet."
+      ],
+      [
+        "soy|ser|estoy|estar",
+        "Ser identifie ou caractérise ; estar exprime notamment un état ou une localisation."
+      ],
+      [
+        "tengo|tener|haber|hay",
+        "Tener exprime la possession ; haber sert d’auxiliaire ou exprime l’existence avec hay."
+      ],
+      [
+        "hablo|converso|platico",
+        "Hablar signifie parler ; conversar et platicar impliquent un échange, platicar étant courant notamment au Mexique."
+      ],
+      [
+        "quisiera|quiero",
+        "Quisiera est une demande atténuée ; quiero exprime plus directement une volonté."
+      ]
+    ],
+    "readings": {}
+  },
+  "rewards": {
+    "local": [
+      "Éventail",
+      "Tenue de flamenco",
+      "Castagnettes",
+      "Guitare espagnole",
+      "Maté"
+    ],
+    "secrets": []
+  }
+}

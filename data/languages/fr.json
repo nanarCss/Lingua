@@ -1,0 +1,16 @@
+{
+  "code": "fr",
+  "name": "Français",
+  "fullName": "Français",
+  "flag": "🇫🇷",
+  "country": "France",
+  "city": "Paris",
+  "locale": "fr-FR",
+  "themeColor": "#25478c",
+  "enabled": false,
+  "script": "latin",
+  "grammarMode": "conjugation",
+  "levels": [],
+  "modules": [],
+  "secrets": []
+}

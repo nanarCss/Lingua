@@ -1,0 +1,11 @@
+services:
+  lingua:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - lingua_data:/var/lib/lingua
+    restart: unless-stopped
+
+volumes:
+  lingua_data:

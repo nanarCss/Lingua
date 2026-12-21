@@ -1,0 +1,4789 @@
+{
+  "code": "ja",
+  "name": "Japonais",
+  "fullName": "Japonais",
+  "flag": "🇯🇵",
+  "country": "Japon",
+  "city": "Tokyo",
+  "locale": "ja-JP",
+  "themeColor": "#bc3656",
+  "enabled": true,
+  "script": "cjk",
+  "grammarMode": "register_tense",
+  "pronouns": [],
+  "pronounLabels": [],
+  "levels": [
+    {
+      "code": "A1",
+      "name": "Premiers pas",
+      "count": 12
+    },
+    {
+      "code": "A2",
+      "name": "Autonomie élémentaire",
+      "count": 14
+    },
+    {
+      "code": "B1",
+      "name": "Intermédiaire",
+      "count": 16
+    },
+    {
+      "code": "B2",
+      "name": "Intermédiaire avancé",
+      "count": 18
+    },
+    {
+      "code": "C1",
+      "name": "Avancé",
+      "count": 20
+    }
+  ],
+  "immersion": {
+    "names": [
+      "レッスン",
+      "語彙",
+      "練習",
+      "活用ラボ",
+      "聴解",
+      "口頭表現",
+      "試験",
+      "結果"
+    ],
+    "back": "モジュール一覧へ",
+    "summary": "目次",
+    "listen": "聴く",
+    "slow": "ゆっくり",
+    "done": "このセクションを完了",
+    "verify": "確認する",
+    "voice": "自動音声",
+    "prep": "準備",
+    "help": "フランス語での解説と訳",
+    "read": "文を読んで文法構造を確認しましょう。",
+    "gap": "文脈に合う表現で空欄を埋めましょう。",
+    "write": "意味を変えずに言い換えてから、自分の例文を一つ書きましょう。",
+    "oral": "自分の言葉で状況を説明し、例を挙げて理由を述べましょう。",
+    "dict": "音声を聴いて、聞こえた通りに書き取りましょう。",
+    "model": "文脈の中の例文",
+    "review": "自分の解答と例文を比べ、意味・活用・敬語レベルを確認しましょう。",
+    "advanced": "立場を述べ、反論に触れたうえで、根拠ある結論をまとめましょう。",
+    "correct": "正解",
+    "retry": "解答例を確認する",
+    "module": "モジュール",
+    "secret": "シークレットルート",
+    "fr": "フランス語での翻訳課題と試験"
+  },
+  "exam": {
+    "steps": [
+      "語彙",
+      "文法",
+      "読解",
+      "作文",
+      "聴解",
+      "口頭表現"
+    ],
+    "step": "ステップ",
+    "next": "次へ",
+    "prev": "前へ",
+    "finish": "採点する",
+    "missing": "すべての設問に解答し、0〜15点で自己評価を入力してください。",
+    "write": "状況について論じなさい：立場、根拠、反論への言及、結論を含めること。",
+    "speak": "自分の立場を説明し、反論に触れて結論を述べなさい。",
+    "note": "確定スコア /15",
+    "read": "訳を見ずに文を読み、空欄を補いなさい。",
+    "lex": "文脈に合う語句で空欄を補いなさい。",
+    "result": "結果",
+    "manual": "自己評価",
+    "ref": "解答例",
+    "pending": "未受験",
+    "pass": "合格",
+    "fail": "要復習"
+  },
+  "diagnostic": [
+    [
+      "Comment dire « Je suis étudiant » en japonais poli ?",
+      [
+        "私は学生です。",
+        "私は学生います。",
+        "私を学生です。"
+      ],
+      0
+    ],
+    [
+      "Quelle particule marque la chose aimée avec 好きです ?",
+      [
+        "を",
+        "が",
+        "へ"
+      ],
+      1
+    ],
+    [
+      "Complète pour un objet sur la table : 鍵はテーブルの上に ___ 。",
+      [
+        "います",
+        "あります",
+        "です"
+      ],
+      1
+    ],
+    [
+      "Comment demander poliment « Voulez-vous venir ensemble ? »",
+      [
+        "一緒に来ませんか。",
+        "一緒に来ます。",
+        "一緒に来たい。"
+      ],
+      0
+    ],
+    [
+      "Quel est le passé poli de 明るい (lumineux) ?",
+      [
+        "明るいです",
+        "明るかったでした",
+        "明るかったです"
+      ],
+      2
+    ],
+    [
+      "Complète : 京都に行った ___ がありますか。(Es-tu déjà allé à Kyoto ?)",
+      [
+        "つもり",
+        "こと",
+        "ため"
+      ],
+      1
+    ],
+    [
+      "Que signifie 事前に予約したほうがいいですよ ?",
+      [
+        "Tu devrais réserver à l’avance.",
+        "Tu as oublié de réserver.",
+        "Il est interdit de réserver."
+      ],
+      0
+    ],
+    [
+      "Complète pour rapporter des paroles : 美術館が閉まっている ___ 言いました。",
+      [
+        "を",
+        "が",
+        "と"
+      ],
+      2
+    ],
+    [
+      "Dans 最も有益な案件を優先すべきです, que signifie 〜すべきです ?",
+      [
+        "Il est interdit de…",
+        "Il convient de / on devrait…",
+        "Il est inutile de…"
+      ],
+      1
+    ],
+    [
+      "Quelle nuance exprime 成長が鈍化する可能性があります ?",
+      [
+        "Certitude absolue",
+        "Possibilité / pourrait ralentir",
+        "Regret passé"
+      ],
+      1
+    ],
+    [
+      "Que signifie 必ずしも公平な結果につながるとは限りません ?",
+      [
+        "Cela mène toujours à l’équité.",
+        "Cela ne mène pas nécessairement à un résultat équitable.",
+        "C’est impossible à mesurer."
+      ],
+      1
+    ],
+    [
+      "Dans un courrier très formel, quelle formule signifie « Nous vous saurions gré de nous envoyer… » ?",
+      [
+        "送ってくださいね。",
+        "お送りいただけますと幸いです。",
+        "送らないとだめです。"
+      ],
+      1
+    ]
+  ],
+  "modules": [
+    {
+      "id": 1,
+      "level": "A1",
+      "title": "Se présenter",
+      "focus": "Identité et présentation",
+      "sentences": [
+        {
+          "fr": "Je suis étudiant.",
+          "target": "私は学生です。"
+        },
+        {
+          "fr": "Enchanté, je suis Ken. Ravi de te rencontrer.",
+          "target": "はじめまして、ケンです。よろしくお願いします。"
+        },
+        {
+          "fr": "Nous sommes étudiants.",
+          "target": "私たちは学生です。"
+        }
+      ],
+      "nativeContext": "はじめまして、ケンです。よろしくお願いします。",
+      "gapWord": "です",
+      "grammarNote": "です (desu) est la copule polie « être ». La particule は (prononcée wa) marque le thème : 私は学生です (watashi wa gakusei desu) = je suis étudiant. Le verbe ou la copule se place toujours en fin de phrase.",
+      "contextNote": "私（わたし / watashi）: je · は (wa) : particule de thème · 学生（がくせい / gakusei）: étudiant · です (desu) : être (poli) · はじめまして (hajimemashite) : enchanté · よろしくお願いします (yoroshiku onegaishimasu) : ravi de vous rencontrer.",
+      "pedagogy": {
+        "usage": "Identifier quelqu'un, donner son nom ou sa profession au registre poli.",
+        "forms": [
+          [
+            "です — copule polie (être)",
+            [
+              [
+                "です (desu)",
+                "Poli · présent affirmatif"
+              ],
+              [
+                "ではありません (dewa arimasen)",
+                "Poli · présent négatif"
+              ],
+              [
+                "でした (deshita)",
+                "Poli · passé affirmatif"
+              ],
+              [
+                "だ (da)",
+                "Neutre · présent affirmatif"
+              ]
+            ]
+          ]
+        ],
+        "note": "です (desu) est la copule polie « être ». La particule は (prononcée wa) marque le thème : 私は学生です (watashi wa gakusei desu) = je suis étudiant. Le verbe ou la copule se place toujours en fin de phrase."
+      }
+    },
+    {
+      "id": 2,
+      "level": "A1",
+      "title": "La famille",
+      "focus": "Possession et existence animée",
+      "sentences": [
+        {
+          "fr": "J’ai deux frères.",
+          "target": "兄が二人います。"
+        },
+        {
+          "fr": "Je suis enfant unique.",
+          "target": "私は一人っ子です。"
+        },
+        {
+          "fr": "Elle a une sœur.",
+          "target": "彼女には妹がいます。"
+        }
+      ],
+      "nativeContext": "私は一人っ子です。",
+      "gapWord": "います",
+      "grammarNote": "います (imasu) exprime l'existence (et la possession) d'êtres vivants (personnes, animaux). On compte les personnes avec le classificateur 人 : 一人 (hitori, 1), 二人 (futari, 2), 三人 (san-nin, 3).",
+      "contextNote": "兄（あに / ani）: grand frère · が (ga) : particule sujet · 二人（ふたり / futari）: deux personnes · います (imasu) : il y a / avoir (animé) · 一人っ子（ひとりっこ / hitorikko）: enfant unique · 妹（いもうと / imōto）: petite sœur.",
+      "pedagogy": {
+        "usage": "Exprimer l'existence ou la présence d'êtres animés et parler de sa famille.",
+        "forms": [
+          [
+            "います — exister / avoir (êtres vivants)",
+            [
+              [
+                "います (imasu)",
+                "Poli · présent affirmatif"
+              ],
+              [
+                "いません (imasen)",
+                "Poli · présent négatif"
+              ],
+              [
+                "いました (imashita)",
+                "Poli · passé affirmatif"
+              ],
+              [
+                "いる (iru)",
+                "Neutre · dictionnaire"
+              ]
+            ]
+          ]
+        ],
+        "note": "います (imasu) exprime l'existence (et la possession) d'êtres vivants (personnes, animaux). On compte les personnes avec le classificateur 人 : 一人 (hitori, 1), 二人 (futari, 2), 三人 (san-nin, 3)."
+      }
+    },
+    {
+      "id": 3,
+      "level": "A1",
+      "title": "La maison",
+      "focus": "Localisation d’objets",
+      "sentences": [
+        {
+          "fr": "La clé est sur la table.",
+          "target": "鍵はテーブルの上にあります。"
+        },
+        {
+          "fr": "La bouilloire est à côté de l’évier.",
+          "target": "やかんは流し台の横にあります。"
+        },
+        {
+          "fr": "Les livres sont dans la chambre.",
+          "target": "本は部屋の中にあります。"
+        }
+      ],
+      "nativeContext": "やかんは流し台の横にあります。",
+      "gapWord": "あります",
+      "grammarNote": "あります (arimasu) indique l'existence ou la localisation d'objets inanimés. La position s'exprime avec の + nom de lieu + に : テーブルの上に (tēburu no ue ni = sur la table), 中に (naka ni = dans), 横に (yoko ni = à côté de).",
+      "contextNote": "鍵（かぎ / kagi）: clé · テーブル (tēburu) : table · の上（のうえ / no ue）: sur · あります (arimasu) : se trouver (inanimé) · 流し台（ながしだい / nagashidai）: évier · 横（よこ / yoko）: à côté · 部屋（へや / heya）: pièce.",
+      "pedagogy": {
+        "usage": "Situer un objet ou un lieu dans l'espace avec にあります.",
+        "forms": [
+          [
+            "あります — exister / se trouver (inanimé)",
+            [
+              [
+                "あります (arimasu)",
+                "Poli · présent affirmatif"
+              ],
+              [
+                "ありません (arimasen)",
+                "Poli · présent négatif"
+              ],
+              [
+                "ありました (arimashita)",
+                "Poli · passé affirmatif"
+              ],
+              [
+                "ある (aru)",
+                "Neutre · dictionnaire"
+              ]
+            ]
+          ]
+        ],
+        "note": "あります (arimasu) indique l'existence ou la localisation d'objets inanimés. La position s'exprime avec の + nom de lieu + に : テーブルの上に (tēburu no ue ni = sur la table), 中に (naka ni = dans), 横に (yoko ni = à côté de)."
+      }
+    },
+    {
+      "id": 4,
+      "level": "A1",
+      "title": "Les repas",
+      "focus": "Expression des goûts",
+      "sentences": [
+        {
+          "fr": "J’aime le café.",
+          "target": "コーヒーが好きです。"
+        },
+        {
+          "fr": "On va manger un morceau ?",
+          "target": "何か食べに行きませんか。"
+        },
+        {
+          "fr": "Nous aimons les fruits.",
+          "target": "私たちは果物が好きです。"
+        }
+      ],
+      "nativeContext": "何か食べに行きませんか。",
+      "gapWord": "好きです",
+      "grammarNote": "En japonais, 好き (suki) est un adjectif en な (« apprécié »), pas un verbe : la chose aimée prend la particule が (ga) : コーヒーが好きです (kōhī ga suki desu). Pour proposer poliment une sortie : radical en -i + ませんか (tabeni ikimasen ka).",
+      "contextNote": "コーヒー (kōhī) : café · 好き（すき / suki）: aimer, apprécier · 何か（なにか / nanika）: quelque chose · 食べに行く（たべにいく / tabe ni iku）: aller manger · 果物（くだもの / kudamono）: fruits.",
+      "pedagogy": {
+        "usage": "Exprimer ses préférences alimentaires et formuler une invitation polie.",
+        "forms": [
+          [
+            "好きだ — adjectif en な (aimer)",
+            [
+              [
+                "好きです (suki desu)",
+                "Poli · affirmatif"
+              ],
+              [
+                "好きではありません (suki dewa arimasen)",
+                "Poli · négatif"
+              ],
+              [
+                "好きでした (suki deshita)",
+                "Poli · passé"
+              ],
+              [
+                "好きじゃない (suki ja nai)",
+                "Neutre · négatif"
+              ]
+            ]
+          ]
+        ],
+        "note": "En japonais, 好き (suki) est un adjectif en な (« apprécié »), pas un verbe : la chose aimée prend la particule が (ga) : コーヒーが好きです (kōhī ga suki desu). Pour proposer poliment une sortie : radical en -i + ませんか (tabeni ikimasen ka)."
+      }
+    },
+    {
+      "id": 5,
+      "level": "A1",
+      "title": "Les achats",
+      "focus": "Quantité et prix",
+      "sentences": [
+        {
+          "fr": "Combien coûte ce livre ?",
+          "target": "この本はいくらですか。"
+        },
+        {
+          "fr": "Puis-je payer sans contact ?",
+          "target": "タッチ決済は使えますか。"
+        },
+        {
+          "fr": "Je veux acheter deux pommes.",
+          "target": "りんごを二つ買いたいです。"
+        }
+      ],
+      "nativeContext": "タッチ決済は使えますか。",
+      "gapWord": "いくらですか",
+      "grammarNote": "いくらですか (ikura desu ka) demande le prix. Pour exprimer « vouloir faire » : radical du verbe + たいです (買いたい = kaitai desu). Les objets généraux se comptent avec 一つ (hitotsu), 二つ (futatsu), 三つ (mittsu).",
+      "contextNote": "この本（このほん / kono hon）: ce livre · いくら (ikura) : combien · タッチ決済（たっちけっさい / tatchi kessai）: paiement sans contact · 使えますか (tsukaemasu ka) : peut-on utiliser · 二つ（ふたつ / futatsu）: deux (objets).",
+      "pedagogy": {
+        "usage": "Demander un prix, vérifier un moyen de paiement et exprimer un souhait d'achat.",
+        "forms": [
+          [
+            "買う (kau) — acheter · forme en -たい",
+            [
+              [
+                "買います (kaimasu)",
+                "Poli · présent"
+              ],
+              [
+                "買いたいです (kaitai desu)",
+                "Vouloir acheter (poli)"
+              ],
+              [
+                "買いたくないです (kaitakunai desu)",
+                "Ne pas vouloir acheter"
+              ],
+              [
+                "買う (kau)",
+                "Neutre · dictionnaire"
+              ]
+            ]
+          ]
+        ],
+        "note": "いくらですか (ikura desu ka) demande le prix. Pour exprimer « vouloir faire » : radical du verbe + たいです (買いたい = kaitai desu). Les objets généraux se comptent avec 一つ (hitotsu), 二つ (futatsu), 三つ (mittsu)."
+      }
+    },
+    {
+      "id": 6,
+      "level": "A1",
+      "title": "La ville",
+      "focus": "Direction et déplacement",
+      "sentences": [
+        {
+          "fr": "Je vais à la gare.",
+          "target": "駅へ行きます。"
+        },
+        {
+          "fr": "Descendez au prochain arrêt.",
+          "target": "次の停留所で降りてください。"
+        },
+        {
+          "fr": "Nous allons au musée.",
+          "target": "私たちは美術館へ行きます。"
+        }
+      ],
+      "nativeContext": "次の停留所で降りてください。",
+      "gapWord": "行きます",
+      "grammarNote": "La particule へ (prononcée e) ou に indique la destination avec 行きます (ikimasu, aller) et 来ます (kimasu, venir). で indique le lieu d'action ou le point de descente : 次の停留所で降りてください (tsugi no teiryūjo de orite kudasai).",
+      "contextNote": "駅（えき / eki）: gare · へ (e) : vers · 行きます (ikimasu) : aller · 次（つぎ / tsugi）: prochain · 停留所（ていりゅうじょ / teiryūjo）: arrêt · 降りてください (orite kudasai) : veuillez descendre · 美術館（びじゅつかん / bijutsukan）: musée.",
+      "pedagogy": {
+        "usage": "Indiquer une destination et donner une consigne polie avec 〜てください.",
+        "forms": [
+          [
+            "行く (iku) — aller",
+            [
+              [
+                "行きます (ikimasu)",
+                "Poli · présent"
+              ],
+              [
+                "行きません (ikimasen)",
+                "Poli · négatif"
+              ],
+              [
+                "行きました (ikimashita)",
+                "Poli · passé"
+              ],
+              [
+                "行ってください (itte kudasai)",
+                "Demande polie (forme en -て)"
+              ]
+            ]
+          ]
+        ],
+        "note": "La particule へ (prononcée e) ou に indique la destination avec 行きます (ikimasu, aller) et 来ます (kimasu, venir). で indique le lieu d'action ou le point de descente : 次の停留所で降りてください (tsugi no teiryūjo de orite kudasai)."
+      }
+    },
+    {
+      "id": 7,
+      "level": "A1",
+      "title": "La journée",
+      "focus": "Présent et habitudes",
+      "sentences": [
+        {
+          "fr": "Je travaille le matin.",
+          "target": "朝に働きます。"
+        },
+        {
+          "fr": "Je me lève à six heures et demie.",
+          "target": "六時半に起きます。"
+        },
+        {
+          "fr": "Elle étudie le soir.",
+          "target": "彼女は夜に勉強します。"
+        }
+      ],
+      "nativeContext": "六時半に起きます。",
+      "gapWord": "働きます",
+      "grammarNote": "La forme polie en -ます (masu) exprime à la fois le présent habituel et le futur proche : 働きます (hatarakimasu = je travaille), 起きます (okimasu = je me lève), 勉強します (benkyō shimasu = j'étudie). La particule に suit une heure précise.",
+      "contextNote": "朝（あさ / asa）: matin · 働きます（はたらきます / hatarakimasu）: travailler · 六時半（ろくじはん / roku-ji han）: 6h30 · 起きます（おきます / okimasu）: se lever · 夜（よる / yoru）: soir · 勉強します (benkyō shimasu) : étudier.",
+      "pedagogy": {
+        "usage": "Décrire sa routine quotidienne avec les verbes en -ます et les repères horaires.",
+        "forms": [
+          [
+            "働く (hataraku) — travailler",
+            [
+              [
+                "働きます (hatarakimasu)",
+                "Poli · présent"
+              ],
+              [
+                "働きません (hatarakimasen)",
+                "Poli · négatif"
+              ],
+              [
+                "働きました (hatarakimashita)",
+                "Poli · passé"
+              ],
+              [
+                "働く (hataraku)",
+                "Neutre · dictionnaire"
+              ]
+            ]
+          ]
+        ],
+        "note": "La forme polie en -ます (masu) exprime à la fois le présent habituel et le futur proche : 働きます (hatarakimasu = je travaille), 起きます (okimasu = je me lève), 勉強します (benkyō shimasu = j'étudie). La particule に suit une heure précise."
+      }
+    },
+    {
+      "id": 8,
+      "level": "A1",
+      "title": "Le temps",
+      "focus": "Heures et rendez-vous",
+      "sentences": [
+        {
+          "fr": "Le cours commence à neuf heures.",
+          "target": "授業は九時に始まります。"
+        },
+        {
+          "fr": "Il est huit heures moins le quart.",
+          "target": "七時四十五分です。"
+        },
+        {
+          "fr": "La réunion finit à midi.",
+          "target": "会議は正午に終わります。"
+        }
+      ],
+      "nativeContext": "七時四十五分です。",
+      "gapWord": "始まります",
+      "grammarNote": "Les heures utilisent 時 (ji) et les minutes 分 (fun / pun). Attention aux lectures irrégulières : 四時 (yo-ji, 4h), 七時 (shichi-ji, 7h), 九時 (ku-ji, 9h). 始まります (hajimarimasu, commencer) et 終わります (owarimasu, finir) sont intransitifs.",
+      "contextNote": "授業（じゅぎょう / jugyō）: cours · 九時（くじ / ku-ji）: 9h · 始まります（はじまります / hajimarimasu）: commencer · 七時四十五分（しちじよんじゅうごふん）: 7h45 · 会議（かいぎ / kaigi）: réunion · 正午（しょうご / shōgo）: midi · 終わります (owarimasu) : finir.",
+      "pedagogy": {
+        "usage": "Lire l'heure et indiquer le début ou la fin d'un événement.",
+        "forms": [
+          [
+            "始まる / 終わる — commencer / finir",
+            [
+              [
+                "始まります (hajimarimasu)",
+                "Commencer (poli)"
+              ],
+              [
+                "始まりません (hajimarimasen)",
+                "Ne commence pas"
+              ],
+              [
+                "終わります (owarimasu)",
+                "Finir (poli)"
+              ],
+              [
+                "終わりました (owarimashita)",
+                "A fini (poli)"
+              ]
+            ]
+          ]
+        ],
+        "note": "Les heures utilisent 時 (ji) et les minutes 分 (fun / pun). Attention aux lectures irrégulières : 四時 (yo-ji, 4h), 七時 (shichi-ji, 7h), 九時 (ku-ji, 9h). 始まります (hajimarimasu, commencer) et 終わります (owarimasu, finir) sont intransitifs."
+      }
+    },
+    {
+      "id": 9,
+      "level": "A1",
+      "title": "Le travail",
+      "focus": "Présent et profession",
+      "sentences": [
+        {
+          "fr": "Je travaille dans une entreprise.",
+          "target": "会社で働いています。"
+        },
+        {
+          "fr": "Je travaille au service clientèle.",
+          "target": "カスタマーサポートを担当しています。"
+        },
+        {
+          "fr": "Nous travaillons en équipe.",
+          "target": "チームで働いています。"
+        }
+      ],
+      "nativeContext": "カスタマーサポートを担当しています。",
+      "gapWord": "働いています",
+      "grammarNote": "La forme 〜ています (-te imasu) exprime une action en cours ou une situation professionnelle durable. で (de) marque le lieu où s'exerce l'activité : 会社で働いています (kaisha de hataraite imasu = je travaille dans une entreprise).",
+      "contextNote": "会社（かいしゃ / kaisha）: entreprise · 働いています (hataraite imasu) : travailler (continu/actuel) · 担当（たんとう / tantō）: être chargé de · チーム (chīmu) : équipe.",
+      "pedagogy": {
+        "usage": "Décrire son emploi actuel ou une activité régulière avec 〜ています.",
+        "forms": [
+          [
+            "働く — forme progressive 〜ている",
+            [
+              [
+                "働いています (hataraite imasu)",
+                "Poli · en cours / situation"
+              ],
+              [
+                "働いていません (hataraite imasen)",
+                "Poli · négatif"
+              ],
+              [
+                "働いていました (hataraite imashita)",
+                "Poli · passé continu"
+              ],
+              [
+                "働いている (hataraite iru)",
+                "Neutre · continu"
+              ]
+            ]
+          ]
+        ],
+        "note": "La forme 〜ています (-te imasu) exprime une action en cours ou une situation professionnelle durable. で (de) marque le lieu où s'exerce l'activité : 会社で働いています (kaisha de hataraite imasu = je travaille dans une entreprise)."
+      }
+    },
+    {
+      "id": 10,
+      "level": "A1",
+      "title": "Le budget",
+      "focus": "Nombres et dépenses",
+      "sentences": [
+        {
+          "fr": "Je dépense deux mille yens par jour.",
+          "target": "一日に二千円使います。"
+        },
+        {
+          "fr": "J’ai un budget serré.",
+          "target": "予算が厳しいです。"
+        },
+        {
+          "fr": "Nous économisons cinq mille yens.",
+          "target": "五千円貯金します。"
+        }
+      ],
+      "nativeContext": "予算が厳しいです。",
+      "gapWord": "使います",
+      "grammarNote": "Pour exprimer une fréquence (« par jour »), on emploie 一日に (ichinichi ni). Les nombres en japonais regroupent par 10 000 (万, man), mais 千 (sen = 1 000) sert pour les milliers : 二千円 (nisen-en = 2 000 yens). 厳しい (kibishii) est un adjectif en -い.",
+      "contextNote": "一日（いちにち / ichinichi）: un jour · 二千円（にせんえん / nisen-en）: 2 000 yens · 使います（つかいます / tsukaimasu）: dépenser / utiliser · 予算（よさん / yosan）: budget · 厳しい（きびしい / kibishii）: serré, strict · 貯金（ちょきん / chokin）: épargne.",
+      "pedagogy": {
+        "usage": "Chiffrer des dépenses courantes et qualifier un budget.",
+        "forms": [
+          [
+            "使う (tsukau) — dépenser / utiliser",
+            [
+              [
+                "使います (tsukaimasu)",
+                "Poli · présent"
+              ],
+              [
+                "使いません (tsukaimasen)",
+                "Poli · négatif"
+              ],
+              [
+                "使いました (tsukaimashita)",
+                "Poli · passé"
+              ],
+              [
+                "使う (tsukau)",
+                "Neutre · dictionnaire"
+              ]
+            ]
+          ]
+        ],
+        "note": "Pour exprimer une fréquence (« par jour »), on emploie 一日に (ichinichi ni). Les nombres en japonais regroupent par 10 000 (万, man), mais 千 (sen = 1 000) sert pour les milliers : 二千円 (nisen-en = 2 000 yens). 厳しい (kibishii) est un adjectif en -い."
+      }
+    },
+    {
+      "id": 11,
+      "level": "A1",
+      "title": "Les loisirs",
+      "focus": "Verbes de préférence",
+      "sentences": [
+        {
+          "fr": "Je préfère lire le soir.",
+          "target": "夜は読書するほうが好きです。"
+        },
+        {
+          "fr": "J’adore la musique en live.",
+          "target": "生演奏の音楽が大好きです。"
+        },
+        {
+          "fr": "Je travaille le matin.",
+          "target": "朝に働きます。"
+        }
+      ],
+      "nativeContext": "生演奏の音楽が大好きです。",
+      "gapWord": "好きです",
+      "grammarNote": "Pour exprimer une préférence entre deux options (souvent implicite), on utilise 〜ほうが好きです (hō ga suki desu = je préfère...). 大好き (daisuki) renforce « aimer beaucoup ».",
+      "contextNote": "読書（どくしょ / dokusho）: lecture · 〜ほうが好き (hō ga suki) : préférer · 生演奏（なまえんそう / nama ensō）: concert en direct · 音楽（おんがく / ongaku）: musique · 大好き (daisuki) : adorer.",
+      "pedagogy": {
+        "usage": "Comparer des goûts et exprimer une préférence marquée.",
+        "forms": [
+          [
+            "〜ほうが好き — exprimer une préférence",
+            [
+              [
+                "〜ほうが好きです",
+                "Je préfère… (poli)"
+              ],
+              [
+                "大好きです (daisuki desu)",
+                "J'adore… (poli)"
+              ],
+              [
+                "あまり好きではありません",
+                "Je n'aime pas tellement"
+              ],
+              [
+                "〜ほうが好きだ",
+                "Neutre"
+              ]
+            ]
+          ]
+        ],
+        "note": "Pour exprimer une préférence entre deux options (souvent implicite), on utilise 〜ほうが好きです (hō ga suki desu = je préfère...). 大好き (daisuki) renforce « aimer beaucoup »."
+      }
+    },
+    {
+      "id": 12,
+      "level": "A1",
+      "title": "La météo",
+      "focus": "Expressions impersonnelles",
+      "sentences": [
+        {
+          "fr": "Il pleut depuis ce matin.",
+          "target": "今朝から雨が降っています。"
+        },
+        {
+          "fr": "Il pleut à verse dehors.",
+          "target": "外は土砂降りです。"
+        },
+        {
+          "fr": "Je préfère lire le soir.",
+          "target": "夜は読書するほうが好きです。"
+        }
+      ],
+      "nativeContext": "外は土砂降りです。",
+      "gapWord": "降っています",
+      "grammarNote": "Pour la météo en cours, on utilise le nom + が降っています (ame ga futte imasu = il pleut, yuki ga futte imasu = il neige). から (kara) indique le point de départ temporel (« depuis ») : 今朝から (kesa kara = depuis ce matin).",
+      "contextNote": "今朝（けさ / kesa）: ce matin · から (kara) : depuis · 雨（あめ / ame）: pluie · 降っています（ふっています / futte imasu）: tomber (pluie/neige) · 外（そと / soto）: dehors · 土砂降り（どしゃぶり / doshaburi）: pluie battante.",
+      "pedagogy": {
+        "usage": "Décrire le temps qu'il fait et situer le début d'un phénomène.",
+        "forms": [
+          [
+            "降る (furu) — tomber (pluie, neige)",
+            [
+              [
+                "降っています (futte imasu)",
+                "Il pleut en ce moment"
+              ],
+              [
+                "降っていません (futte imasen)",
+                "Il ne pleut pas"
+              ],
+              [
+                "降りました (furimashita)",
+                "Il a plu"
+              ],
+              [
+                "降る (furu)",
+                "Neutre · dictionnaire"
+              ]
+            ]
+          ]
+        ],
+        "note": "Pour la météo en cours, on utilise le nom + が降っています (ame ga futte imasu = il pleut, yuki ga futte imasu = il neige). から (kara) indique le point de départ temporel (« depuis ») : 今朝から (kesa kara = depuis ce matin)."
+      }
+    },
+    {
+      "id": 13,
+      "level": "A2",
+      "title": "Les vacances",
+      "focus": "Futur proche et projets",
+      "sentences": [
+        {
+          "fr": "Nous allons visiter la côte.",
+          "target": "海辺を訪れる予定です。"
+        },
+        {
+          "fr": "Nous sommes en congé pour le jour férié.",
+          "target": "祝日で休みです。"
+        },
+        {
+          "fr": "Je préfère lire le soir.",
+          "target": "夜は読書するほうが好きです。"
+        }
+      ],
+      "nativeContext": "祝日で休みです。",
+      "gapWord": "予定です",
+      "grammarNote": "Le verbe à la forme neutre (dictionnaire) suivi de 予定です (yotei desu) exprime un projet ou un programme prévu. La particule で après 祝日 (shukujitsu) indique la cause (« en raison du jour férié »).",
+      "contextNote": "海辺（うみべ / umibe）: côte, bord de mer · 訪れる（おとずれる / otozureru）: visiter · 予定（よてい / yotei）: projet, programme · 祝日（しゅくじつ / shukujitsu）: jour férié · 休み（やすみ / yasumi）: congé, repos.",
+      "pedagogy": {
+        "usage": "Annoncer un programme de vacances ou un jour de congé.",
+        "forms": [
+          [
+            "動詞 + 予定です — projet prévu",
+            [
+              [
+                "訪れる予定です",
+                "Nous prévoyons de visiter"
+              ],
+              [
+                "行く予定です",
+                "Nous prévoyons d'aller"
+              ],
+              [
+                "休む予定です",
+                "Nous prévoyons de nous reposer"
+              ],
+              [
+                "予定はありません",
+                "Il n'y a pas de projet"
+              ]
+            ]
+          ]
+        ],
+        "note": "Le verbe à la forme neutre (dictionnaire) suivi de 予定です (yotei desu) exprime un projet ou un programme prévu. La particule で après 祝日 (shukujitsu) indique la cause (« en raison du jour férié »)."
+      }
+    },
+    {
+      "id": 14,
+      "level": "A2",
+      "title": "Le restaurant",
+      "focus": "Demandes polies",
+      "sentences": [
+        {
+          "fr": "Je voudrais une table pour deux.",
+          "target": "二人用のテーブルをお願いします。"
+        },
+        {
+          "fr": "Pourrions-nous avoir l’addition ?",
+          "target": "お会計をお願いできますか。"
+        },
+        {
+          "fr": "Je préfère lire le soir.",
+          "target": "夜は読書するほうが好きです。"
+        }
+      ],
+      "nativeContext": "お会計をお願いできますか。",
+      "gapWord": "お願いします",
+      "grammarNote": "〜をお願いします (o-negai shimasu) est la formule indispensable au restaurant ou en boutique pour demander quelque chose poliment. 〜をお願いできますか (o-negai dekimasu ka) est encore plus courtois (« pourrais-je demander… »).",
+      "contextNote": "二人用（ふたりよう / futari-yō）: pour deux personnes · お願いします (onegaishimasu) : s'il vous plaît / je voudrais · お会計（おかいけい / o-kaikei）: addition.",
+      "pedagogy": {
+        "usage": "Commander, demander une table ou l'addition avec le registre poli adapté.",
+        "forms": [
+          [
+            "お願いする — demander poliment",
+            [
+              [
+                "お願いします (onegaishimasu)",
+                "Je vous prie / s'il vous plaît"
+              ],
+              [
+                "お願いできますか",
+                "Pourrais-je demander… ?"
+              ],
+              [
+                "お願いしました",
+                "J'ai demandé (passé)"
+              ],
+              [
+                "お願いしたいです",
+                "Je souhaiterais demander"
+              ]
+            ]
+          ]
+        ],
+        "note": "〜をお願いします (o-negai shimasu) est la formule indispensable au restaurant ou en boutique pour demander quelque chose poliment. 〜をお願いできますか (o-negai dekimasu ka) est encore plus courtois (« pourrais-je demander… »)."
+      }
+    },
+    {
+      "id": 15,
+      "level": "A2",
+      "title": "Les transports",
+      "focus": "Obligation",
+      "sentences": [
+        {
+          "fr": "Il faut changer de train ici.",
+          "target": "ここで電車を乗り換える必要があります。"
+        },
+        {
+          "fr": "De quel quai part-il ?",
+          "target": "何番線から出発しますか。"
+        },
+        {
+          "fr": "Il pleut depuis ce matin.",
+          "target": "今朝から雨が降っています。"
+        }
+      ],
+      "nativeContext": "何番線から出発しますか。",
+      "gapWord": "乗り換える",
+      "grammarNote": "〜必要があります (hitsuyō ga arimasu) signifie « il est nécessaire de… ». On peut aussi employer 〜なければなりません. 何番線 (nanban-sen) demande le numéro de voie/quai, suivi de から (depuis).",
+      "contextNote": "電車（でんしゃ / densha）: train · 乗り換える（のりかえる / norikaeru）: changer (de correspondance) · 必要（ひつよう / hitsuyō）: besoin, nécessité · 何番線（なんばんせん / nanbansen）: quel quai / voie · 出発（しゅっぱつ / shuppatsu）: départ.",
+      "pedagogy": {
+        "usage": "Exprimer une nécessité dans les transports et demander une voie de départ.",
+        "forms": [
+          [
+            "乗り換える — correspondance et obligation",
+            [
+              [
+                "乗り換える必要があります",
+                "Il faut changer"
+              ],
+              [
+                "乗り換えます (norikaemasu)",
+                "Je change (poli)"
+              ],
+              [
+                "乗り換えてください",
+                "Veuillez changer"
+              ],
+              [
+                "乗り換えなければなりません",
+                "On doit changer"
+              ]
+            ]
+          ]
+        ],
+        "note": "〜必要があります (hitsuyō ga arimasu) signifie « il est nécessaire de… ». On peut aussi employer 〜なければなりません. 何番線 (nanban-sen) demande le numéro de voie/quai, suivi de から (depuis)."
+      }
+    },
+    {
+      "id": 16,
+      "level": "A2",
+      "title": "La santé",
+      "focus": "Expression de la douleur",
+      "sentences": [
+        {
+          "fr": "J’ai mal à la tête.",
+          "target": "頭が痛いです。"
+        },
+        {
+          "fr": "Je ne me sens pas très bien.",
+          "target": "あまり体調が良くありません。"
+        },
+        {
+          "fr": "Nous allons visiter la côte.",
+          "target": "海辺を訪れる予定です。"
+        }
+      ],
+      "nativeContext": "あまり体調が良くありません。",
+      "gapWord": "痛いです",
+      "grammarNote": "Pour localiser une douleur : partie du corps + が痛いです (atama ga itai desu). Les adjectifs en -い forment leur négation polie en remplaçant -い par -くないです ou -くありません (良い → 良くありません = yoku arimasen).",
+      "contextNote": "頭（あたま / atama）: tête · 痛い（いたい / itai）: douloureux · あまり〜ない (amari ... nai) : pas tellement · 体調（たいちょう / taichō）: état physique · 良くありません (yoku arimasen) : n'est pas bon.",
+      "pedagogy": {
+        "usage": "Décrire une douleur physique ou un malaise avec les adjectifs en -い.",
+        "forms": [
+          [
+            "痛い / 良い — adjectifs en -い",
+            [
+              [
+                "痛いです (itai desu)",
+                "Ça fait mal (poli)"
+              ],
+              [
+                "痛くないです (itakunai desu)",
+                "Ça ne fait pas mal"
+              ],
+              [
+                "痛かったです (itakatta desu)",
+                "Ça faisait mal"
+              ],
+              [
+                "良くありません (yoku arimasen)",
+                "N'est pas bon"
+              ]
+            ]
+          ]
+        ],
+        "note": "Pour localiser une douleur : partie du corps + が痛いです (atama ga itai desu). Les adjectifs en -い forment leur négation polie en remplaçant -い par -くないです ou -くありません (良い → 良くありません = yoku arimasen)."
+      }
+    },
+    {
+      "id": 17,
+      "level": "A2",
+      "title": "Les vêtements",
+      "focus": "Comparaison",
+      "sentences": [
+        {
+          "fr": "Cette chemise est moins chère.",
+          "target": "このシャツのほうが安いです。"
+        },
+        {
+          "fr": "Existe-t-il en taille M ?",
+          "target": "Mサイズはありますか。"
+        },
+        {
+          "fr": "Je voudrais une table pour deux.",
+          "target": "二人用のテーブルをお願いします。"
+        }
+      ],
+      "nativeContext": "Mサイズはありますか。",
+      "gapWord": "安いです",
+      "grammarNote": "Pour comparer sans mentionner le second terme, 〜のほうが + adjectif signifie « … est plus [adjectif] » : このシャツのほうが安いです (cette chemise est moins chère). Avec deux termes : AはBより安いです (A est moins cher que B).",
+      "contextNote": "シャツ (shatsu) : chemise · のほう (no hō) : du côté de (comparaison) · 安い（やすい / yasui）: bon marché, moins cher · サイズ (saizu) : taille · ありますか (arimasu ka) : y a-t-il ?",
+      "pedagogy": {
+        "usage": "Comparer des articles et demander une taille en magasin.",
+        "forms": [
+          [
+            "安い (yasui) — comparaison",
+            [
+              [
+                "〜のほうが安いです",
+                "Celui-ci est moins cher"
+              ],
+              [
+                "これより安いです",
+                "Moins cher que ceci"
+              ],
+              [
+                "一番安いです",
+                "Le moins cher (superlatif)"
+              ],
+              [
+                "安かったです",
+                "Était bon marché"
+              ]
+            ]
+          ]
+        ],
+        "note": "Pour comparer sans mentionner le second terme, 〜のほうが + adjectif signifie « … est plus [adjectif] » : このシャツのほうが安いです (cette chemise est moins chère). Avec deux termes : AはBより安いです (A est moins cher que B)."
+      }
+    },
+    {
+      "id": 18,
+      "level": "A2",
+      "title": "Les invitations",
+      "focus": "Propositions",
+      "sentences": [
+        {
+          "fr": "Veux-tu venir avec nous ?",
+          "target": "一緒に来ませんか。"
+        },
+        {
+          "fr": "Ça te dit de venir ?",
+          "target": "一緒に来ない？"
+        },
+        {
+          "fr": "Il faut changer de train ici.",
+          "target": "ここで電車を乗り換える必要があります。"
+        }
+      ],
+      "nativeContext": "一緒に来ない？",
+      "gapWord": "来ませんか",
+      "grammarNote": "La forme négative interrogative 〜ませんか (kimasen ka) est la façon polie d'inviter quelqu'un. À l'oral familier (forme neutre), on utilise le présent négatif avec intonation montante : 来ない？ (konai? = tu viens ?).",
+      "contextNote": "一緒に（いっしょに / issho ni）: ensemble · 来ませんか (kimasen ka) : voulez-vous venir ? · 来ない？ (konai?) : tu viens ? (familier).",
+      "pedagogy": {
+        "usage": "Adapter le niveau de politesse d'une invitation selon la relation.",
+        "forms": [
+          [
+            "来る (kuru) — venir (poli vs familier)",
+            [
+              [
+                "来ませんか (kimasen ka)",
+                "Poli · invitation"
+              ],
+              [
+                "来ましょう (kimashō)",
+                "Poli · allons-y / venons"
+              ],
+              [
+                "来ない？ (konai?)",
+                "Familier · invitation"
+              ],
+              [
+                "来る (kuru)",
+                "Neutre · dictionnaire"
+              ]
+            ]
+          ]
+        ],
+        "note": "La forme négative interrogative 〜ませんか (kimasen ka) est la façon polie d'inviter quelqu'un. À l'oral familier (forme neutre), on utilise le présent négatif avec intonation montante : 来ない？ (konai? = tu viens ?)."
+      }
+    },
+    {
+      "id": 19,
+      "level": "A2",
+      "title": "Les souvenirs",
+      "focus": "Passé accompli",
+      "sentences": [
+        {
+          "fr": "Hier, j’ai rencontré un ami.",
+          "target": "昨日、友達に会いました。"
+        },
+        {
+          "fr": "J’ai croisé un vieil ami.",
+          "target": "昔の友達にばったり会いました。"
+        },
+        {
+          "fr": "J’ai mal à la tête.",
+          "target": "頭が痛いです。"
+        }
+      ],
+      "nativeContext": "昔の友達にばったり会いました。",
+      "gapWord": "会いました",
+      "grammarNote": "Le verbe 会います (aimasu, rencontrer quelqu'un) prend la particule に (ni) pour la personne rencontrée, et non を ! Le passé poli remplace -ます par -ました : 会いました (aimashita).",
+      "contextNote": "昨日（きのう / kinō）: hier · 友達（ともだち / tomodachi）: ami · に会う (ni au) : rencontrer quelqu'un · 昔（むかし / mukashi）: autrefois, vieux · ばったり (battari) : par hasard.",
+      "pedagogy": {
+        "usage": "Raconter un événement passé et maîtriser la particule に avec 会う.",
+        "forms": [
+          [
+            "会う (au) — rencontrer (particule に)",
+            [
+              [
+                "会いました (aimashita)",
+                "Poli · passé"
+              ],
+              [
+                "会いませんでした (aimasen deshita)",
+                "Poli · passé négatif"
+              ],
+              [
+                "会った (atta)",
+                "Neutre · passé"
+              ],
+              [
+                "会います (aimasu)",
+                "Poli · présent"
+              ]
+            ]
+          ]
+        ],
+        "note": "Le verbe 会います (aimasu, rencontrer quelqu'un) prend la particule に (ni) pour la personne rencontrée, et non を ! Le passé poli remplace -ます par -ました : 会いました (aimashita)."
+      }
+    },
+    {
+      "id": 20,
+      "level": "A2",
+      "title": "Le logement",
+      "focus": "Description au passé",
+      "sentences": [
+        {
+          "fr": "L’appartement était très lumineux.",
+          "target": "アパートはとても明るかったです。"
+        },
+        {
+          "fr": "Les charges sont-elles comprises dans le loyer ?",
+          "target": "共益費は家賃に含まれていますか。"
+        },
+        {
+          "fr": "Cette chemise est moins chère.",
+          "target": "このシャツのほうが安いです。"
+        }
+      ],
+      "nativeContext": "共益費は家賃に含まれていますか。",
+      "gapWord": "明るかったです",
+      "grammarNote": "Pour mettre un adjectif en -い au passé poli, on remplace -い par -かったです : 明るい → 明るかったです (akarukatta desu = était lumineux). 含まれています (fukumarete imasu) exprime un état passif (« être inclus »).",
+      "contextNote": "アパート (apāto) : appartement · とても (totemo) : très · 明るい（あかるい / akarui）: lumineux · 共益費（きょうえきひ / kyōekihi）: charges communes · 家賃（やちん / yachin）: loyer · 含まれています (fukumarete imasu) : être inclus.",
+      "pedagogy": {
+        "usage": "Décrire un logement au passé et vérifier les conditions d'un loyer.",
+        "forms": [
+          [
+            "明るい (akarui) — adjectif en -い au passé",
+            [
+              [
+                "明るいです (akarui desu)",
+                "Poli · présent"
+              ],
+              [
+                "明るかったです (akarukatta desu)",
+                "Poli · passé"
+              ],
+              [
+                "明るくなかったです",
+                "Poli · passé négatif"
+              ],
+              [
+                "明るかった (akarukatta)",
+                "Neutre · passé"
+              ]
+            ]
+          ]
+        ],
+        "note": "Pour mettre un adjectif en -い au passé poli, on remplace -い par -かったです : 明るい → 明るかったです (akarukatta desu = était lumineux). 含まれています (fukumarete imasu) exprime un état passif (« être inclus »)."
+      }
+    },
+    {
+      "id": 21,
+      "level": "A2",
+      "title": "Les projets",
+      "focus": "Intention",
+      "sentences": [
+        {
+          "fr": "Je compte déménager en juin.",
+          "target": "六月に引っ越すつもりです。"
+        },
+        {
+          "fr": "J’envisage de partir vivre à l’étranger.",
+          "target": "海外で暮らすことを考えています。"
+        },
+        {
+          "fr": "Veux-tu venir avec nous ?",
+          "target": "一緒に来ませんか。"
+        }
+      ],
+      "nativeContext": "海外で暮らすことを考えています。",
+      "gapWord": "つもりです",
+      "grammarNote": "Verbe neutre + つもりです (tsumori desu) exprime une intention ferme (« avoir l'intention de »). 〜ことを考えています (koto o kangaete imasu) traduit une réflexion encore ouverte (« envisager de »).",
+      "contextNote": "六月（ろくがつ / rokugatsu）: juin · 引っ越す（ひっこす / hikkosu）: déménager · つもり (tsumori) : intention · 海外（かいがい / kaigai）: étranger · 暮らす（くらす / kurasu）: vivre · 考えています (kangaete imasu) : envisager.",
+      "pedagogy": {
+        "usage": "Distinguer une intention décidée (〜つもり) d'une piste envisagée (〜ことを考えている).",
+        "forms": [
+          [
+            "〜つもりです — intention",
+            [
+              [
+                "引っ越すつもりです",
+                "J'ai l'intention de déménager"
+              ],
+              [
+                "引っ越さないつもりです",
+                "J'ai l'intention de ne pas déménager"
+              ],
+              [
+                "〜ようと思っています",
+                "Je pense faire… (nuance souple)"
+              ],
+              [
+                "〜ことを考えています",
+                "J'envisage de…"
+              ]
+            ]
+          ]
+        ],
+        "note": "Verbe neutre + つもりです (tsumori desu) exprime une intention ferme (« avoir l'intention de »). 〜ことを考えています (koto o kangaete imasu) traduit une réflexion encore ouverte (« envisager de »)."
+      }
+    },
+    {
+      "id": 22,
+      "level": "A2",
+      "title": "Les démarches",
+      "focus": "Demande indirecte",
+      "sentences": [
+        {
+          "fr": "Pouvez-vous me dire où signer ?",
+          "target": "どこに署名すればいいか教えていただけますか。"
+        },
+        {
+          "fr": "Je voudrais prendre rendez-vous.",
+          "target": "予約を取りたいのですが。"
+        },
+        {
+          "fr": "Hier, j’ai rencontré un ami.",
+          "target": "昨日、友達に会いました。"
+        }
+      ],
+      "nativeContext": "予約を取りたいのですが。",
+      "gapWord": "教えていただけますか",
+      "grammarNote": "Une question imbriquée utilise la forme neutre + か (どこに署名すればいいか = où il faut signer) suivie de 教えていただけますか (pourriez-vous m'indiquer). Terminer par 〜のですが (no desu ga) adoucit une demande.",
+      "contextNote": "どこに (doko ni) : où · 署名（しょめい / shomei）: signature · 〜ばいいか : que faut-il faire · 教えていただけますか (oshiete itadakemasu ka) : pourriez-vous me dire · 予約を取る (yoyaku o toru) : prendre rendez-vous.",
+      "pedagogy": {
+        "usage": "Formuler une demande administrative indirecte avec beaucoup de politesse.",
+        "forms": [
+          [
+            "〜ていただけますか — demande très polie",
+            [
+              [
+                "教えていただけますか",
+                "Pourriez-vous me dire ?"
+              ],
+              [
+                "教えてくれますか",
+                "Peux-tu me dire ? (neutre-poli)"
+              ],
+              [
+                "確認していただけますか",
+                "Pourriez-vous vérifier ?"
+              ],
+              [
+                "予約を取りたいのですが",
+                "Je souhaiterais prendre rendez-vous…"
+              ]
+            ]
+          ]
+        ],
+        "note": "Une question imbriquée utilise la forme neutre + か (どこに署名すればいいか = où il faut signer) suivie de 教えていただけますか (pourriez-vous m'indiquer). Terminer par 〜のですが (no desu ga) adoucit une demande."
+      }
+    },
+    {
+      "id": 23,
+      "level": "A2",
+      "title": "Les habitudes passées",
+      "focus": "Habitudes au passé",
+      "sentences": [
+        {
+          "fr": "Avant, nous prenions le bus.",
+          "target": "以前はバスに乗っていました。"
+        },
+        {
+          "fr": "Je passais des heures à jouer dehors.",
+          "target": "外で何時間も遊んでいました。"
+        },
+        {
+          "fr": "L’appartement était très lumineux.",
+          "target": "アパートはとても明るかったです。"
+        }
+      ],
+      "nativeContext": "外で何時間も遊んでいました。",
+      "gapWord": "乗っていました",
+      "grammarNote": "〜ていました (-te imashita) décrit une action répétée ou habituelle dans le passé (équivalent de l'imparfait français). Attention : le verbe 乗る (noru, monter/prendre un transport) utilise la particule に : バスに乗る.",
+      "contextNote": "以前（いぜん / izen）: auparavant · バス (basu) : bus · に乗る (ni noru) : prendre (un véhicule) · 何時間も（なんじかんも / nanjikan mo）: pendant des heures · 遊んでいました (asonde imashita) : je jouais.",
+      "pedagogy": {
+        "usage": "Évoquer des habitudes révolues avec 〜ていました.",
+        "forms": [
+          [
+            "〜ていた — habitude au passé",
+            [
+              [
+                "乗っていました (notte imashita)",
+                "Poli · nous prenions"
+              ],
+              [
+                "乗っていませんでした",
+                "Poli · nous ne prenions pas"
+              ],
+              [
+                "乗っていた (notte ita)",
+                "Neutre · passé continu"
+              ],
+              [
+                "乗りました (norimashita)",
+                "Passé ponctuel (une fois)"
+              ]
+            ]
+          ]
+        ],
+        "note": "〜ていました (-te imashita) décrit une action répétée ou habituelle dans le passé (équivalent de l'imparfait français). Attention : le verbe 乗る (noru, monter/prendre un transport) utilise la particule に : バスに乗る."
+      }
+    },
+    {
+      "id": 24,
+      "level": "A2",
+      "title": "Les expériences",
+      "focus": "Bilan d’expérience",
+      "sentences": [
+        {
+          "fr": "Je n’ai jamais visité cette région.",
+          "target": "この地域を訪れたことがありません。"
+        },
+        {
+          "fr": "Es-tu déjà allé à Kyoto ?",
+          "target": "京都に行ったことがありますか。"
+        },
+        {
+          "fr": "Je compte déménager en juin.",
+          "target": "六月に引っ越すつもりです。"
+        }
+      ],
+      "nativeContext": "京都に行ったことがありますか。",
+      "gapWord": "ありません",
+      "grammarNote": "Passé neutre (forme en -た) + ことがあります / ありません exprime l'expérience vécue (« avoir déjà / ne jamais avoir fait »). Ne pas confondre avec le présent dictionnaire + ことがある (« il arrive parfois que »).",
+      "contextNote": "地域（ちいき / chiiki）: région · 訪れたこと (otozureta koto) : le fait d'avoir visité · 〜たことがあります (ta koto ga arimasu) : avoir déjà fait · 京都（きょうと / Kyōto）: Kyoto.",
+      "pedagogy": {
+        "usage": "Faire le bilan de ses expériences passées avec 〜たことがある.",
+        "forms": [
+          [
+            "〜たことがある — expérience passée",
+            [
+              [
+                "訪れたことがあります",
+                "J'ai déjà visité"
+              ],
+              [
+                "訪れたことがありません",
+                "Je n'ai jamais visité"
+              ],
+              [
+                "行ったことがありますか",
+                "Es-tu déjà allé ?"
+              ],
+              [
+                "行ったことがある",
+                "Neutre · avoir déjà été"
+              ]
+            ]
+          ]
+        ],
+        "note": "Passé neutre (forme en -た) + ことがあります / ありません exprime l'expérience vécue (« avoir déjà / ne jamais avoir fait »). Ne pas confondre avec le présent dictionnaire + ことがある (« il arrive parfois que »)."
+      }
+    },
+    {
+      "id": 25,
+      "level": "A2",
+      "title": "Les imprévus",
+      "focus": "Cause et conséquence",
+      "sentences": [
+        {
+          "fr": "Le vol a été annulé à cause du brouillard.",
+          "target": "霧のためフライトが欠航になりました。"
+        },
+        {
+          "fr": "Mon train a été annulé.",
+          "target": "電車が運休になりました。"
+        },
+        {
+          "fr": "Pouvez-vous me dire où signer ?",
+          "target": "どこに署名すればいいか教えていただけますか。"
+        }
+      ],
+      "nativeContext": "電車が運休になりました。",
+      "gapWord": "なりました",
+      "grammarNote": "Nom + のため (no tame) exprime une cause formelle (« en raison de »), très utilisé dans les annonces de transport. Nom + になりました (ni narimashita) indique un changement d'état ou un résultat (« est devenu / a été annulé »).",
+      "contextNote": "霧（きり / kiri）: brouillard · のため (no tame) : à cause de · フライト (furaito) : vol · 欠航（けっこう / kekkō）: annulation (vol/bateau) · 運休（うんきゅう / unkyū）: suppression (train).",
+      "pedagogy": {
+        "usage": "Expliquer un incident ou une annulation avec のため et 〜になる.",
+        "forms": [
+          [
+            "〜になる — changement d'état",
+            [
+              [
+                "欠航になりました",
+                "A été annulé (vol)"
+              ],
+              [
+                "運休になりました",
+                "A été supprimé (train)"
+              ],
+              [
+                "中止になりました",
+                "A été annulé (événement)"
+              ],
+              [
+                "〜になります",
+                "Devient / sera"
+              ]
+            ]
+          ]
+        ],
+        "note": "Nom + のため (no tame) exprime une cause formelle (« en raison de »), très utilisé dans les annonces de transport. Nom + になりました (ni narimashita) indique un changement d'état ou un résultat (« est devenu / a été annulé »)."
+      }
+    },
+    {
+      "id": 26,
+      "level": "A2",
+      "title": "Les conseils",
+      "focus": "Modalité et conseil",
+      "sentences": [
+        {
+          "fr": "Tu devrais réserver à l’avance.",
+          "target": "事前に予約したほうがいいですよ。"
+        },
+        {
+          "fr": "Tu devrais peut-être réserver à l’avance.",
+          "target": "早めに予約しておいたほうがいいかもしれません。"
+        },
+        {
+          "fr": "Avant, nous prenions le bus.",
+          "target": "以前はバスに乗っていました。"
+        }
+      ],
+      "nativeContext": "早めに予約しておいたほうがいいかもしれません。",
+      "gapWord": "したほうがいい",
+      "grammarNote": "Forme en -た + ほうがいいです (ta hō ga ii desu) donne un conseil affirmatif (« tu ferais mieux de… »). Pour conseiller de ne pas faire : forme en -ない + ほうがいいです. 〜ておく (te oku) ajoute l'idée de préparation à l'avance.",
+      "contextNote": "事前に（じぜんに / jizen ni）: à l'avance · 予約（よやく / yoyaku）: réservation · 〜たほうがいい : il vaut mieux · 早めに（はやめに / hayame ni）: tôt, en avance · 〜かもしれません : peut-être.",
+      "pedagogy": {
+        "usage": "Formuler un conseil pratique ou une recommandation nuancée.",
+        "forms": [
+          [
+            "〜たほうがいい — donner un conseil",
+            [
+              [
+                "予約したほうがいいです",
+                "Tu devrais réserver"
+              ],
+              [
+                "予約しないほうがいいです",
+                "Tu ne devrais pas réserver"
+              ],
+              [
+                "予約しておいたほうがいい",
+                "Préparer à l'avance"
+              ],
+              [
+                "〜かもしれません",
+                "Il se peut que…"
+              ]
+            ]
+          ]
+        ],
+        "note": "Forme en -た + ほうがいいです (ta hō ga ii desu) donne un conseil affirmatif (« tu ferais mieux de… »). Pour conseiller de ne pas faire : forme en -ない + ほうがいいです. 〜ておく (te oku) ajoute l'idée de préparation à l'avance."
+      }
+    },
+    {
+      "id": 27,
+      "level": "B1",
+      "title": "Les relations",
+      "focus": "Réciprocité",
+      "sentences": [
+        {
+          "fr": "Nous nous écrivons chaque semaine.",
+          "target": "私たちは毎週連絡を取り合っています。"
+        },
+        {
+          "fr": "Nous nous entendons très bien.",
+          "target": "私たちはとても仲が良いです。"
+        },
+        {
+          "fr": "Je n’ai jamais visité cette région.",
+          "target": "この地域を訪れたことがありません。"
+        }
+      ],
+      "nativeContext": "私たちはとても仲が良いです。",
+      "gapWord": "取り合っています",
+      "grammarNote": "Le suffixe verbal 〜合う (au) attaché au radical en -i exprime la réciprocité (« l'un l'autre ») : 連絡を取り合う (renraku o toriau = rester en contact mutuellement), 助け合う (tasukeau = s'entraider).",
+      "contextNote": "毎週（まいしゅう / maishū）: chaque semaine · 連絡（れんらく / renraku）: contact · 取り合う（とりあう / toriau）: échanger mutuellement · 仲が良い（なかがいい / naka ga ii）: bien s'entendre.",
+      "pedagogy": {
+        "usage": "Exprimer des actions réciproques avec 〜合う et décrire une relation.",
+        "forms": [
+          [
+            "〜合う — réciprocité",
+            [
+              [
+                "取り合っています",
+                "Nous échangeons régulièrement"
+              ],
+              [
+                "話し合います (hanashiaimasu)",
+                "Nous discutons ensemble"
+              ],
+              [
+                "助け合います (tasukeaimasu)",
+                "Nous nous entraidons"
+              ],
+              [
+                "理解し合う",
+                "Se comprendre mutuellement"
+              ]
+            ]
+          ]
+        ],
+        "note": "Le suffixe verbal 〜合う (au) attaché au radical en -i exprime la réciprocité (« l'un l'autre ») : 連絡を取り合う (renraku o toriau = rester en contact mutuellement), 助け合う (tasukeau = s'entraider)."
+      }
+    },
+    {
+      "id": 28,
+      "level": "B1",
+      "title": "Les médias",
+      "focus": "Discours rapporté",
+      "sentences": [
+        {
+          "fr": "Elle a dit que le musée était fermé.",
+          "target": "彼女は美術館が閉まっていると言いました。"
+        },
+        {
+          "fr": "Le rapport affirme que les chiffres étaient erronés.",
+          "target": "報告書は数字が誤っていたと主張しています。"
+        },
+        {
+          "fr": "Le vol a été annulé à cause du brouillard.",
+          "target": "霧のためフライトが欠航になりました。"
+        }
+      ],
+      "nativeContext": "報告書は数字が誤っていたと主張しています。",
+      "gapWord": "言いました",
+      "grammarNote": "Pour rapporter des paroles ou un texte, on place la proposition à la forme neutre suivie de la particule と (to) puis du verbe (言いました, 主張しています, 書いてあります). Contrairement au français, on ne décale pas forcément le temps.",
+      "contextNote": "閉まっている（しまっている / shimatte iru）: être fermé · と言いました (to iimashita) : a dit que · 報告書（ほうこくしょ / hōkokusho）: rapport · 数字（すうじ / sūji）: chiffres · 誤っていた (ayamatte ita) : étaient erronés · 主張（しゅちょう / shuchō）: affirmer.",
+      "pedagogy": {
+        "usage": "Rapporter des propos ou le contenu d'un article avec 〜と.",
+        "forms": [
+          [
+            "〜と言う / 主張する — discours rapporté",
+            [
+              [
+                "〜と言いました",
+                "A dit que…"
+              ],
+              [
+                "〜と書いてあります",
+                "Il est écrit que…"
+              ],
+              [
+                "〜と主張しています",
+                "Affirme que…"
+              ],
+              [
+                "〜そうです",
+                "On dit que… (ouï-dire)"
+              ]
+            ]
+          ]
+        ],
+        "note": "Pour rapporter des paroles ou un texte, on place la proposition à la forme neutre suivie de la particule と (to) puis du verbe (言いました, 主張しています, 書いてあります). Contrairement au français, on ne décale pas forcément le temps."
+      }
+    },
+    {
+      "id": 29,
+      "level": "B1",
+      "title": "Les études",
+      "focus": "But",
+      "sentences": [
+        {
+          "fr": "J’étudie pour améliorer mes compétences.",
+          "target": "スキルを伸ばすために勉強しています。"
+        },
+        {
+          "fr": "Je prépare une qualification.",
+          "target": "資格取得を目指しています。"
+        },
+        {
+          "fr": "Tu devrais réserver à l’avance.",
+          "target": "事前に予約したほうがいいですよ。"
+        }
+      ],
+      "nativeContext": "資格取得を目指しています。",
+      "gapWord": "ために",
+      "grammarNote": "Verbe volontaire au dictionnaire + ために (tame ni) indique un but intentionnel (« afin de / pour »). Avec un nom : 名詞 + のために. Attention : le verbe avant ために doit exprimer une action contrôlable.",
+      "contextNote": "スキル (sukiru) : compétences · 伸ばす（のばす / nobasu）: développer · ために (tame ni) : afin de · 資格取得（しかくしゅとく / shikaku shutoku）: obtention d'une certification · 目指す（めざす / mezasu）: viser.",
+      "pedagogy": {
+        "usage": "Exprimer un objectif ou une finalité avec 〜ために.",
+        "forms": [
+          [
+            "〜ために — but intentionnel",
+            [
+              [
+                "伸ばすために",
+                "Pour développer"
+              ],
+              [
+                "合格するために",
+                "Pour réussir l'examen"
+              ],
+              [
+                "将来のために",
+                "Pour l'avenir (nom + の)"
+              ],
+              [
+                "目指しています",
+                "Je vise (objectif)"
+              ]
+            ]
+          ]
+        ],
+        "note": "Verbe volontaire au dictionnaire + ために (tame ni) indique un but intentionnel (« afin de / pour »). Avec un nom : 名詞 + のために. Attention : le verbe avant ために doit exprimer une action contrôlable."
+      }
+    },
+    {
+      "id": 30,
+      "level": "B1",
+      "title": "Les services",
+      "focus": "Condition",
+      "sentences": [
+        {
+          "fr": "Si tu as besoin d’aide, appelle-moi.",
+          "target": "助けが必要なら、電話してください。"
+        },
+        {
+          "fr": "Fais-moi signe si tu as besoin de quelque chose.",
+          "target": "何か必要があれば声をかけてください。"
+        },
+        {
+          "fr": "Nous nous écrivons chaque semaine.",
+          "target": "私たちは毎週連絡を取り合っています。"
+        }
+      ],
+      "nativeContext": "何か必要があれば声をかけてください。",
+      "gapWord": "必要なら",
+      "grammarNote": "〜なら (nara) est le conditionnel idéal pour réagir à une situation ou donner un conseil/une consigne (« si c'est le cas / si besoin »). 〜ば (areba) introduit également une condition générale.",
+      "contextNote": "助け（たすけ / tasuke）: aide · 必要なら（ひつようなら / hitsuyō nara）: si besoin · 電話してください (denwa shite kudasai) : appelle-moi · 声をかける (koe o kakeru) : faire signe, interpeller.",
+      "pedagogy": {
+        "usage": "Formuler une offre de service conditionnelle avec 〜なら et 〜ば.",
+        "forms": [
+          [
+            "〜なら / 〜ば — condition",
+            [
+              [
+                "必要なら (hitsuyō nara)",
+                "Si nécessaire"
+              ],
+              [
+                "時間があれば",
+                "S'il y a du temps"
+              ],
+              [
+                "困ったら (komattara)",
+                "Si vous êtes en difficulté"
+              ],
+              [
+                "声をかけてください",
+                "Faites-moi signe"
+              ]
+            ]
+          ]
+        ],
+        "note": "〜なら (nara) est le conditionnel idéal pour réagir à une situation ou donner un conseil/une consigne (« si c'est le cas / si besoin »). 〜ば (areba) introduit également une condition générale."
+      }
+    },
+    {
+      "id": 31,
+      "level": "B1",
+      "title": "La culture",
+      "focus": "Propositions relatives",
+      "sentences": [
+        {
+          "fr": "C’est un film qui raconte une histoire vraie.",
+          "target": "実話に基づいた映画です。"
+        },
+        {
+          "fr": "Cela vaut vraiment le détour.",
+          "target": "ぜひ訪れる価値があります。"
+        },
+        {
+          "fr": "Elle a dit que le musée était fermé.",
+          "target": "彼女は美術館が閉まっていると言いました。"
+        }
+      ],
+      "nativeContext": "ぜひ訪れる価値があります。",
+      "gapWord": "基づいた",
+      "grammarNote": "En japonais, il n'y a pas de pronom relatif (« qui / que ») : toute la proposition qualificative à la forme neutre se place directement devant le nom qu'elle modifie : 実話に基づいた映画 (un film basé sur une histoire vraie).",
+      "contextNote": "実話（じつわ / jitsuwa）: histoire vraie · に基づいた (ni motozuita) : basé sur · 映画（えいが / eiga）: film · ぜひ (zehi) : absolument · 価値（かち / kachi）: valeur.",
+      "pedagogy": {
+        "usage": "Qualifier un nom avec une proposition modifiante placée avant lui.",
+        "forms": [
+          [
+            "Proposition relative — modifiant + nom",
+            [
+              [
+                "実話に基づいた映画",
+                "Film basé sur une histoire vraie"
+              ],
+              [
+                "昨日見た映画",
+                "Le film que j'ai vu hier"
+              ],
+              [
+                "訪れる価値がある場所",
+                "Un lieu qui vaut la visite"
+              ],
+              [
+                "〜に基づいています",
+                "Est basé sur"
+              ]
+            ]
+          ]
+        ],
+        "note": "En japonais, il n'y a pas de pronom relatif (« qui / que ») : toute la proposition qualificative à la forme neutre se place directement devant le nom qu'elle modifie : 実話に基づいた映画 (un film basé sur une histoire vraie)."
+      }
+    },
+    {
+      "id": 32,
+      "level": "B1",
+      "title": "Les réunions",
+      "focus": "Organisation temporelle",
+      "sentences": [
+        {
+          "fr": "Nous commencerons dès que tout le monde sera arrivé.",
+          "target": "全員が揃い次第、始めましょう。"
+        },
+        {
+          "fr": "Faisons le point la semaine prochaine.",
+          "target": "来週また状況を共有しましょう。"
+        },
+        {
+          "fr": "J’étudie pour améliorer mon niveau.",
+          "target": "レベルを上げるために勉強しています。"
+        }
+      ],
+      "nativeContext": "来週また状況を共有しましょう。",
+      "gapWord": "揃い次第",
+      "grammarNote": "Radical en -i + 次第 (shidai) signifie « dès que… » dans un registre professionnel. 〜ましょう (mashō) propose d'agir ensemble (« commençons / partageons »).",
+      "contextNote": "全員（ぜんいん / zen'in）: tout le monde · 揃う（そろう / sorou）: être au complet · 〜次第（しだい / shidai）: dès que · 始めましょう (hajimemashō) : commençons · 状況（じょうきょう / jōkyō）: situation · 共有（きょうゆう / kyōyū）: partage.",
+      "pedagogy": {
+        "usage": "Organiser les étapes d'une réunion professionnelle avec 〜次第 et 〜ましょう.",
+        "forms": [
+          [
+            "〜次第 — dès que (registre pro)",
+            [
+              [
+                "揃い次第 (soroi shidai)",
+                "Dès que tous sont là"
+              ],
+              [
+                "届き次第 (todoki shidai)",
+                "Dès réception"
+              ],
+              [
+                "確認でき次第",
+                "Dès confirmation"
+              ],
+              [
+                "始めましょう",
+                "Commençons"
+              ]
+            ]
+          ]
+        ],
+        "note": "Radical en -i + 次第 (shidai) signifie « dès que… » dans un registre professionnel. 〜ましょう (mashō) propose d'agir ensemble (« commençons / partageons »)."
+      }
+    },
+    {
+      "id": 33,
+      "level": "B1",
+      "title": "Le recrutement",
+      "focus": "Expérience professionnelle",
+      "sentences": [
+        {
+          "fr": "J’ai travaillé pendant trois ans dans ce secteur.",
+          "target": "この業界で三年間働いていました。"
+        },
+        {
+          "fr": "Je travaille dans ce domaine depuis trois ans.",
+          "target": "この分野で三年働いています。"
+        },
+        {
+          "fr": "Si tu as besoin d’aide, appelle-moi.",
+          "target": "助けが必要なら、電話してください。"
+        }
+      ],
+      "nativeContext": "この分野で三年働いています。",
+      "gapWord": "働いていました",
+      "grammarNote": "La durée se place directement sans particule (ou avec 間, -kan) avant le verbe : 三年間働いていました (j'ai travaillé pendant 3 ans, terminé) vs 三年働いています (j'y travaille depuis 3 ans, toujours en poste).",
+      "contextNote": "業界（ぎょうかい / gyōkai）: secteur, industrie · 三年間（さんねんかん / san-nen-kan）: pendant 3 ans · 分野（ぶんや / bun'ya）: domaine · 働いています : j'y travaille encore.",
+      "pedagogy": {
+        "usage": "Distinguer une expérience passée révolue d'un poste toujours occupé.",
+        "forms": [
+          [
+            "Durée + 〜ている vs 〜ていた",
+            [
+              [
+                "三年間働いていました",
+                "J'ai travaillé pendant 3 ans"
+              ],
+              [
+                "三年働いています",
+                "Je travaille depuis 3 ans"
+              ],
+              [
+                "経験があります",
+                "J'ai de l'expérience"
+              ],
+              [
+                "担当してきました",
+                "J'ai été chargé de…"
+              ]
+            ]
+          ]
+        ],
+        "note": "La durée se place directement sans particule (ou avec 間, -kan) avant le verbe : 三年間働いていました (j'ai travaillé pendant 3 ans, terminé) vs 三年働いています (j'y travaille depuis 3 ans, toujours en poste)."
+      }
+    },
+    {
+      "id": 34,
+      "level": "B1",
+      "title": "Les responsabilités",
+      "focus": "Obligation passée",
+      "sentences": [
+        {
+          "fr": "Nous avons dû modifier le calendrier.",
+          "target": "スケジュールを変更しなければなりませんでした。"
+        },
+        {
+          "fr": "Je suis chargé du suivi des livraisons.",
+          "target": "納品の進捗管理を担当しています。"
+        },
+        {
+          "fr": "C’est un film qui raconte une histoire vraie.",
+          "target": "実話に基づいた映画です。"
+        }
+      ],
+      "nativeContext": "納品の進捗管理を担当しています。",
+      "gapWord": "なければなりませんでした",
+      "grammarNote": "L'obligation au passé remplace 〜なければなりません par 〜なければなりませんでした (« il a fallu / nous avons dû »). À l'oral, 〜なくてはなりませんでした ou 〜なければいけませんでした s'emploient aussi.",
+      "contextNote": "スケジュール (sukejūru) : calendrier · 変更（へんこう / henkō）: modification · 〜なければなりませんでした : il a fallu · 納品（のうひん / nōhin）: livraison · 進捗管理（しんちょくかんり / shinchoku kanri）: suivi d'avancement.",
+      "pedagogy": {
+        "usage": "Rendre compte d'une contrainte passée et décrire ses responsabilités.",
+        "forms": [
+          [
+            "〜なければならない — obligation",
+            [
+              [
+                "変更しなければなりません",
+                "Il faut modifier"
+              ],
+              [
+                "変更しなければなりませんでした",
+                "Il a fallu modifier"
+              ],
+              [
+                "変更しなくてはならない",
+                "Neutre · devoir modifier"
+              ],
+              [
+                "変更しなくてもいいです",
+                "Pas besoin de modifier"
+              ]
+            ]
+          ]
+        ],
+        "note": "L'obligation au passé remplace 〜なければなりません par 〜なければなりませんでした (« il a fallu / nous avons dû »). À l'oral, 〜なくてはなりませんでした ou 〜なければいけませんでした s'emploient aussi."
+      }
+    },
+    {
+      "id": 35,
+      "level": "B1",
+      "title": "Les objectifs",
+      "focus": "Subordination de but",
+      "sentences": [
+        {
+          "fr": "Il faut un plan pour que chacun puisse avancer.",
+          "target": "全員が進められるように計画が必要です。"
+        },
+        {
+          "fr": "Nous visons à réduire les délais de traitement.",
+          "target": "処理時間の短縮を目指しています。"
+        },
+        {
+          "fr": "Nous commencerons dès que tout le monde sera arrivé.",
+          "target": "全員が揃い次第、始めましょう。"
+        }
+      ],
+      "nativeContext": "処理時間の短縮を目指しています。",
+      "gapWord": "ように",
+      "grammarNote": "À la différence de ために (même sujet, action contrôlable), 〜ように (yō ni) s'emploie avec un verbe potentiel (進められる = pouvoir avancer) ou un changement de sujet (« pour que chacun puisse… »).",
+      "contextNote": "進められる（すすめられる / susumerareru）: pouvoir avancer (potentiel) · ように (yō ni) : afin que · 計画（けいかく / keikaku）: plan · 処理時間（しょりじかん / shori jikan）: temps de traitement · 短縮（たんしゅく / tanshuku）: raccourcissement.",
+      "pedagogy": {
+        "usage": "Exprimer un but avec un potentiel ou un sujet différent grâce à 〜ように.",
+        "forms": [
+          [
+            "〜ように vs 〜ために",
+            [
+              [
+                "進められるように",
+                "Pour que l'on puisse avancer"
+              ],
+              [
+                "忘れないように",
+                "Pour ne pas oublier"
+              ],
+              [
+                "間に合うように",
+                "Pour arriver à l'heure"
+              ],
+              [
+                "達成するために",
+                "Pour atteindre (intention)"
+              ]
+            ]
+          ]
+        ],
+        "note": "À la différence de ために (même sujet, action contrôlable), 〜ように (yō ni) s'emploie avec un verbe potentiel (進められる = pouvoir avancer) ou un changement de sujet (« pour que chacun puisse… »)."
+      }
+    },
+    {
+      "id": 36,
+      "level": "B1",
+      "title": "Les clients",
+      "focus": "Demandes et attentes",
+      "sentences": [
+        {
+          "fr": "Le client souhaite que nous répondions rapidement.",
+          "target": "顧客は私たちが迅速に対応することを望んでいます。"
+        },
+        {
+          "fr": "Le client nous a demandé de lui répondre.",
+          "target": "顧客から折り返しの連絡を求められました。"
+        },
+        {
+          "fr": "J’ai travaillé pendant trois ans dans ce secteur.",
+          "target": "この業界で三年間働いていました。"
+        }
+      ],
+      "nativeContext": "顧客から折り返しの連絡を求められました。",
+      "gapWord": "望んでいます",
+      "grammarNote": "Pour exprimer ce qu'une tierce personne souhaite qu'on fasse : [personne]が + [verbe neutre] + ことを望んでいます (nozonde imasu). 求められました (motomeraremashita) est le passif de 求める (« s'est vu demander »).",
+      "contextNote": "顧客（こきゃく / kokyaku）: client · 迅速に（じんそくに / jinsoku ni）: rapidement · 対応（たいおう / taiō）: prise en charge, réponse · 望む（のぞむ / nozomu）: souhaiter · 折り返し（おりかえし / orikaeshi）: en retour.",
+      "pedagogy": {
+        "usage": "Exprimer les attentes d'un client et rapporter une demande reçue au passif.",
+        "forms": [
+          [
+            "望む / 求められる — attentes et demandes",
+            [
+              [
+                "〜ことを望んでいます",
+                "Souhaite que…"
+              ],
+              [
+                "対応してほしいと言われました",
+                "On nous a demandé de répondre"
+              ],
+              [
+                "連絡を求められました",
+                "Un rappel a été exigé (passif)"
+              ],
+              [
+                "迅速に対応します",
+                "Nous répondons rapidement"
+              ]
+            ]
+          ]
+        ],
+        "note": "Pour exprimer ce qu'une tierce personne souhaite qu'on fasse : [personne]が + [verbe neutre] + ことを望んでいます (nozonde imasu). 求められました (motomeraremashita) est le passif de 求める (« s'est vu demander »)."
+      }
+    },
+    {
+      "id": 37,
+      "level": "B1",
+      "title": "Les délais",
+      "focus": "Concession",
+      "sentences": [
+        {
+          "fr": "Même si le délai est court, nous pouvons réussir.",
+          "target": "期限が短くても、私たちは成功できます。"
+        },
+        {
+          "fr": "Nous pouvons respecter le délai si rien ne prend de retard.",
+          "target": "遅れが出なければ期限に間に合います。"
+        },
+        {
+          "fr": "Nous avons dû modifier le calendrier.",
+          "target": "スケジュールを変更しなければなりませんでした。"
+        }
+      ],
+      "nativeContext": "遅れが出なければ期限に間に合います。",
+      "gapWord": "短くても",
+      "grammarNote": "La concession « même si » se forme avec la forme en -て + も : adjectif en -い → -くても (短い → 短くても), verbe → -ても, nom/adj-な → でも. 間に合う (maniau) signifie « arriver à temps / respecter une échéance ».",
+      "contextNote": "期限（きげん / kigen）: délai, échéance · 短い（みじかい / mijikai）: court · 成功（せいこう / seikō）: succès · 遅れ（おくれ / okure）: retard · 間に合います (maniaimasu) : respecter le délai.",
+      "pedagogy": {
+        "usage": "Exprimer une concession avec 〜ても et une condition avec 〜なければ.",
+        "forms": [
+          [
+            "〜ても — concession (même si)",
+            [
+              [
+                "短くても (mijikakutemo)",
+                "Même si c'est court (adj -い)"
+              ],
+              [
+                "大変でも (taihen demo)",
+                "Même si c'est difficile (adj -な)"
+              ],
+              [
+                "遅れても (okuretemo)",
+                "Même si on est en retard (verbe)"
+              ],
+              [
+                "間に合います (maniaimasu)",
+                "Être à temps"
+              ]
+            ]
+          ]
+        ],
+        "note": "La concession « même si » se forme avec la forme en -て + も : adjectif en -い → -くても (短い → 短くても), verbe → -ても, nom/adj-な → でも. 間に合う (maniau) signifie « arriver à temps / respecter une échéance »."
+      }
+    },
+    {
+      "id": 38,
+      "level": "B1",
+      "title": "Les décisions",
+      "focus": "Hypothèse",
+      "sentences": [
+        {
+          "fr": "Si j’avais plus de temps, je vérifierais les données.",
+          "target": "もっと時間があれば、データを確認するのに。"
+        },
+        {
+          "fr": "Si nous l’avions su, nous aurions agi plus tôt.",
+          "target": "知っていたら、もっと早く行動していたでしょう。"
+        },
+        {
+          "fr": "Il faut un plan pour que chacun puisse avancer.",
+          "target": "全員が進められるように計画が必要です。"
+        }
+      ],
+      "nativeContext": "知っていたら、もっと早く行動していたでしょう。",
+      "gapWord": "あれば",
+      "grammarNote": "〜ば / 〜たら…のに (noni) ou 〜ていただろう/でしょう exprime l'irréel du présent ou du passé (regret ou hypothèse contrefactuelle) : もっと時間があれば…のに = si seulement j'avais plus de temps…",
+      "contextNote": "もっと (motto) : plus · データ (dēta) : données · 確認（かくにん / kakunin）: vérification · 〜のに (noni) : regret / pourtant · 知っていたら (shitte itara) : si on l'avait su · 行動（こうどう / kōdō）: agir.",
+      "pedagogy": {
+        "usage": "Formuler une hypothèse irréelle ou contrefactuelle au présent et au passé.",
+        "forms": [
+          [
+            "〜ば / 〜たら — hypothèse",
+            [
+              [
+                "時間があれば",
+                "S'il y avait du temps"
+              ],
+              [
+                "知っていたら",
+                "Si on l'avait su"
+              ],
+              [
+                "行動していたでしょう",
+                "Nous aurions agi"
+              ],
+              [
+                "確認するのに",
+                "Je vérifierais pourtant"
+              ]
+            ]
+          ]
+        ],
+        "note": "〜ば / 〜たら…のに (noni) ou 〜ていただろう/でしょう exprime l'irréel du présent ou du passé (regret ou hypothèse contrefactuelle) : もっと時間があれば…のに = si seulement j'avais plus de temps…"
+      }
+    },
+    {
+      "id": 39,
+      "level": "B1",
+      "title": "Les revenus",
+      "focus": "Quantification",
+      "sentences": [
+        {
+          "fr": "Le chiffre d’affaires a augmenté de dix pour cent.",
+          "target": "売上高は十パーセント増加しました。"
+        },
+        {
+          "fr": "Le chiffre d’affaires a dépassé les prévisions.",
+          "target": "売上は予想を上回りました。"
+        },
+        {
+          "fr": "Le client souhaite que nous répondions rapidement.",
+          "target": "顧客は私たちが迅速に対応することを望んでいます。"
+        }
+      ],
+      "nativeContext": "売上は予想を上回りました。",
+      "gapWord": "増加しました",
+      "grammarNote": "Les variations quantitatives s'expriment directement avec le pourcentage sans préposition : 十パーセント増加しました (jup-pāsento zōka shimashita = a augmenté de 10 %). 上回る (uwamawaru) = dépasser ; 下回る (shitamawaru) = être inférieur à.",
+      "contextNote": "売上高（うりあげだか / uriagedaka）: chiffre d'affaires · 十パーセント (jup-pāsento) : 10 % · 増加（ぞうか / zōka）: augmentation · 予想（よそう / yosō）: prévision · 上回る（うわまわる / uwamawaru）: dépasser.",
+      "pedagogy": {
+        "usage": "Commenter des résultats chiffrés, des taux de croissance et des écarts aux prévisions.",
+        "forms": [
+          [
+            "増加する / 上回る — variations chiffrées",
+            [
+              [
+                "増加しました",
+                "A augmenté (poli)"
+              ],
+              [
+                "減少しました (genshō)",
+                "A diminué"
+              ],
+              [
+                "予想を上回りました",
+                "A dépassé les prévisions"
+              ],
+              [
+                "予想を下回りました",
+                "Est resté sous les prévisions"
+              ]
+            ]
+          ]
+        ],
+        "note": "Les variations quantitatives s'expriment directement avec le pourcentage sans préposition : 十パーセント増加しました (jup-pāsento zōka shimashita = a augmenté de 10 %). 上回る (uwamawaru) = dépasser ; 下回る (shitamawaru) = être inférieur à."
+      }
+    },
+    {
+      "id": 40,
+      "level": "B1",
+      "title": "Les coûts",
+      "focus": "Comparaison et évolution",
+      "sentences": [
+        {
+          "fr": "Les coûts progressent plus vite que les ventes.",
+          "target": "コストは売上より速く増えています。"
+        },
+        {
+          "fr": "Les frais généraux grignotent nos marges.",
+          "target": "間接費が利益率を圧迫しています。"
+        },
+        {
+          "fr": "Même si le délai est court, nous pouvons réussir.",
+          "target": "期限が短くても、私たちは成功できます。"
+        }
+      ],
+      "nativeContext": "間接費が利益率を圧迫しています。",
+      "gapWord": "増えています",
+      "grammarNote": "AはBより + adverbe + verbe exprime une comparaison dynamique (« A évolue plus vite que B »). 増える (fueru) est intransitif (« augmenter de soi-même »), à opposer à 増やす (fuyasu, faire augmenter).",
+      "contextNote": "コスト (kosuto) : coûts · 売上（うりあげ / uriage）: ventes · より (yori) : que (comparatif) · 速く（はやく / hayaku）: plus vite · 間接費（かんせつひ / kansetsuhi）: frais généraux · 利益率（りえきりつ / riekiritsu）: marge · 圧迫（あっぱく / appaku）: pression.",
+      "pedagogy": {
+        "usage": "Analyser la dynamique des coûts et comparer deux tendances.",
+        "forms": [
+          [
+            "増える / 増やす — intransitif vs transitif",
+            [
+              [
+                "増えています (fuete imasu)",
+                "Augmente (tendance)"
+              ],
+              [
+                "減っています (hette imasu)",
+                "Diminue"
+              ],
+              [
+                "圧迫しています",
+                "Met sous pression"
+              ],
+              [
+                "抑えています (osaete imasu)",
+                "Maîtrise / contient"
+              ]
+            ]
+          ]
+        ],
+        "note": "AはBより + adverbe + verbe exprime une comparaison dynamique (« A évolue plus vite que B »). 増える (fueru) est intransitif (« augmenter de soi-même »), à opposer à 増やす (fuyasu, faire augmenter)."
+      }
+    },
+    {
+      "id": 41,
+      "level": "B1",
+      "title": "Le marché",
+      "focus": "Cause et corrélation temporelle",
+      "sentences": [
+        {
+          "fr": "La demande baisse lorsque les prix augmentent.",
+          "target": "価格が上がると需要は下がります。"
+        },
+        {
+          "fr": "La demande a fortement repris.",
+          "target": "需要が急激に回復しました。"
+        },
+        {
+          "fr": "Si j’avais plus de temps, je vérifierais les données.",
+          "target": "もっと時間があれば、データを確認するのに。"
+        }
+      ],
+      "nativeContext": "需要が急激に回復しました。",
+      "gapWord": "上がると",
+      "grammarNote": "Verbe neutre + と (to) exprime une conséquence automatique, mécanique ou économique (« chaque fois que / dès que A, alors B »). On ne l'emploie pas avec une demande ou une volonté subjective dans la seconde proposition.",
+      "contextNote": "価格（かかく / kakaku）: prix · 上がる（あがる / agaru）: monter · と (to) : lorsque (mécanisme) · 需要（じゅよう / juyō）: demande · 下がる（さがる / sagaru）: baisser · 急激に（きゅうげきに）: brusquement · 回復（かいふく）: reprise.",
+      "pedagogy": {
+        "usage": "Énoncer une loi économique ou une relation de cause automatique avec 〜と.",
+        "forms": [
+          [
+            "〜と — conséquence systématique",
+            [
+              [
+                "上がると下がります",
+                "Quand ça monte, ça baisse"
+              ],
+              [
+                "下がると増えます",
+                "Quand ça baisse, ça augmente"
+              ],
+              [
+                "回復しました",
+                "S'est rétabli"
+              ],
+              [
+                "変化します",
+                "Évolue / change"
+              ]
+            ]
+          ]
+        ],
+        "note": "Verbe neutre + と (to) exprime une conséquence automatique, mécanique ou économique (« chaque fois que / dès que A, alors B »). On ne l'emploie pas avec une demande ou une volonté subjective dans la seconde proposition."
+      }
+    },
+    {
+      "id": 42,
+      "level": "B1",
+      "title": "L’inflation",
+      "focus": "Définition et conséquence",
+      "sentences": [
+        {
+          "fr": "L’inflation réduit le pouvoir d’achat.",
+          "target": "インフレは購買力を低下させます。"
+        },
+        {
+          "fr": "L’inflation comprime les budgets des ménages.",
+          "target": "インフレが家計を圧迫しています。"
+        },
+        {
+          "fr": "Le chiffre d’affaires a augmenté de dix pour cent.",
+          "target": "売上高は十パーセント増加しました。"
+        }
+      ],
+      "nativeContext": "インフレが家計を圧迫しています。",
+      "gapWord": "低下させます",
+      "grammarNote": "La forme causative 〜させる (saseru) transforme un verbe ou un verbe en する : 低下する (baisser, intransitif) → 低下させる (faire baisser / réduire). Très fréquente dans l'analyse économique.",
+      "contextNote": "インフレ (infure) : inflation · 購買力（こうばいりょく / kōbairyoku）: pouvoir d'achat · 低下させる（ていかさせる / teika saseru）: faire baisser · 家計（かけい / kakei）: budget des ménages.",
+      "pedagogy": {
+        "usage": "Exprimer un effet causal direct à l'aide de la forme causative 〜させる.",
+        "forms": [
+          [
+            "〜させる — forme causative (faire + verbe)",
+            [
+              [
+                "低下させます",
+                "Fait baisser / réduit"
+              ],
+              [
+                "増加させます",
+                "Fait augmenter"
+              ],
+              [
+                "悪化させます",
+                "Fait empirer"
+              ],
+              [
+                "改善させます",
+                "Améliore / fait progresser"
+              ]
+            ]
+          ]
+        ],
+        "note": "La forme causative 〜させる (saseru) transforme un verbe ou un verbe en する : 低下する (baisser, intransitif) → 低下させる (faire baisser / réduire). Très fréquente dans l'analyse économique."
+      }
+    },
+    {
+      "id": 43,
+      "level": "B2",
+      "title": "L’épargne",
+      "focus": "Objectif financier",
+      "sentences": [
+        {
+          "fr": "Nous mettons de l’argent de côté pour les imprévus.",
+          "target": "万が一の出費に備えてお金を積み立てています。"
+        },
+        {
+          "fr": "Il vaut la peine de constituer une épargne de précaution.",
+          "target": "予備資金を準備しておく価値があります。"
+        },
+        {
+          "fr": "Les coûts progressent plus vite que les ventes.",
+          "target": "コストは売上より速く増えています。"
+        }
+      ],
+      "nativeContext": "予備資金を準備しておく価値があります。",
+      "gapWord": "積み立てています",
+      "grammarNote": "〜に備えて (ni sonaete) signifie « en prévision de / pour se préparer à ». 積み立てる (tsumitateru) désigne l'épargne régulière ou la mise en réserve ; 〜ておく exprime une mesure prise par anticipation.",
+      "contextNote": "万が一（まんがいち / mangaichi）: en cas d'imprévu · 出費（しゅっぴ / shuppi）: dépense · に備えて (ni sonaete) : en prévision de · 積み立てる (tsumitateru) : épargner progressivement · 予備資金（よびしきん）: fonds de réserve.",
+      "pedagogy": {
+        "usage": "Formuler un objectif de prévoyance financière avec 〜に備えて.",
+        "forms": [
+          [
+            "備える / 積み立てる — prévoyance",
+            [
+              [
+                "備えて積み立てています",
+                "Nous épargnons en prévision"
+              ],
+              [
+                "準備しておく",
+                "Préparer à l'avance"
+              ],
+              [
+                "確保しておく",
+                "Mettre en sécurité d'avance"
+              ],
+              [
+                "貯蓄します",
+                "Épargner"
+              ]
+            ]
+          ]
+        ],
+        "note": "〜に備えて (ni sonaete) signifie « en prévision de / pour se préparer à ». 積み立てる (tsumitateru) désigne l'épargne régulière ou la mise en réserve ; 〜ておく exprime une mesure prise par anticipation."
+      }
+    },
+    {
+      "id": 44,
+      "level": "B2",
+      "title": "Le crédit",
+      "focus": "Condition et coût",
+      "sentences": [
+        {
+          "fr": "Le coût du crédit dépend du taux d’intérêt.",
+          "target": "借入のコストは金利によって決まります。"
+        },
+        {
+          "fr": "Vérifiez le taux annuel effectif global, pas seulement la mensualité.",
+          "target": "毎月の返済額だけでなく実質年率も確認してください。"
+        },
+        {
+          "fr": "La demande baisse lorsque les prix augmentent.",
+          "target": "価格が上がると需要は下がります。"
+        }
+      ],
+      "nativeContext": "毎月の返済額だけでなく実質年率も確認してください。",
+      "gapWord": "決まります",
+      "grammarNote": "Nom + によって (ni yotte) indique le facteur déterminant (« selon / en fonction de / par »). だけでなく〜も (dake de naku ... mo) relie deux éléments (« non seulement…, mais aussi… »).",
+      "contextNote": "借入（かりいれ / kariire）: emprunt · 金利（きんり / kinri）: taux d'intérêt · によって決まる : dépendre de · 返済額（へんさいがく）: montant de remboursement · 実質年率（じっしつねんりつ）: TAEG.",
+      "pedagogy": {
+        "usage": "Exprimer une dépendance fonctionnelle avec 〜によって et nuancer avec だけでなく.",
+        "forms": [
+          [
+            "〜によって決まる — dépendre de",
+            [
+              [
+                "金利によって決まります",
+                "Dépend du taux d'intérêt"
+              ],
+              [
+                "状況によって異なります",
+                "Varie selon la situation"
+              ],
+              [
+                "だけでなく〜も",
+                "Non seulement… mais aussi"
+              ],
+              [
+                "条件によります",
+                "Cela dépend des conditions"
+              ]
+            ]
+          ]
+        ],
+        "note": "Nom + によって (ni yotte) indique le facteur déterminant (« selon / en fonction de / par »). だけでなく〜も (dake de naku ... mo) relie deux éléments (« non seulement…, mais aussi… »)."
+      }
+    },
+    {
+      "id": 45,
+      "level": "B2",
+      "title": "La rentabilité",
+      "focus": "Opposition",
+      "sentences": [
+        {
+          "fr": "Une hausse du chiffre d’affaires ne garantit pas un bénéfice.",
+          "target": "売上の増加は利益を保証するものではありません。"
+        },
+        {
+          "fr": "L’entreprise n’a pas encore atteint le seuil de rentabilité.",
+          "target": "その事業はまだ損益分岐点に達していません。"
+        },
+        {
+          "fr": "L’inflation réduit le pouvoir d’achat.",
+          "target": "インフレは購買力を低下させます。"
+        }
+      ],
+      "nativeContext": "その事業はまだ損益分岐点に達していません。",
+      "gapWord": "保証する",
+      "grammarNote": "〜ものではありません (mono dewa arimasen) nie une relation systématique ou une généralité (« n'est pas quelque chose qui garantit… »). まだ〜ていません (mada ... te imasen) signifie « ne pas encore ».",
+      "contextNote": "利益（りえき / rieki）: bénéfice · 保証（ほしょう / hoshō）: garantie · 〜ものではない : ne saurait / n'implique pas · 事業（じぎょう）: activité · 損益分岐点（そんえきぶんきてん）: seuil de rentabilité · 達する : atteindre.",
+      "pedagogy": {
+        "usage": "Nuancer une causalité économique trop rapide avec 〜ものではない.",
+        "forms": [
+          [
+            "〜ものではない — réfutation nuancée",
+            [
+              [
+                "保証するものではありません",
+                "Ne garantit pas"
+              ],
+              [
+                "意味するものではありません",
+                "Ne signifie pas pour autant"
+              ],
+              [
+                "まだ達していません",
+                "N'a pas encore atteint"
+              ],
+              [
+                "必ずしも〜とは限らない",
+                "Pas nécessairement"
+              ]
+            ]
+          ]
+        ],
+        "note": "〜ものではありません (mono dewa arimasen) nie une relation systématique ou une généralité (« n'est pas quelque chose qui garantit… »). まだ〜ていません (mada ... te imasen) signifie « ne pas encore »."
+      }
+    },
+    {
+      "id": 46,
+      "level": "B2",
+      "title": "Le bilan",
+      "focus": "Voix passive",
+      "sentences": [
+        {
+          "fr": "Les actifs sont financés par des dettes et des capitaux propres.",
+          "target": "資産は負債と自己資本によって賄われています。"
+        },
+        {
+          "fr": "Le passif courant dépasse l’actif courant.",
+          "target": "流動負債が流動資産を上回っています。"
+        },
+        {
+          "fr": "Nous mettons de l’argent de côté pour les imprévus.",
+          "target": "万が一の出費に備えてお金を積み立てています。"
+        }
+      ],
+      "nativeContext": "流動負債が流動資産を上回っています。",
+      "gapWord": "賄われています",
+      "grammarNote": "La voix passive (〜られる / 賄われる) combinée à 〜ています décrit un état structurel. L'agent ou la source du financement s'introduit par によって (par). En comptabilité : 資産 (actifs), 負債 (dettes), 自己資本 (capitaux propres).",
+      "contextNote": "資産（しさん / shisan）: actifs · 負債（ふさい / fusai）: passif, dettes · 自己資本（じこしほん）: capitaux propres · 賄う（まかなう / makanau）: financer, couvrir · 流動負債/資産 : passif/actif courant.",
+      "pedagogy": {
+        "usage": "Présenter la structure d'un bilan financier à la voix passive.",
+        "forms": [
+          [
+            "賄う (makanau) — voix passive",
+            [
+              [
+                "賄われています (makanawarete imasu)",
+                "Sont financés / couverts"
+              ],
+              [
+                "構成されています",
+                "Sont composés de"
+              ],
+              [
+                "管理されています",
+                "Sont gérés par"
+              ],
+              [
+                "上回っています",
+                "Dépassent"
+              ]
+            ]
+          ]
+        ],
+        "note": "La voix passive (〜られる / 賄われる) combinée à 〜ています décrit un état structurel. L'agent ou la source du financement s'introduit par によって (par). En comptabilité : 資産 (actifs), 負債 (dettes), 自己資本 (capitaux propres)."
+      }
+    },
+    {
+      "id": 47,
+      "level": "B2",
+      "title": "La trésorerie",
+      "focus": "Contraste",
+      "sentences": [
+        {
+          "fr": "Une entreprise rentable peut manquer de liquidités.",
+          "target": "黒字企業でも資金不足に陥ることがあります。"
+        },
+        {
+          "fr": "Les retards de paiement ont mis la trésorerie sous pression.",
+          "target": "支払いの遅延が資金繰りを圧迫しています。"
+        },
+        {
+          "fr": "Le coût du crédit dépend du taux d’intérêt.",
+          "target": "借入のコストは金利によって決まります。"
+        }
+      ],
+      "nativeContext": "支払いの遅延が資金繰りを圧迫しています。",
+      "gapWord": "陥ることがあります",
+      "grammarNote": "Nom + でも (demo = même) introduit un paradoxe ; verbe dictionnaire + ことがあります (koto ga arimasu) signifie « il arrive que / il peut arriver que ». 資金繰り (shikinkuri) désigne la gestion de trésorerie.",
+      "contextNote": "黒字企業（くろじきぎょう / kuroji kigyō）: entreprise bénéficiaire · 資金不足（しきんぶそく）: manque de liquidités · 陥る（おちいる / ochiiru）: tomber dans · 支払い遅延 : retard de paiement · 資金繰り : trésorerie.",
+      "pedagogy": {
+        "usage": "Exposer un risque paradoxal avec 〜でも et 〜ことがある.",
+        "forms": [
+          [
+            "V(dict.) + ことがある — éventualité",
+            [
+              [
+                "陥ることがあります",
+                "Peut tomber dans"
+              ],
+              [
+                "不足することがあります",
+                "Peut venir à manquer"
+              ],
+              [
+                "黒字でも (kuroji demo)",
+                "Même en étant rentable"
+              ],
+              [
+                "圧迫しています",
+                "Met sous tension"
+              ]
+            ]
+          ]
+        ],
+        "note": "Nom + でも (demo = même) introduit un paradoxe ; verbe dictionnaire + ことがあります (koto ga arimasu) signifie « il arrive que / il peut arriver que ». 資金繰り (shikinkuri) désigne la gestion de trésorerie."
+      }
+    },
+    {
+      "id": 48,
+      "level": "B2",
+      "title": "Les investissements",
+      "focus": "Hypothèse et risque",
+      "sentences": [
+        {
+          "fr": "Si les rendements diminuent, le risque de perte augmente.",
+          "target": "利回りが低下すれば、損失のリスクが高まります。"
+        },
+        {
+          "fr": "Les performances passées ne garantissent pas les rendements futurs.",
+          "target": "過去の実績は将来の成果を保証しません。"
+        },
+        {
+          "fr": "Une hausse du chiffre d’affaires ne garantit pas un bénéfice.",
+          "target": "売上の増加は利益を保証するものではありません。"
+        }
+      ],
+      "nativeContext": "過去の実績は将来の成果を保証しません。",
+      "gapWord": "低下すれば",
+      "grammarNote": "Le conditionnel en 〜ば (低下する → 低下すれば) pose une hypothèse générale ou financière dont découle une conséquence logique. 高まる (takamaru, s'accroître) est intransitif.",
+      "contextNote": "利回り（りまわり / rimawari）: rendement · 低下（ていか / teika）: baisse · 損失（そんしつ / sonshitsu）: perte · 高まる（たかまる / takamaru）: augmenter · 実績（じっせき）: résultats passés · 成果（せいか）: performance.",
+      "pedagogy": {
+        "usage": "Formuler une relation risque/rendement à l'aide du conditionnel en 〜ば.",
+        "forms": [
+          [
+            "〜ば — hypothèse générale",
+            [
+              [
+                "低下すれば (teika sureba)",
+                "Si cela baisse"
+              ],
+              [
+                "上昇すれば (jōshō sureba)",
+                "Si cela augmente"
+              ],
+              [
+                "リスクが高まります",
+                "Le risque augmente"
+              ],
+              [
+                "保証しません",
+                "Ne garantit pas"
+              ]
+            ]
+          ]
+        ],
+        "note": "Le conditionnel en 〜ば (低下する → 低下すれば) pose une hypothèse générale ou financière dont découle une conséquence logique. 高まる (takamaru, s'accroître) est intransitif."
+      }
+    },
+    {
+      "id": 49,
+      "level": "B2",
+      "title": "La concurrence",
+      "focus": "Comparaison stratégique",
+      "sentences": [
+        {
+          "fr": "Notre offre se distingue par sa qualité.",
+          "target": "当社の提案は品質の高さで際立っています。"
+        },
+        {
+          "fr": "Notre avantage réside dans le service après-vente.",
+          "target": "当社の強みはアフターサポートにあります。"
+        },
+        {
+          "fr": "Les actifs sont financés par des dettes et des capitaux propres.",
+          "target": "資産は負債と自己資本によって賄われています。"
+        }
+      ],
+      "nativeContext": "当社の強みはアフターサポートにあります。",
+      "gapWord": "際立っています",
+      "grammarNote": "En contexte d'entreprise, « notre société » se dit 当社 (tōsha, écrit/formel) ou 弊社 (heisha, modeste face à un client). で indique le critère distinctif (« par la qualité élevée ») ; 〜にあります situe un atout (« réside dans »).",
+      "contextNote": "当社（とうしゃ / tōsha）: notre entreprise · 提案（ていあん / teian）: proposition · 品質（ひんしつ / hinshitsu）: qualité · 際立つ（きわだつ / kiwadatsu）: se démarquer · 強み（つよみ / tsuyomi）: point fort · アフターサポート : SAV.",
+      "pedagogy": {
+        "usage": "Mettre en valeur un avantage concurrentiel en langage professionnel.",
+        "forms": [
+          [
+            "際立つ / 〜にある — positionnement",
+            [
+              [
+                "際立っています",
+                "Se distingue"
+              ],
+              [
+                "強みは〜にあります",
+                "Notre force réside dans…"
+              ],
+              [
+                "他社と差別化しています",
+                "Se différencie des concurrents"
+              ],
+              [
+                "評価されています",
+                "Est apprécié / reconnu"
+              ]
+            ]
+          ]
+        ],
+        "note": "En contexte d'entreprise, « notre société » se dit 当社 (tōsha, écrit/formel) ou 弊社 (heisha, modeste face à un client). で indique le critère distinctif (« par la qualité élevée ») ; 〜にあります situe un atout (« réside dans »)."
+      }
+    },
+    {
+      "id": 50,
+      "level": "B2",
+      "title": "La négociation",
+      "focus": "Conditionnel de politesse",
+      "sentences": [
+        {
+          "fr": "Nous accepterions ce prix si le délai était garanti.",
+          "target": "納期が保証されるなら、この価格を受け入れます。"
+        },
+        {
+          "fr": "Nous pourrions trouver un terrain d’entente sur le prix.",
+          "target": "価格面で歩み寄ることができるかもしれません。"
+        },
+        {
+          "fr": "Une entreprise rentable peut manquer de liquidités.",
+          "target": "黒字企業でも資金不足に陥ることがあります。"
+        }
+      ],
+      "nativeContext": "価格面で歩み寄ることができるかもしれません。",
+      "gapWord": "保証されるなら",
+      "grammarNote": "〜されるなら combine le passif (être garanti) et le conditionnel 〜なら pour poser une condition de négociation. 歩み寄る (ayumiyoru) signifie « faire un pas l'un vers l'autre / trouver un compromis ».",
+      "contextNote": "納期（のうき / nōki）: délai de livraison · 保証される (hoshō sareru) : être garanti · 受け入れる（うけいれる / ukeireru）: accepter · 価格面（かかくめん）: sur le plan du prix · 歩み寄る（あゆみよる）: faire des concessions mutuelles.",
+      "pedagogy": {
+        "usage": "Formuler une offre conditionnelle et proposer une ouverture dans une négociation.",
+        "forms": [
+          [
+            "〜なら / 〜かもしれません — négociation",
+            [
+              [
+                "保証されるなら",
+                "Si c'est garanti"
+              ],
+              [
+                "受け入れます (ukeiremasu)",
+                "Nous acceptons"
+              ],
+              [
+                "歩み寄ることができます",
+                "Nous pouvons faire un pas"
+              ],
+              [
+                "検討いたします",
+                "Nous allons l'examiner (humble)"
+              ]
+            ]
+          ]
+        ],
+        "note": "〜されるなら combine le passif (être garanti) et le conditionnel 〜なら pour poser une condition de négociation. 歩み寄る (ayumiyoru) signifie « faire un pas l'un vers l'autre / trouver un compromis »."
+      }
+    },
+    {
+      "id": 51,
+      "level": "B2",
+      "title": "Les contrats",
+      "focus": "Obligation juridique",
+      "sentences": [
+        {
+          "fr": "Chaque partie doit respecter les clauses convenues.",
+          "target": "各当事者は合意された条項を遵守しなければなりません。"
+        },
+        {
+          "fr": "Le contrat prévoit une pénalité en cas de manquement.",
+          "target": "契約には違反時の違約金が定められています。"
+        },
+        {
+          "fr": "Si les rendements diminuent, le risque de perte augmente.",
+          "target": "利回りが低下すれば、損失のリスクが高まります。"
+        }
+      ],
+      "nativeContext": "契約には違反時の違約金が定められています。",
+      "gapWord": "遵守しなければなりません",
+      "grammarNote": "En contexte juridique, 遵守する (junshu suru, observer/respecter une règle) et 定められている (sadamerarete iru, être stipulé) appartiennent au registre contractuel soutenu.",
+      "contextNote": "各当事者（かくとうじしゃ / kaku tōjisha）: chaque partie · 合意された（ごういされた）: convenu · 条項（じょうこう / jōkō）: clause · 遵守（じゅんしゅ）: respect strict · 違反（いはん）: violation · 違約金（いやくきん）: pénalité.",
+      "pedagogy": {
+        "usage": "Rédiger ou analyser des obligations contractuelles formelles.",
+        "forms": [
+          [
+            "遵守する / 定める — registre juridique",
+            [
+              [
+                "遵守しなければなりません",
+                "Doit respecter"
+              ],
+              [
+                "定められています",
+                "Est stipulé"
+              ],
+              [
+                "禁止されています",
+                "Est interdit"
+              ],
+              [
+                "適用されます",
+                "S'applique"
+              ]
+            ]
+          ]
+        ],
+        "note": "En contexte juridique, 遵守する (junshu suru, observer/respecter une règle) et 定められている (sadamerarete iru, être stipulé) appartiennent au registre contractuel soutenu."
+      }
+    },
+    {
+      "id": 52,
+      "level": "B2",
+      "title": "Les litiges",
+      "focus": "Concession et résolution",
+      "sentences": [
+        {
+          "fr": "Malgré le désaccord, les parties ont trouvé un compromis.",
+          "target": "意見の対立にもかかわらず、双方は妥協点を見出しました。"
+        },
+        {
+          "fr": "Les deux parties ont choisi un règlement extrajudiciaire.",
+          "target": "双方は裁判外の和解を選択しました。"
+        },
+        {
+          "fr": "Notre offre se distingue par sa qualité.",
+          "target": "当社の提案は品質の高さで際立っています。"
+        }
+      ],
+      "nativeContext": "双方は裁判外の和解を選択しました。",
+      "gapWord": "見出しました",
+      "grammarNote": "Nom + にもかかわらず (ni mo kakawarazu) exprime « en dépit de / malgré » dans un registre soutenu. 双方 (sōhō) désigne « les deux parties » ; 見出す (miidasu) signifie « parvenir à dégager / trouver ».",
+      "contextNote": "意見の対立（いけんのたいりつ / iken no tairitsu）: divergence d'opinions · にもかかわらず : malgré · 双方（そうほう / sōhō）: les deux parties · 妥協点（だきょうてん）: compromis · 見出す : trouver · 和解（わかい）: règlement amiable.",
+      "pedagogy": {
+        "usage": "Décrire le dénouement d'un différend avec 〜にもかかわらず.",
+        "forms": [
+          [
+            "〜にもかかわらず — concession soutenue",
+            [
+              [
+                "対立にもかかわらず",
+                "Malgré le désaccord"
+              ],
+              [
+                "見出しました (miidashimashita)",
+                "Ont trouvé"
+              ],
+              [
+                "和解に至りました",
+                "Sont parvenus à un accord"
+              ],
+              [
+                "選択しました",
+                "Ont choisi"
+              ]
+            ]
+          ]
+        ],
+        "note": "Nom + にもかかわらず (ni mo kakawarazu) exprime « en dépit de / malgré » dans un registre soutenu. 双方 (sōhō) désigne « les deux parties » ; 見出す (miidasu) signifie « parvenir à dégager / trouver »."
+      }
+    },
+    {
+      "id": 53,
+      "level": "B2",
+      "title": "La stratégie",
+      "focus": "Priorisation",
+      "sentences": [
+        {
+          "fr": "Il convient de privilégier les projets les plus utiles.",
+          "target": "最も有益な案件を優先すべきです。"
+        },
+        {
+          "fr": "Nous devons peser les avantages et les inconvénients.",
+          "target": "メリットとデメリットを比較検討する必要があります。"
+        },
+        {
+          "fr": "Nous accepterions ce prix si le délai était garanti.",
+          "target": "納期が保証されるなら、この価格を受け入れます。"
+        }
+      ],
+      "nativeContext": "メリットとデメリットを比較検討する必要があります。",
+      "gapWord": "優先すべきです",
+      "grammarNote": "Verbe neutre + べきです (beki desu) exprime ce qui est opportun ou moralement/stratégiquement recommandé (« il convient de / on devrait »). Attention avec する : するべき ou すべき (ici 優先すべきです).",
+      "contextNote": "最も（もっとも / mottomo）: le plus · 有益（ゆうえき / yūeki）: utile, bénéfique · 案件（あんけん / anken）: dossier, projet · 優先（ゆうせん / yūsen）: priorité · 比較検討（ひかくけんとう）: étude comparative.",
+      "pedagogy": {
+        "usage": "Formuler une recommandation stratégique avec 〜すべきです.",
+        "forms": [
+          [
+            "〜すべきです — recommandation forte",
+            [
+              [
+                "優先すべきです",
+                "Il convient de prioriser"
+              ],
+              [
+                "検討すべきです",
+                "Il convient d'examiner"
+              ],
+              [
+                "避けるべきです",
+                "Il faut éviter"
+              ],
+              [
+                "重視すべきではない",
+                "Il ne faut pas privilégier"
+              ]
+            ]
+          ]
+        ],
+        "note": "Verbe neutre + べきです (beki desu) exprime ce qui est opportun ou moralement/stratégiquement recommandé (« il convient de / on devrait »). Attention avec する : するべき ou すべき (ici 優先すべきです)."
+      }
+    },
+    {
+      "id": 54,
+      "level": "B2",
+      "title": "La productivité",
+      "focus": "Relation de cause",
+      "sentences": [
+        {
+          "fr": "L’automatisation permet de réduire les tâches répétitives.",
+          "target": "自動化によって反復作業を減らすことができます。"
+        },
+        {
+          "fr": "Le changement a rationalisé notre processus de travail.",
+          "target": "この変更により業務フローが効率化されました。"
+        },
+        {
+          "fr": "Chaque partie doit respecter les clauses convenues.",
+          "target": "各当事者は合意された条項を遵守しなければなりません。"
+        }
+      ],
+      "nativeContext": "この変更により業務フローが効率化されました。",
+      "gapWord": "減らすことができます",
+      "grammarNote": "〜によって et 〜により (plus soutenu à l'écrit) introduisent le moyen ou le levier qui rend une amélioration possible. 減らす (herasu, réduire) est la paire transitive de 減る (heru, diminuer).",
+      "contextNote": "自動化（じどうか / jidōka）: automatisation · 反復作業（はんぷくさぎょう）: tâches répétitives · 減らす（へらす / herasu）: réduire · により : grâce à / en raison de · 業務フロー : flux de travail · 効率化（こうりつか）: rationalisation.",
+      "pedagogy": {
+        "usage": "Présenter un gain d'efficacité et son facteur déclencheur avec 〜により / 〜によって.",
+        "forms": [
+          [
+            "〜により / ことができる — levier et capacité",
+            [
+              [
+                "減らすことができます",
+                "Permet de réduire"
+              ],
+              [
+                "自動化によって",
+                "Grâce à l'automatisation"
+              ],
+              [
+                "効率化されました",
+                "A été rationalisé"
+              ],
+              [
+                "改善されました",
+                "A été amélioré"
+              ]
+            ]
+          ]
+        ],
+        "note": "〜によって et 〜により (plus soutenu à l'écrit) introduisent le moyen ou le levier qui rend une amélioration possible. 減らす (herasu, réduire) est la paire transitive de 減る (heru, diminuer)."
+      }
+    },
+    {
+      "id": 55,
+      "level": "B2",
+      "title": "Les données",
+      "focus": "Prudence analytique",
+      "sentences": [
+        {
+          "fr": "Une corrélation ne prouve pas une causalité.",
+          "target": "相関関係は因果関係を証明しません。"
+        },
+        {
+          "fr": "Les résultats ne suffisent pas à établir un lien causal.",
+          "target": "この結果は因果関係を立証するには不十分です。"
+        },
+        {
+          "fr": "Malgré le désaccord, les parties ont trouvé un compromis.",
+          "target": "意見の対立にもかかわらず、双方は妥協点を見出しました。"
+        }
+      ],
+      "nativeContext": "この結果は因果関係を立証するには不十分です。",
+      "gapWord": "証明しません",
+      "grammarNote": "Verbe dictionnaire + には + adjectif (立証するには不十分です = insuffisant pour établir) permet d'évaluer l'adéquation d'une preuve à un objectif d'analyse.",
+      "contextNote": "相関関係（そうかんかんけい / sōkan kankei）: corrélation · 因果関係（いんがかんけい / inga kankei）: causalité · 証明（しょうめい / shōmei）: prouver · 立証（りっしょう）: démontrer · 不十分（ふじゅうぶん）: insuffisant.",
+      "pedagogy": {
+        "usage": "Formuler une réserve analytique entre corrélation et causalité.",
+        "forms": [
+          [
+            "〜するには不十分 — évaluation analytique",
+            [
+              [
+                "証明しません",
+                "Ne prouve pas"
+              ],
+              [
+                "立証するには不十分です",
+                "Insuffisant pour démontrer"
+              ],
+              [
+                "断定できません",
+                "On ne peut affirmer"
+              ],
+              [
+                "限定的です",
+                "Est limité"
+              ]
+            ]
+          ]
+        ],
+        "note": "Verbe dictionnaire + には + adjectif (立証するには不十分です = insuffisant pour établir) permet d'évaluer l'adéquation d'une preuve à un objectif d'analyse."
+      }
+    },
+    {
+      "id": 56,
+      "level": "B2",
+      "title": "La communication",
+      "focus": "Reformulation",
+      "sentences": [
+        {
+          "fr": "Autrement dit, nous devons revoir nos hypothèses.",
+          "target": "言い換えれば、前提を見直す必要があります。"
+        },
+        {
+          "fr": "Autrement dit, nous devons repenser le périmètre.",
+          "target": "別の言い方をすれば、スコープを再考すべきです。"
+        },
+        {
+          "fr": "Il convient de privilégier les projets les plus utiles.",
+          "target": "最も有益な案件を優先すべきです。"
+        }
+      ],
+      "nativeContext": "別の言い方をすれば、スコープを再考すべきです。",
+      "gapWord": "言い換えれば",
+      "grammarNote": "言い換えれば (iikaereba = en d'autres termes, conditionnel de 言い換える « reformuler ») et すなわち (sunawachi) structurent la synthèse et la reformulation en réunion ou dans un mémo.",
+      "contextNote": "言い換えれば（いいかえれば / iikaereba）: autrement dit · 前提（ぜんてい / zentei）: prémisse, hypothèse · 見直す（みなおす / minaosu）: revoir, réexaminer · スコープ : périmètre · 再考（さいこう）: repenser.",
+      "pedagogy": {
+        "usage": "Reformuler une conclusion ou une exigence avec précision.",
+        "forms": [
+          [
+            "言い換えれば — connecteurs de reformulation",
+            [
+              [
+                "言い換えれば",
+                "Autrement dit"
+              ],
+              [
+                "別の言い方をすれば",
+                "Pour le dire autrement"
+              ],
+              [
+                "見直す必要があります",
+                "Il faut revoir"
+              ],
+              [
+                "要するに (yōsuru ni)",
+                "En somme"
+              ]
+            ]
+          ]
+        ],
+        "note": "言い換えれば (iikaereba = en d'autres termes, conditionnel de 言い換える « reformuler ») et すなわち (sunawachi) structurent la synthèse et la reformulation en réunion ou dans un mémo."
+      }
+    },
+    {
+      "id": 57,
+      "level": "B2",
+      "title": "La gestion des risques",
+      "focus": "Condition et prévention",
+      "sentences": [
+        {
+          "fr": "À moins que les risques soient maîtrisés, le projet sera reporté.",
+          "target": "リスクが管理されない限り、計画は延期されます。"
+        },
+        {
+          "fr": "Si le risque se concrétise, nous activerons le plan de secours.",
+          "target": "リスクが顕在化した場合は、緊急対策を発動します。"
+        },
+        {
+          "fr": "L’automatisation permet de réduire les tâches répétitives.",
+          "target": "自動化によって反復作業を減らすことができます。"
+        }
+      ],
+      "nativeContext": "リスクが顕在化した場合は、緊急対策を発動します。",
+      "gapWord": "管理されない限り",
+      "grammarNote": "〜ない限り (nai kagiri) signifie « à moins que… ne… » (condition restrictive). 〜場合は (baai wa) introduit un scénario éventuel (« dans le cas où… »).",
+      "contextNote": "リスク (risuku) : risque · 管理（かんり / kanri）: maîtrise, gestion · 〜ない限り (nai kagiri) : à moins que · 延期（えんき / enki）: report · 顕在化（けんざいか）: matérialisation · 緊急対策 : plan d'urgence · 発動 : activer.",
+      "pedagogy": {
+        "usage": "Poser une clause restrictive avec 〜ない限り et définir un plan de contingence.",
+        "forms": [
+          [
+            "〜ない限り — condition restrictive",
+            [
+              [
+                "管理されない限り",
+                "À moins qu'ils ne soient maîtrisés"
+              ],
+              [
+                "解消されない限り",
+                "Tant que ce n'est pas résolu"
+              ],
+              [
+                "顕在化した場合は",
+                "Si cela se matérialise"
+              ],
+              [
+                "延期されます",
+                "Sera reporté"
+              ]
+            ]
+          ]
+        ],
+        "note": "〜ない限り (nai kagiri) signifie « à moins que… ne… » (condition restrictive). 〜場合は (baai wa) introduit un scénario éventuel (« dans le cas où… »)."
+      }
+    },
+    {
+      "id": 58,
+      "level": "B2",
+      "title": "La croissance",
+      "focus": "Nuance et conjecture",
+      "sentences": [
+        {
+          "fr": "La croissance pourrait ralentir malgré la reprise de la demande.",
+          "target": "需要の回復にもかかわらず、成長が鈍化する可能性があります。"
+        },
+        {
+          "fr": "La reprise s’est essoufflée.",
+          "target": "景気回復の勢いが弱まってきました。"
+        },
+        {
+          "fr": "Une corrélation ne prouve pas une causalité.",
+          "target": "相関関係は因果関係を証明しません。"
+        }
+      ],
+      "nativeContext": "景気回復の勢いが弱まってきました。",
+      "gapWord": "可能性があります",
+      "grammarNote": "〜可能性があります (kanōsei ga arimasu = il se peut que / pourrait) exprime une probabilité mesurée. 〜てきました (-te kimashita) montre l'évolution progressive d'une tendance jusqu'au présent.",
+      "contextNote": "成長（せいちょう / seichō）: croissance · 鈍化（どんか / donka）: ralentissement · 可能性（かのうせい）: possibilité · 景気回復（けいきかいふく）: reprise économique · 勢い（いきおい）: élan · 弱まってきました : s'est affaibli.",
+      "pedagogy": {
+        "usage": "Nuancer une prévision économique et décrire un essoufflement de tendance.",
+        "forms": [
+          [
+            "〜可能性がある / 〜てきた — nuance",
+            [
+              [
+                "鈍化する可能性があります",
+                "Pourrait ralentir"
+              ],
+              [
+                "拡大する見込みです",
+                "Devrait progresser"
+              ],
+              [
+                "弱まってきました",
+                "S'est progressivement affaibli"
+              ],
+              [
+                "回復しつつあります",
+                "Est en voie de reprise"
+              ]
+            ]
+          ]
+        ],
+        "note": "〜可能性があります (kanōsei ga arimasu = il se peut que / pourrait) exprime une probabilité mesurée. 〜てきました (-te kimashita) montre l'évolution progressive d'une tendance jusqu'au présent."
+      }
+    },
+    {
+      "id": 59,
+      "level": "B2",
+      "title": "La politique monétaire",
+      "focus": "But et mécanisme",
+      "sentences": [
+        {
+          "fr": "La banque centrale relève ses taux afin de freiner l’inflation.",
+          "target": "中央銀行はインフレを抑えるために金利を引き上げます。"
+        },
+        {
+          "fr": "Des taux directeurs plus élevés peuvent freiner la demande.",
+          "target": "政策金利の引き上げは需要を冷やすことがあります。"
+        },
+        {
+          "fr": "Autrement dit, nous devons revoir nos hypothèses.",
+          "target": "言い換えれば、前提を見直す必要があります。"
+        }
+      ],
+      "nativeContext": "政策金利の引き上げは需要を冷やすことがあります。",
+      "gapWord": "引き上げます",
+      "grammarNote": "Noter la paire lexicale 引き上げる (hikiageru, relever/hausser un taux) vs 引き下げる (hikisageru, abaisser). 冷やす (hiyasu, litt. « refroidir ») s'emploie couramment pour « freiner la demande / la surchauffe ».",
+      "contextNote": "中央銀行（ちゅうおうぎんこう / chūō ginkō）: banque centrale · 抑える（おさえる / osaeru）: contenir, freiner · 引き上げる（ひきあげる）: relever · 政策金利（せいさくきんり）: taux directeur · 冷やす（ひやす）: refroidir, freiner.",
+      "pedagogy": {
+        "usage": "Expliquer un mécanisme de politique monétaire et ses effets possibles.",
+        "forms": [
+          [
+            "引き上げる / 抑える — mécanismes macro",
+            [
+              [
+                "金利を引き上げます",
+                "Relève les taux"
+              ],
+              [
+                "金利を引き下げます",
+                "Abaisse les taux"
+              ],
+              [
+                "インフレを抑えるために",
+                "Afin de freiner l'inflation"
+              ],
+              [
+                "冷やすことがあります",
+                "Peut freiner / refroidir"
+              ]
+            ]
+          ]
+        ],
+        "note": "Noter la paire lexicale 引き上げる (hikiageru, relever/hausser un taux) vs 引き下げる (hikisageru, abaisser). 冷やす (hiyasu, litt. « refroidir ») s'emploie couramment pour « freiner la demande / la surchauffe »."
+      }
+    },
+    {
+      "id": 60,
+      "level": "B2",
+      "title": "Le commerce international",
+      "focus": "Concession",
+      "sentences": [
+        {
+          "fr": "Bien que les exportations progressent, le déficit persiste.",
+          "target": "輸出が増えているものの、赤字は続いています。"
+        },
+        {
+          "fr": "La balance commerciale ne dit qu’une partie de l’histoire.",
+          "target": "貿易収支だけでは全体像の半分しか見えません。"
+        },
+        {
+          "fr": "À moins que les risques soient maîtrisés, le projet sera reporté.",
+          "target": "リスクが管理されない限り、計画は延期されます。"
+        }
+      ],
+      "nativeContext": "貿易収支だけでは全体像の半分しか見えません。",
+      "gapWord": "増えているものの",
+      "grammarNote": "〜ものの (monono) relie deux faits réels en opposition (« bien que…, il n'en reste pas moins que… ») dans un registre analytique écrit. 〜しか〜ません (« ne… que ») s'emploie obligatoirement avec un verbe négatif.",
+      "contextNote": "輸出（ゆしゅつ / yushutsu）: exportations · 〜ものの (monono) : bien que · 赤字（あかじ / akaji）: déficit · 貿易収支（ぼうえきしゅうし）: balance commerciale · 全体像（ぜんたいぞう）: vue d'ensemble · しか〜ない : ne… que.",
+      "pedagogy": {
+        "usage": "Opposer deux constats économiques avec 〜ものの et limiter une portée avec 〜しか.",
+        "forms": [
+          [
+            "〜ものの / 〜しか〜ない — concession et restriction",
+            [
+              [
+                "増えているものの",
+                "Bien qu'elles augmentent"
+              ],
+              [
+                "回復したものの",
+                "Bien qu'il y ait eu reprise"
+              ],
+              [
+                "半分しか見えません",
+                "On ne voit que la moitié"
+              ],
+              [
+                "続いています",
+                "Persiste"
+              ]
+            ]
+          ]
+        ],
+        "note": "〜ものの (monono) relie deux faits réels en opposition (« bien que…, il n'en reste pas moins que… ») dans un registre analytique écrit. 〜しか〜ません (« ne… que ») s'emploie obligatoirement avec un verbe négatif."
+      }
+    },
+    {
+      "id": 61,
+      "level": "C1",
+      "title": "Les devises",
+      "focus": "Hypothèse économique",
+      "sentences": [
+        {
+          "fr": "Une monnaie plus faible peut rendre les exportations moins chères.",
+          "target": "通貨安は輸出をより割安にする場合があります。"
+        },
+        {
+          "fr": "Un yen plus faible renchérit les importations.",
+          "target": "円安は輸入コストを押し上げます。"
+        },
+        {
+          "fr": "La croissance pourrait ralentir malgré la reprise de la demande.",
+          "target": "需要の回復にもかかわらず、成長が鈍化する可能性があります。"
+        }
+      ],
+      "nativeContext": "円安は輸入コストを押し上げます。",
+      "gapWord": "場合があります",
+      "grammarNote": "Les composés en 〜安 (yasu, faible) et 〜高 (daka, fort) sont typiques de la presse japonaise : 円安 (yen faible), 円高 (yen fort), 通貨安 (monnaie faible). 〜にする signifie « rendre [tel] » ; 〜場合があります indique une possibilité circonstancielle.",
+      "contextNote": "通貨安（つうかやす / tsūka-yasu）: dépréciation de la devise · 割安（わりやす / wariyasu）: meilleur marché · 円安（えんやす / en-yasu）: yen faible · 輸入（ゆにゅう / yunyū）: importation · 押し上げる（おしあげる）: pousser à la hausse.",
+      "pedagogy": {
+        "usage": "Analyser l'impact des taux de change sur les importations et exportations.",
+        "forms": [
+          [
+            "〜安 / 〜にする / 〜場合がある",
+            [
+              [
+                "割安にする場合があります",
+                "Peut rendre meilleur marché"
+              ],
+              [
+                "コストを押し上げます",
+                "Renchérit les coûts"
+              ],
+              [
+                "円安 / 円高",
+                "Yen faible / yen fort"
+              ],
+              [
+                "競争力を高めます",
+                "Renforce la compétitivité"
+              ]
+            ]
+          ]
+        ],
+        "note": "Les composés en 〜安 (yasu, faible) et 〜高 (daka, fort) sont typiques de la presse japonaise : 円安 (yen faible), 円高 (yen fort), 通貨安 (monnaie faible). 〜にする signifie « rendre [tel] » ; 〜場合があります indique une possibilité circonstancielle."
+      }
+    },
+    {
+      "id": 62,
+      "level": "C1",
+      "title": "La fiscalité",
+      "focus": "Distinction",
+      "sentences": [
+        {
+          "fr": "Il faut distinguer le bénéfice imposable du bénéfice comptable.",
+          "target": "課税所得と会計上の利益を区別する必要があります。"
+        },
+        {
+          "fr": "Toute charge comptable n’est pas fiscalement déductible.",
+          "target": "すべての会計上の費用が税務上損金算入できるわけではありません。"
+        },
+        {
+          "fr": "La banque centrale relève ses taux afin de freiner l’inflation.",
+          "target": "中央銀行はインフレを抑えるために金利を引き上げます。"
+        }
+      ],
+      "nativeContext": "すべての会計上の費用が税務上損金算入できるわけではありません。",
+      "gapWord": "区別する",
+      "grammarNote": "〜上 (-jō) en suffixe signifie « du point de vue de » : 会計上 (comptablement), 税務上 (fiscalement). すべて〜わけではありません exprime la négation partielle (« tout… n'est pas forcément… »).",
+      "contextNote": "課税所得（かぜいしょとく / kazei shotoku）: revenu imposable · 会計上（かいけいじょう）: comptable · 区別（くべつ / kubetsu）: distinguer · 費用（ひよう）: charge · 損金算入（そんきんさんにゅう）: déductible fiscalement · わけではない : pas nécessairement.",
+      "pedagogy": {
+        "usage": "Établir une distinction technique précise et utiliser la négation partielle 〜わけではない.",
+        "forms": [
+          [
+            "区別する / 〜わけではない",
+            [
+              [
+                "区別する必要があります",
+                "Il faut distinguer"
+              ],
+              [
+                "損金算入できるわけではありません",
+                "N'est pas forcément déductible"
+              ],
+              [
+                "会計上 / 税務上",
+                "Au plan comptable / fiscal"
+              ],
+              [
+                "混同してはなりません",
+                "Il ne faut pas confondre"
+              ]
+            ]
+          ]
+        ],
+        "note": "〜上 (-jō) en suffixe signifie « du point de vue de » : 会計上 (comptablement), 税務上 (fiscalement). すべて〜わけではありません exprime la négation partielle (« tout… n'est pas forcément… »)."
+      }
+    },
+    {
+      "id": 63,
+      "level": "C1",
+      "title": "La gouvernance",
+      "focus": "Responsabilité",
+      "sentences": [
+        {
+          "fr": "Le conseil veille à ce que les décisions soient transparentes.",
+          "target": "取締役会は意思決定の透明性を確保します。"
+        },
+        {
+          "fr": "Le conseil est chargé de superviser la gestion.",
+          "target": "取締役会は経営の監督を担っています。"
+        },
+        {
+          "fr": "Bien que les exportations progressent, le déficit persiste.",
+          "target": "輸出が増えているものの、赤字は続いています。"
+        }
+      ],
+      "nativeContext": "取締役会は経営の監督を担っています。",
+      "gapWord": "確保します",
+      "grammarNote": "確保する (kakuho suru, assurer/garantir) et 担う (ninau, assumer une responsabilité/un rôle) sont les verbes clés de la gouvernance d'entreprise (ガバナンス / 企業統治).",
+      "contextNote": "取締役会（とりしまりやくかい / torishimariyakukai）: conseil d'administration · 意思決定（いしけってい）: prise de décision · 透明性（とうめいせい）: transparence · 確保（かくほ）: assurer · 監督（かんとく）: supervision · 担う（になう）: assumer.",
+      "pedagogy": {
+        "usage": "Décrire les responsabilités d'un organe de gouvernance.",
+        "forms": [
+          [
+            "確保する / 担う — gouvernance",
+            [
+              [
+                "透明性を確保します",
+                "Assure la transparence"
+              ],
+              [
+                "監督を担っています",
+                "Est chargé de superviser"
+              ],
+              [
+                "説明責任を果たす",
+                "Rendre compte (accountability)"
+              ],
+              [
+                "統治を強化する",
+                "Renforcer la gouvernance"
+              ]
+            ]
+          ]
+        ],
+        "note": "確保する (kakuho suru, assurer/garantir) et 担う (ninau, assumer une responsabilité/un rôle) sont les verbes clés de la gouvernance d'entreprise (ガバナンス / 企業統治)."
+      }
+    },
+    {
+      "id": 64,
+      "level": "C1",
+      "title": "L’éthique",
+      "focus": "Argumentation",
+      "sentences": [
+        {
+          "fr": "La rentabilité ne saurait justifier toutes les pratiques.",
+          "target": "収益性だけであらゆる慣行を正当化することはできません。"
+        },
+        {
+          "fr": "Le profit ne justifie pas les entorses à l’éthique.",
+          "target": "利益は倫理基準を軽視する言い訳にはなりません。"
+        },
+        {
+          "fr": "Une monnaie plus faible peut rendre les exportations moins chères.",
+          "target": "通貨安は輸出をより割安にする場合があります。"
+        }
+      ],
+      "nativeContext": "利益は倫理基準を軽視する言い訳にはなりません。",
+      "gapWord": "正当化する",
+      "grammarNote": "Nom + だけで (dake de = à lui seul) suivi d'une forme négative (〜ことはできません) rejette une justification unilatérale. 〜にはなりません (« ne saurait constituer une excuse/justification »).",
+      "contextNote": "収益性（しゅうえきせい / shūekisei）: rentabilité · あらゆる (arayuru) : tout, de toute sorte · 慣行（かんこう / kankō）: pratique · 正当化（せいとうか / seitōka）: justifier · 倫理基準（りんりきじゅん）: normes éthiques · 軽視（けいし）: négliger · 言い訳（いいわけ）: excuse.",
+      "pedagogy": {
+        "usage": "Rejeter un argument exclusivement financier sur le plan éthique.",
+        "forms": [
+          [
+            "正当化する / 言い訳にならない — réfutation",
+            [
+              [
+                "正当化することはできません",
+                "Ne peut justifier"
+              ],
+              [
+                "言い訳にはなりません",
+                "Ne constitue pas une excuse"
+              ],
+              [
+                "容認できません",
+                "Est inacceptable"
+              ],
+              [
+                "遵守が不可欠です",
+                "Le respect est indispensable"
+              ]
+            ]
+          ]
+        ],
+        "note": "Nom + だけで (dake de = à lui seul) suivi d'une forme négative (〜ことはできません) rejette une justification unilatérale. 〜にはなりません (« ne saurait constituer une excuse/justification »)."
+      }
+    },
+    {
+      "id": 65,
+      "level": "C1",
+      "title": "Le développement durable",
+      "focus": "Arbitrage",
+      "sentences": [
+        {
+          "fr": "Il importe de concilier croissance et protection de l’environnement.",
+          "target": "成長と環境保護を両立させることが重要です。"
+        },
+        {
+          "fr": "Les externalités environnementales doivent être prises en compte.",
+          "target": "環境への外部性を考慮に入れなければなりません。"
+        },
+        {
+          "fr": "Il faut distinguer le bénéfice imposable du résultat comptable.",
+          "target": "課税所得と会計上の利益を区別する必要があります。"
+        }
+      ],
+      "nativeContext": "環境への外部性を考慮に入れなければなりません。",
+      "gapWord": "両立させる",
+      "grammarNote": "両立させる (ryōritsu saseru) signifie « rendre compatibles deux objectifs souvent en tension ». 考慮に入れる (kōryo ni ireru) est l'expression idiomatique pour « prendre en compte / intégrer dans la réflexion ».",
+      "contextNote": "環境保護（かんきょうほご / kankyō hogo）: protection de l'environnement · 両立させる（りょうりつさせる）: concilier · 外部性（がいぶせい）: externalités · 考慮に入れる（こうりょにいれる）: prendre en compte.",
+      "pedagogy": {
+        "usage": "Formuler un arbitrage équilibré entre deux impératifs.",
+        "forms": [
+          [
+            "両立させる / 考慮に入れる — arbitrage",
+            [
+              [
+                "両立させることが重要です",
+                "Il importe de concilier"
+              ],
+              [
+                "考慮に入れなければなりません",
+                "Doivent être prises en compte"
+              ],
+              [
+                "均衡を図る",
+                "Rechercher l'équilibre"
+              ],
+              [
+                "持続可能性を高める",
+                "Renforcer la durabilité"
+              ]
+            ]
+          ]
+        ],
+        "note": "両立させる (ryōritsu saseru) signifie « rendre compatibles deux objectifs souvent en tension ». 考慮に入れる (kōryo ni ireru) est l'expression idiomatique pour « prendre en compte / intégrer dans la réflexion »."
+      }
+    },
+    {
+      "id": 66,
+      "level": "C1",
+      "title": "La recherche",
+      "focus": "Réserve méthodologique",
+      "sentences": [
+        {
+          "fr": "Les résultats doivent être interprétés avec prudence.",
+          "target": "結果は慎重に解釈されるべきです。"
+        },
+        {
+          "fr": "Les résultats ne peuvent pas facilement être généralisés.",
+          "target": "この知見を安易に一般化することはできません。"
+        },
+        {
+          "fr": "Le conseil veille à ce que les décisions soient transparentes.",
+          "target": "取締役会は意思決定の透明性を確保します。"
+        }
+      ],
+      "nativeContext": "この知見を安易に一般化することはできません。",
+      "gapWord": "解釈されるべきです",
+      "grammarNote": "Passif + べきです (解釈されるべきです = doivent être interprétés) exprime une exigence méthodologique impersonnelle. 知見 (chiken) désigne les enseignements scientifiques d'une étude ; 安易に (an'i ni) = à la légère.",
+      "contextNote": "慎重に（しんちょうに / shinchō ni）: avec prudence · 解釈（かいしゃく / kaishaku）: interprétation · 知見（ちけん / chiken）: résultats, enseignements · 安易に（あんいに）: à la légère · 一般化（いっぱんか）: généraliser.",
+      "pedagogy": {
+        "usage": "Exprimer une prudence méthodologique dans la lecture de résultats.",
+        "forms": [
+          [
+            "V(passif) + べき — rigueur scientifique",
+            [
+              [
+                "解釈されるべきです",
+                "Doivent être interprétés"
+              ],
+              [
+                "一般化することはできません",
+                "Ne peuvent être généralisés"
+              ],
+              [
+                "検証されるべきです",
+                "Doivent être vérifiés"
+              ],
+              [
+                "限界を踏まえる",
+                "Tenir compte des limites"
+              ]
+            ]
+          ]
+        ],
+        "note": "Passif + べきです (解釈されるべきです = doivent être interprétés) exprime une exigence méthodologique impersonnelle. 知見 (chiken) désigne les enseignements scientifiques d'une étude ; 安易に (an'i ni) = à la légère."
+      }
+    },
+    {
+      "id": 67,
+      "level": "C1",
+      "title": "L’innovation",
+      "focus": "Hypothèse contrefactuelle",
+      "sentences": [
+        {
+          "fr": "Sans ce financement, le projet n’aurait pas abouti.",
+          "target": "その資金調達がなければ、計画は実を結ばなかったでしょう。"
+        },
+        {
+          "fr": "Sans le financement initial, l’entreprise aurait échoué.",
+          "target": "初期資金がなければ、その事業は失敗していたはずです。"
+        },
+        {
+          "fr": "La rentabilité ne saurait justifier toutes les pratiques.",
+          "target": "収益性だけであらゆる慣行を正当化することはできません。"
+        }
+      ],
+      "nativeContext": "初期資金がなければ、その事業は失敗していたはずです。",
+      "gapWord": "なかったでしょう",
+      "grammarNote": "Nom + がなければ (ga nakereba = sans…) suivi d'un passé négatif + でしょう ou 〜ていたはずです exprime une hypothèse contrefactuelle dans le passé (« sans cela, … n'aurait pas… »). 実を結ぶ (mi o musubu) = porter ses fruits / aboutir.",
+      "contextNote": "資金調達（しきんちょうたつ / shikin chōtatsu）: financement · がなければ : sans · 実を結ぶ（みをむすぶ）: aboutir, porter ses fruits · 初期資金（しょきしきん）: capital initial · 〜ていたはずです : aurait sûrement…",
+      "pedagogy": {
+        "usage": "Construire un raisonnement contrefactuel avec 〜がなければ.",
+        "forms": [
+          [
+            "〜がなければ…なかったでしょう — contrefactuel",
+            [
+              [
+                "実を結ばなかったでしょう",
+                "N'aurait pas abouti"
+              ],
+              [
+                "失敗していたはずです",
+                "Aurait probablement échoué"
+              ],
+              [
+                "資金調達がなければ",
+                "Sans ce financement"
+              ],
+              [
+                "実現しなかっただろう",
+                "Ne se serait pas concrétisé"
+              ]
+            ]
+          ]
+        ],
+        "note": "Nom + がなければ (ga nakereba = sans…) suivi d'un passé négatif + でしょう ou 〜ていたはずです exprime une hypothèse contrefactuelle dans le passé (« sans cela, … n'aurait pas… »). 実を結ぶ (mi o musubu) = porter ses fruits / aboutir."
+      }
+    },
+    {
+      "id": 68,
+      "level": "C1",
+      "title": "Le leadership",
+      "focus": "Subordination et nuance",
+      "sentences": [
+        {
+          "fr": "Il est essentiel que chacun puisse exprimer ses réserves.",
+          "target": "全員が懸念を表明できることが不可欠です。"
+        },
+        {
+          "fr": "Les opinions divergentes devraient être entendues équitablement.",
+          "target": "異なる意見にも公平に耳を傾けるべきです。"
+        },
+        {
+          "fr": "Il importe de concilier croissance et protection de l’environnement.",
+          "target": "成長と環境保護を両立させることが重要です。"
+        }
+      ],
+      "nativeContext": "異なる意見にも公平に耳を傾けるべきです。",
+      "gapWord": "不可欠です",
+      "grammarNote": "La nominalisation par こと transforme une proposition entière en sujet de 不可欠です (fukaketsu desu = indispensable). 耳を傾ける (mimi o katamukeru) signifie littéralement « tendre l'oreille / écouter attentivement ».",
+      "contextNote": "懸念（けねん / kenen）: réserve, préoccupation · 表明（ひょうめい / hyōmei）: exprimer · 不可欠（ふかけつ / fukaketsu）: essentiel · 異なる（ことなる）: différent · 公平に（こうへいに）: équitablement · 耳を傾ける : écouter.",
+      "pedagogy": {
+        "usage": "Exprimer une condition nécessaire de gouvernance inclusive avec 〜ことが不可欠だ.",
+        "forms": [
+          [
+            "〜ことが不可欠だ — exigence",
+            [
+              [
+                "表明できることが不可欠です",
+                "Il est essentiel de pouvoir exprimer"
+              ],
+              [
+                "耳を傾けるべきです",
+                "Il convient d'écouter"
+              ],
+              [
+                "共有されることが望ましい",
+                "Il est souhaitable que soit partagé"
+              ],
+              [
+                "議論を深める",
+                "Approfondir le débat"
+              ]
+            ]
+          ]
+        ],
+        "note": "La nominalisation par こと transforme une proposition entière en sujet de 不可欠です (fukaketsu desu = indispensable). 耳を傾ける (mimi o katamukeru) signifie littéralement « tendre l'oreille / écouter attentivement »."
+      }
+    },
+    {
+      "id": 69,
+      "level": "C1",
+      "title": "La médiation",
+      "focus": "Discours indirect",
+      "sentences": [
+        {
+          "fr": "Elle a expliqué qu’il aurait fallu consulter les équipes.",
+          "target": "彼女は事前にチームへ相談すべきだったと説明しました。"
+        },
+        {
+          "fr": "L’impasse a été levée grâce à des concessions mutuelles.",
+          "target": "相互の譲歩によって膠着状態が打開されました。"
+        },
+        {
+          "fr": "Les résultats doivent être interprétés avec prudence.",
+          "target": "結果は慎重に解釈されるべきです。"
+        }
+      ],
+      "nativeContext": "相互の譲歩によって膠着状態が打開されました。",
+      "gapWord": "相談すべきだった",
+      "grammarNote": "〜すべきだった (subeki datta = aurait dû faire) exprime un regret ou une critique rétrospective, enchâssée ici dans le discours indirect avec 〜と説明しました (a expliqué que).",
+      "contextNote": "相談（そうだん / sōdan）: consulter · 〜すべきだった : aurait dû · 説明（せつめい）: expliquer · 相互の譲歩（そうごのじょうほ）: concessions mutuelles · 膠着状態（こうちゃくじょうたい）: impasse · 打開（だかい）: déblocage.",
+      "pedagogy": {
+        "usage": "Rapporter un bilan rétrospectif et décrire la sortie d'une impasse.",
+        "forms": [
+          [
+            "〜べきだったと説明する — regret rapporté",
+            [
+              [
+                "相談すべきだった",
+                "Aurait dû consulter"
+              ],
+              [
+                "検討すべきだった",
+                "Aurait dû examiner"
+              ],
+              [
+                "打開されました",
+                "A été débloqué"
+              ],
+              [
+                "合意形成を図った",
+                "A recherché un consensus"
+              ]
+            ]
+          ]
+        ],
+        "note": "〜すべきだった (subeki datta = aurait dû faire) exprime un regret ou une critique rétrospective, enchâssée ici dans le discours indirect avec 〜と説明しました (a expliqué que)."
+      }
+    },
+    {
+      "id": 70,
+      "level": "C1",
+      "title": "Les politiques publiques",
+      "focus": "Évaluation",
+      "sentences": [
+        {
+          "fr": "Encore faut-il que les mesures produisent les effets attendus.",
+          "target": "施策が期待通りの効果を生むかどうかが問われます。"
+        },
+        {
+          "fr": "Reste à voir si la politique portera ses fruits.",
+          "target": "その政策が実を結ぶかどうかはまだ分かりません。"
+        },
+        {
+          "fr": "Sans ce financement, le projet n’aurait pas abouti.",
+          "target": "その資金調達がなければ、計画は実を結ばなかったでしょう。"
+        }
+      ],
+      "nativeContext": "その政策が実を結ぶかどうかはまだ分かりません。",
+      "gapWord": "問われます",
+      "grammarNote": "〜かどうかが問われます (ka dō ka ga towaremasu = la question se pose de savoir si…) introduit une évaluation critique sans présumer du résultat. 〜通り (-dōri) après un nom signifie « conformément à / tel que » (期待通り = comme attendu).",
+      "contextNote": "施策（しさく / shisaku）: mesure publique · 期待通り（きたいどおり / kitai-dōri）: comme attendu · 効果を生む (kōka o umu) : produire un effet · 〜かどうかが問われる : il s'agit de savoir si · 政策（せいさく）: politique.",
+      "pedagogy": {
+        "usage": "Évaluer l'efficacité incertaine d'une politique publique avec 〜かどうか.",
+        "forms": [
+          [
+            "〜かどうかが問われる — interrogation critique",
+            [
+              [
+                "生むかどうかが問われます",
+                "Il reste à savoir si cela produit"
+              ],
+              [
+                "実を結ぶかどうか",
+                "Si cela portera ses fruits"
+              ],
+              [
+                "検証が求められます",
+                "Une vérification s'impose"
+              ],
+              [
+                "効果を見極める",
+                "Évaluer l'efficacité"
+              ]
+            ]
+          ]
+        ],
+        "note": "〜かどうかが問われます (ka dō ka ga towaremasu = la question se pose de savoir si…) introduit une évaluation critique sans présumer du résultat. 〜通り (-dōri) après un nom signifie « conformément à / tel que » (期待通り = comme attendu)."
+      }
+    },
+    {
+      "id": 71,
+      "level": "C1",
+      "title": "La démographie",
+      "focus": "Projection",
+      "sentences": [
+        {
+          "fr": "Le vieillissement pourrait peser sur les finances publiques.",
+          "target": "高齢化は公的財政を圧迫する恐れがあります。"
+        },
+        {
+          "fr": "Le vieillissement de la population met les retraites sous pression.",
+          "target": "少子高齢化は年金制度に重い負担をかけています。"
+        },
+        {
+          "fr": "Il est essentiel que chacun puisse exprimer ses réserves.",
+          "target": "全員が懸念を表明できることが不可欠です。"
+        }
+      ],
+      "nativeContext": "少子高齢化は年金制度に重い負担をかけています。",
+      "gapWord": "恐れがあります",
+      "grammarNote": "Verbe dictionnaire + 恐れがあります (osore ga arimasu) exprime un risque redouté (« risque de / pourrait peser sur »), exclusivement pour des conséquences négatives — contrairement à 可能性がある qui est neutre.",
+      "contextNote": "高齢化（こうれいか / kōreika）: vieillissement · 公的財政（こうてきざいせい）: finances publiques · 恐れがある (osore ga aru) : risquer de (négatif) · 少子高齢化 : baisse de natalité et vieillissement · 年金制度（ねんきんせいど）: retraites · 負担 : fardeau.",
+      "pedagogy": {
+        "usage": "Formuler une projection de risque macroéconomique avec 〜恐れがある.",
+        "forms": [
+          [
+            "〜恐れがある — risque redouté",
+            [
+              [
+                "圧迫する恐れがあります",
+                "Risque de peser sur"
+              ],
+              [
+                "悪化する恐れがあります",
+                "Risque de se dégrader"
+              ],
+              [
+                "負担をかけています",
+                "Fait peser une charge"
+              ],
+              [
+                "懸念されています",
+                "Est sujet d'inquiétude"
+              ]
+            ]
+          ]
+        ],
+        "note": "Verbe dictionnaire + 恐れがあります (osore ga arimasu) exprime un risque redouté (« risque de / pourrait peser sur »), exclusivement pour des conséquences négatives — contrairement à 可能性がある qui est neutre."
+      }
+    },
+    {
+      "id": 72,
+      "level": "C1",
+      "title": "Les inégalités",
+      "focus": "Argument nuancé",
+      "sentences": [
+        {
+          "fr": "Une croissance soutenue ne suffit pas à réduire les inégalités.",
+          "target": "持続的な成長だけでは格差を縮小するのに十分ではありません。"
+        },
+        {
+          "fr": "La croissance ne se traduit pas nécessairement par des résultats plus équitables.",
+          "target": "成長が必ずしもより公平な結果につながるとは限りません。"
+        },
+        {
+          "fr": "Elle a expliqué qu’il aurait fallu consulter les équipes.",
+          "target": "彼女は事前にチームへ相談すべきだったと説明しました。"
+        }
+      ],
+      "nativeContext": "成長が必ずしもより公平な結果につながるとは限りません。",
+      "gapWord": "十分ではありません",
+      "grammarNote": "La structure 必ずしも〜とは限りません (kanarazushimo ... towa kagirimasen = ne mène pas nécessairement à) est un marqueur C1 incontournable pour rejeter une implication automatique.",
+      "contextNote": "持続的（じぞくてき / jizokuteki）: soutenu, durable · 格差（かくさ / kakusa）: inégalités · 縮小（しゅくしょう）: réduction · 十分（じゅうぶん）: suffisant · 必ずしも〜とは限らない : pas nécessairement · つながる : conduire à.",
+      "pedagogy": {
+        "usage": "Nuancer une thèse économique avec だけでは et 必ずしも〜とは限らない.",
+        "forms": [
+          [
+            "必ずしも〜とは限らない — nuance C1",
+            [
+              [
+                "十分ではありません",
+                "Ne suffit pas"
+              ],
+              [
+                "つながるとは限りません",
+                "Ne mène pas nécessairement à"
+              ],
+              [
+                "一概には言えません",
+                "On ne peut généraliser"
+              ],
+              [
+                "再分配が必要です",
+                "Une redistribution est nécessaire"
+              ]
+            ]
+          ]
+        ],
+        "note": "La structure 必ずしも〜とは限りません (kanarazushimo ... towa kagirimasen = ne mène pas nécessairement à) est un marqueur C1 incontournable pour rejeter une implication automatique."
+      }
+    },
+    {
+      "id": 73,
+      "level": "C1",
+      "title": "La réglementation",
+      "focus": "Restriction",
+      "sentences": [
+        {
+          "fr": "Sous réserve d’autorisation, le projet pourra être lancé.",
+          "target": "認可を条件として、この計画は開始できます。"
+        },
+        {
+          "fr": "La mise en œuvre dépend de l’autorisation réglementaire.",
+          "target": "実施は規制当局の承認にかかっています。"
+        },
+        {
+          "fr": "Encore faut-il que les mesures produisent les effets attendus.",
+          "target": "施策が期待通りの効果を生むかどうかが問われます。"
+        }
+      ],
+      "nativeContext": "実施は規制当局の承認にかかっています。",
+      "gapWord": "条件として",
+      "grammarNote": "Nom + を条件として (o jōken to shite) pose une condition formelle ou réglementaire (« sous réserve de »). 〜にかかっています (ni kakatte imasu) signifie « dépend de / est subordonné à ».",
+      "contextNote": "認可（にんか / ninka）: autorisation · を条件として : sous réserve de · 開始（かいし / kaishi）: lancement · 実施（じっし / jisshi）: mise en œuvre · 規制当局（きせいとうきょく）: autorité réglementaire · 承認（しょうにん）: approbation.",
+      "pedagogy": {
+        "usage": "Exprimer une condition préalable réglementaire dans un contexte officiel.",
+        "forms": [
+          [
+            "〜を条件として / 〜にかかっている",
+            [
+              [
+                "認可を条件として",
+                "Sous réserve d'autorisation"
+              ],
+              [
+                "承認にかかっています",
+                "Dépend de l'approbation"
+              ],
+              [
+                "規定を前提として",
+                "Sous condition du règlement"
+              ],
+              [
+                "開始できます",
+                "Peut être lancé"
+              ]
+            ]
+          ]
+        ],
+        "note": "Nom + を条件として (o jōken to shite) pose une condition formelle ou réglementaire (« sous réserve de »). 〜にかかっています (ni kakatte imasu) signifie « dépend de / est subordonné à »."
+      }
+    },
+    {
+      "id": 74,
+      "level": "C1",
+      "title": "La prospective",
+      "focus": "Scénarios",
+      "sentences": [
+        {
+          "fr": "Il serait imprudent d’écarter un scénario défavorable.",
+          "target": "不利なシナリオを排除するのは賢明ではありません。"
+        },
+        {
+          "fr": "On ne peut exclure une dégradation des perspectives.",
+          "target": "見通しの悪化を否定することはできません。"
+        },
+        {
+          "fr": "Le vieillissement pourrait peser sur les finances publiques.",
+          "target": "高齢化は公的財政を圧迫する恐れがあります。"
+        }
+      ],
+      "nativeContext": "見通しの悪化を否定することはできません。",
+      "gapWord": "排除する",
+      "grammarNote": "Verbe + のは + adjectif (排除するのは賢明ではありません = il n'est pas sage d'écarter) nominalise une action pour la juger. 否定することはできません (hitei suru koto wa dekimasen = on ne saurait exclure/nier).",
+      "contextNote": "不利（ふり / furi）: défavorable · シナリオ (shinario) : scénario · 排除（はいじょ / haijo）: écarter, exclure · 賢明（けんめい / kenmei）: sage, avisé · 見通し（みとおし）: perspectives · 悪化（あっか）: dégradation.",
+      "pedagogy": {
+        "usage": "Évaluer la prudence d'une analyse prospective avec 〜のは賢明ではない.",
+        "forms": [
+          [
+            "〜のは賢明ではない — appréciation",
+            [
+              [
+                "排除するのは賢明ではありません",
+                "Imprudent d'écarter"
+              ],
+              [
+                "否定することはできません",
+                "On ne peut exclure"
+              ],
+              [
+                "想定しておくべきです",
+                "Il faut l'envisager"
+              ],
+              [
+                "備える必要があります",
+                "Il faut s'y préparer"
+              ]
+            ]
+          ]
+        ],
+        "note": "Verbe + のは + adjectif (排除するのは賢明ではありません = il n'est pas sage d'écarter) nominalise une action pour la juger. 否定することはできません (hitei suru koto wa dekimasen = on ne saurait exclure/nier)."
+      }
+    },
+    {
+      "id": 75,
+      "level": "C1",
+      "title": "La synthèse",
+      "focus": "Hiérarchisation",
+      "sentences": [
+        {
+          "fr": "Au-delà des chiffres, il faut examiner les facteurs structurels.",
+          "target": "数字を超えて、構造的な要因を検証する必要があります。"
+        },
+        {
+          "fr": "Au vu des éléments probants, l’hypothèse mérite d’être revue.",
+          "target": "根拠を踏まえると、その仮説は見直すに値します。"
+        },
+        {
+          "fr": "Une croissance soutenue ne suffit pas à réduire les inégalités.",
+          "target": "持続的な成長だけでは格差を縮小するのに十分ではありません。"
+        }
+      ],
+      "nativeContext": "根拠を踏まえると、その仮説は見直すに値します。",
+      "gapWord": "検証する",
+      "grammarNote": "〜を超えて (o koete = au-delà de) et 〜を踏まえると (o fumaeru to = au vu de / en tenant compte de) structurent l'argumentation de synthèse. 〜に値します (ni ataishimasu) signifie « mérite de… ».",
+      "contextNote": "を超えて (o koete) : au-delà de · 構造的（こうぞうてき / kōzōteki）: structurel · 要因（よういん / yōin）: facteur · 検証（けんしょう）: examiner, vérifier · 根拠を踏まえる : s'appuyer sur les preuves · 仮説 : hypothèse · に値する : mériter de.",
+      "pedagogy": {
+        "usage": "Hiérarchiser les facteurs d'analyse et réévaluer une hypothèse au vu des preuves.",
+        "forms": [
+          [
+            "〜を踏まえて / 〜に値する — synthèse",
+            [
+              [
+                "構造的な要因を検証する",
+                "Examiner les facteurs structurels"
+              ],
+              [
+                "根拠を踏まえると",
+                "Au vu des éléments probants"
+              ],
+              [
+                "見直すに値します",
+                "Mérite d'être revu"
+              ],
+              [
+                "数字を超えて",
+                "Au-delà des chiffres"
+              ]
+            ]
+          ]
+        ],
+        "note": "〜を超えて (o koete = au-delà de) et 〜を踏まえると (o fumaeru to = au vu de / en tenant compte de) structurent l'argumentation de synthèse. 〜に値します (ni ataishimasu) signifie « mérite de… »."
+      }
+    },
+    {
+      "id": 76,
+      "level": "C1",
+      "title": "La présentation",
+      "focus": "Argumentation structurée",
+      "sentences": [
+        {
+          "fr": "Je soulignerai d’abord les limites de cette approche.",
+          "target": "まずこのアプローチの限界を指摘します。"
+        },
+        {
+          "fr": "Il convient de signaler les limites de l’étude.",
+          "target": "研究の制約を明確に示しておく必要があります。"
+        },
+        {
+          "fr": "Sous réserve d’autorisation, le projet pourra être lancé.",
+          "target": "認可を条件として、この計画は開始できます。"
+        }
+      ],
+      "nativeContext": "研究の制約を明確に示しておく必要があります。",
+      "gapWord": "指摘します",
+      "grammarNote": "Structurer une présentation orale ou écrite : まず (tout d'abord), 次に (ensuite), 最後に (enfin). 指摘する (shiteki suru) signifie « relever / signaler avec précision » ; 示しておく souligne l'utilité de poser ce cadre dès le départ.",
+      "contextNote": "まず (mazu) : d'abord · アプローチ (apurōchi) : approche · 限界（げんかい / genkai）: limites · 指摘（してき / shiteki）: signaler · 制約（せいやく）: contraintes · 明確に（めいかくに）: clairement.",
+      "pedagogy": {
+        "usage": "Annoncer le plan et poser les limites méthodologiques dès l'introduction.",
+        "forms": [
+          [
+            "指摘する / 示す — structuration",
+            [
+              [
+                "限界を指摘します",
+                "Je souligne les limites"
+              ],
+              [
+                "制約を示しておきます",
+                "Je pose les contraintes"
+              ],
+              [
+                "第一に / 次に",
+                "Premièrement / ensuite"
+              ],
+              [
+                "結論として",
+                "En conclusion"
+              ]
+            ]
+          ]
+        ],
+        "note": "Structurer une présentation orale ou écrite : まず (tout d'abord), 次に (ensuite), 最後に (enfin). 指摘する (shiteki suru) signifie « relever / signaler avec précision » ; 示しておく souligne l'utilité de poser ce cadre dès le départ."
+      }
+    },
+    {
+      "id": 77,
+      "level": "C1",
+      "title": "Le débat",
+      "focus": "Réfutation",
+      "sentences": [
+        {
+          "fr": "Cet argument repose sur une prémisse contestable.",
+          "target": "その主張は疑問の余地がある前提に基づいています。"
+        },
+        {
+          "fr": "Même en admettant la prémisse, la conclusion n’en découle pas.",
+          "target": "たとえその前提を認めても、結論は導き出されません。"
+        },
+        {
+          "fr": "Il serait imprudent d’écarter un scénario défavorable.",
+          "target": "不利なシナリオを排除するのは賢明ではありません。"
+        }
+      ],
+      "nativeContext": "たとえその前提を認めても、結論は導き出されません。",
+      "gapWord": "基づいています",
+      "grammarNote": "たとえ〜ても (tatoe ... temo = même en admettant que…) introduit une concession hypothétique pour montrer que la conclusion adverse reste invalide. 疑問の余地がある = qui laisse place au doute.",
+      "contextNote": "主張（しゅちょう / shuchō）: argument, thèse · 疑問の余地（ぎもんのよち）: place au doute · 前提（ぜんてい）: prémisse · たとえ〜ても : même si · 認める（みとめる）: admettre · 結論（けつろん）: conclusion · 導き出される : découler.",
+      "pedagogy": {
+        "usage": "Réfuter un raisonnement en distinguant validité de la prémisse et lien logique.",
+        "forms": [
+          [
+            "たとえ〜ても — réfutation logique",
+            [
+              [
+                "前提に基づいています",
+                "Repose sur une prémisse"
+              ],
+              [
+                "疑問の余地がある",
+                "Est contestable"
+              ],
+              [
+                "たとえ認めても",
+                "Même en l'admettant"
+              ],
+              [
+                "導き出されません",
+                "N'en découle pas"
+              ]
+            ]
+          ]
+        ],
+        "note": "たとえ〜ても (tatoe ... temo = même en admettant que…) introduit une concession hypothétique pour montrer que la conclusion adverse reste invalide. 疑問の余地がある = qui laisse place au doute."
+      }
+    },
+    {
+      "id": 78,
+      "level": "C1",
+      "title": "La rédaction formelle",
+      "focus": "Registre soutenu (Keigo)",
+      "sentences": [
+        {
+          "fr": "Nous vous saurions gré de nous transmettre ces documents.",
+          "target": "該当資料をお送りいただけますと幸いです。"
+        },
+        {
+          "fr": "Nous vous serions reconnaissants de transmettre les documents.",
+          "target": "関係書類をご送付賜りますようお願い申し上げます。"
+        },
+        {
+          "fr": "Au-delà des chiffres, il faut examiner les facteurs structurels.",
+          "target": "数字を超えて、構造的な要因を検証する必要があります。"
+        }
+      ],
+      "nativeContext": "関係書類をご送付賜りますようお願い申し上げます。",
+      "gapWord": "幸いです",
+      "grammarNote": "En correspondance professionnelle japonaise (敬語 keigo), お + radical + いただけますと幸いです (« nous vous serions obligés de bien vouloir… ») est la formule standard élégante. ご送付賜りますようお願い申し上げます relève du keigo très formel.",
+      "contextNote": "該当資料（がいとうしりょう / gaitō shiryō）: documents concernés · お送りいただけますと幸いです : je vous saurais gré de nous envoyer · ご送付（ごそうふ）: envoi (poli) · 賜る（たまわる）: daigner accorder · お願い申し上げます : nous vous prions (très poli).",
+      "pedagogy": {
+        "usage": "Maîtriser les formules épistolaires du keigo professionnel.",
+        "forms": [
+          [
+            "Keigo épistolaire — politesse formelle",
+            [
+              [
+                "お送りいただけますと幸いです",
+                "Poli · courrier standard"
+              ],
+              [
+                "ご送付賜りますよう",
+                "Très soutenu · officiel"
+              ],
+              [
+                "お願い申し上げます",
+                "Formule modeste finale"
+              ],
+              [
+                "ご確認のほどよろしく",
+                "Merci de bien vouloir vérifier"
+              ]
+            ]
+          ]
+        ],
+        "note": "En correspondance professionnelle japonaise (敬語 keigo), お + radical + いただけますと幸いです (« nous vous serions obligés de bien vouloir… ») est la formule standard élégante. ご送付賜りますようお願い申し上げます relève du keigo très formel."
+      }
+    },
+    {
+      "id": 79,
+      "level": "C1",
+      "title": "La prise de décision",
+      "focus": "Arbitrage complexe",
+      "sentences": [
+        {
+          "fr": "Il s’agit de déterminer si les avantages l’emportent sur les risques.",
+          "target": "利点がリスクを上回るかどうかを見極めることが重要です。"
+        },
+        {
+          "fr": "La question est de savoir si les avantages l’emportent sur les risques.",
+          "target": "焦点は利点がリスクを上回るかどうかにあります。"
+        },
+        {
+          "fr": "Je soulignerai d’abord les limites de cette approche.",
+          "target": "まずこのアプローチの限界を指摘します。"
+        }
+      ],
+      "nativeContext": "焦点は利点がリスクを上回るかどうかにあります。",
+      "gapWord": "見極める",
+      "grammarNote": "〜かどうかを見極める (mikiwameru = discerner avec exactitude après examen) et 焦点は〜にある (shōten wa ... ni aru = le cœur de la question réside dans…) sont caractéristiques des débats de direction.",
+      "contextNote": "利点（りてん / riten）: avantages · リスク (risuku) : risques · 上回る（うわまわる / uwamawaru）: l'emporter sur · 見極める（みきわめる）: discerner, évaluer à fond · 焦点（しょうてん / shōten）: point central.",
+      "pedagogy": {
+        "usage": "Poser les termes d'un arbitrage décisionnel entre bénéfices et risques.",
+        "forms": [
+          [
+            "見極める / 焦点は〜にある — décision",
+            [
+              [
+                "見極めることが重要です",
+                "Il importe de discerner"
+              ],
+              [
+                "上回るかどうか",
+                "Si cela l'emporte"
+              ],
+              [
+                "焦点は〜にあります",
+                "La question centrale est…"
+              ],
+              [
+                "慎重に判断する",
+                "Juger avec prudence"
+              ]
+            ]
+          ]
+        ],
+        "note": "〜かどうかを見極める (mikiwameru = discerner avec exactitude après examen) et 焦点は〜にある (shōten wa ... ni aru = le cœur de la question réside dans…) sont caractéristiques des débats de direction."
+      }
+    },
+    {
+      "id": 80,
+      "level": "C1",
+      "title": "La synthèse finale",
+      "focus": "Concession et conclusion",
+      "sentences": [
+        {
+          "fr": "Quelles que soient les circonstances, notre analyse doit rester rigoureuse.",
+          "target": "いかなる状況であっても、私たちの分析は厳密でなければなりません。"
+        },
+        {
+          "fr": "Si convaincants que soient les éléments probants, une incertitude subsiste.",
+          "target": "証拠がどれほど説得力を持っていても、不確実性は残ります。"
+        },
+        {
+          "fr": "Cet argument repose sur une prémisse contestable.",
+          "target": "その主張は疑問の余地がある前提に基づいています。"
+        }
+      ],
+      "nativeContext": "証拠がどれほど説得力を持っていても、不確実性は残ります。",
+      "gapWord": "厳密でなければなりません",
+      "grammarNote": "いかなる〜であっても (« quelles que soient… ») et どれほど〜ても (« si… que soit… ») expriment une concession universelle de niveau C1, suivie d'une exigence ou d'une limite épistémologique.",
+      "contextNote": "いかなる (ikanaru) : quel que soit · 状況（じょうきょう / jōkyō）: circonstance · 分析（ぶんせき / bunseki）: analyse · 厳密（げんみつ / genmitsu）: rigoureux · どれほど〜ても : si… que soit · 説得力（せっとくりょく）: force persuasive · 不確実性（ふかくじつせい）: incertitude.",
+      "pedagogy": {
+        "usage": "Formuler une conclusion générale nuancée et rigoureuse.",
+        "forms": [
+          [
+            "いかなる〜であっても / どれほど〜ても",
+            [
+              [
+                "いかなる状況であっても",
+                "Quelles que soient les circonstances"
+              ],
+              [
+                "厳密でなければなりません",
+                "Doit rester rigoureuse"
+              ],
+              [
+                "どれほど説得力を持っていても",
+                "Si convaincant que ce soit"
+              ],
+              [
+                "不確実性は残ります",
+                "Une incertitude demeure"
+              ]
+            ]
+          ]
+        ],
+        "note": "いかなる〜であっても (« quelles que soient… ») et どれほど〜ても (« si… que soit… ») expriment une concession universelle de niveau C1, suivie d'une exigence ou d'une limite épistémologique."
+      }
+    }
+  ],
+  "secrets": [
+    {
+      "id": 101,
+      "unlockAt": 26,
+      "title": "🏯 Kyoto · Politesse et tradition",
+      "description": "Japonais de Kyoto et formules d’accueil : おいでやす, おおきに",
+      "sentences": [
+        {
+          "fr": "Bienvenue à Kyoto, installez-vous je vous prie.",
+          "target": "京都へお越しやす、どうぞお入りください。"
+        },
+        {
+          "fr": "Merci beaucoup pour votre visite aujourd’hui.",
+          "target": "本日はご来店いただき、おおきにありがとうございます。"
+        }
+      ],
+      "gapWord": "お越しやす",
+      "contextNote": "À Kyoto (京言葉 kyō-kotoba), お越しやす (o-koshiyasu) ou おいでやす souhaitent chaleureusement la bienvenue ; おおきに (ōkini) signifie « merci » dans tout le Kansai.",
+      "reward": "Animation de calligraphie"
+    },
+    {
+      "id": 102,
+      "unlockAt": 44,
+      "title": "🐙 Osaka · Parler du Kansai (Kansai-ben)",
+      "description": "Tournures d’Osaka : めっちゃ (très), あかん (pas bon), ほんま (vrai)",
+      "sentences": [
+        {
+          "fr": "Ce takoyaki est vraiment très bon !",
+          "target": "このたこ焼き、めっちゃおいしいで！"
+        },
+        {
+          "fr": "Ce n’est pas vrai, c’est sérieux ?",
+          "target": "ほんまに？それ、冗談やろ！"
+        }
+      ],
+      "gapWord": "めっちゃ",
+      "contextNote": "Dans le Kansai-ben (大阪弁), めっちゃ remplace とても (« très »), 〜で ou 〜や remplace です/だ en fin de phrase, et ほんまに remplace 本当に (« vraiment »).",
+      "reward": "Maneki-neko"
+    },
+    {
+      "id": 103,
+      "unlockAt": 62,
+      "title": "🍜 Hokkaido · Voyage en hiver au nord",
+      "description": "Vocabulaire du voyage, du climat neigeux et des spécialités",
+      "sentences": [
+        {
+          "fr": "Il neige beaucoup à Sapporo aujourd’hui.",
+          "target": "今日の札幌はたくさん雪が降っています。"
+        },
+        {
+          "fr": "Nous allons manger un bol de ramen chaud.",
+          "target": "温かいラーメンを食べに行きましょう。"
+        }
+      ],
+      "gapWord": "降っています",
+      "contextNote": "たくさん雪が降っています (takusan yuki ga futte imasu) = il neige abondamment ; 温かい (atatakai) qualifie un plat chaud (à distinguer de 暖かい pour la météo).",
+      "reward": "Origami"
+    }
+  ],
+  "grading": {
+    "synonyms": [
+      [
+        "私",
+        "わたし",
+        "僕",
+        "ぼく"
+      ],
+      [
+        "私たち",
+        "わたしたち"
+      ],
+      [
+        "学生",
+        "がくせい"
+      ],
+      [
+        "友達",
+        "ともだち"
+      ],
+      [
+        "昨日",
+        "きのう"
+      ],
+      [
+        "今日",
+        "きょう"
+      ],
+      [
+        "今朝",
+        "けさ"
+      ],
+      [
+        "会社",
+        "かいしゃ"
+      ],
+      [
+        "電話",
+        "でんわ"
+      ],
+      [
+        "映画",
+        "えいが"
+      ],
+      [
+        "時間",
+        "じかん"
+      ],
+      [
+        "必要",
+        "ひつよう"
+      ],
+      [
+        "予約",
+        "よやく"
+      ],
+      [
+        "本",
+        "ほん"
+      ],
+      [
+        "駅",
+        "えき"
+      ],
+      [
+        "音楽",
+        "おんがく"
+      ],
+      [
+        "部屋",
+        "へや"
+      ],
+      [
+        "鍵",
+        "かぎ"
+      ],
+      [
+        "コーヒー",
+        "珈琲"
+      ],
+      [
+        "りんご",
+        "林檎"
+      ],
+      [
+        "です",
+        "だ"
+      ],
+      [
+        "ではありません",
+        "じゃありません",
+        "ではない",
+        "じゃない"
+      ],
+      [
+        "いいえ",
+        "いえ"
+      ],
+      [
+        "はい",
+        "ええ"
+      ],
+      [
+        "とても",
+        "すごく"
+      ],
+      [
+        "おいしい",
+        "美味しい"
+      ],
+      [
+        "わかりました",
+        "分かりました",
+        "承知しました"
+      ]
+    ],
+    "extraSynonyms": [
+      [
+        "私は",
+        "わたしは",
+        "僕は",
+        "ぼくは"
+      ],
+      [
+        "お願いします",
+        "おねがいします"
+      ],
+      [
+        "ありがとうございます",
+        "おおきにありがとうございます"
+      ],
+      [
+        "かもしれません",
+        "可能性があります"
+      ],
+      [
+        "必要があります",
+        "なければなりません"
+      ]
+    ],
+    "nuances": [
+      [
+        "私|僕",
+        "私 (watashi) est neutre et poli ; 僕 (boku) est plutôt employé par les hommes dans un registre courant."
+      ],
+      [
+        "います|あります",
+        "います s’emploie pour les êtres vivants ; あります pour les objets et concepts inanimés."
+      ],
+      [
+        "です|だ",
+        "です est la copule polie ; だ est la forme neutre familière ou écrite."
+      ],
+      [
+        "ために|ように",
+        "ために exprime un but volontaire ; ように accompagne un potentiel ou un changement de sujet."
+      ]
+    ],
+    "readings": {
+      "私は学生です": "わたしはがくせいです",
+      "はじめましてケンですよろしくお願いします": "はじめましてけんですよろしくおねがいします",
+      "私たちは学生です": "わたしたちはがくせいです",
+      "です": "です",
+      "兄が二人います": "あにがふたりいます",
+      "私は一人っ子です": "わたしはひとりっこです",
+      "彼女には妹がいます": "かのじょにはいもうとがいます",
+      "います": "います",
+      "鍵はテーブルの上にあります": "かぎはてーぶるのうえにあります",
+      "やかんは流し台の横にあります": "やかんはながしだいのよこにあります",
+      "本は部屋の中にあります": "ほんはへやのなかにあります",
+      "あります": "あります",
+      "コーヒーが好きです": "こーひーがすきです",
+      "何か食べに行きませんか": "なにかたべにいきませんか",
+      "私たちは果物が好きです": "わたしたちはくだものがすきです",
+      "好きです": "すきです",
+      "この本はいくらですか": "このほんはいくらですか",
+      "タッチ決済は使えますか": "たっちけっさいはつかえますか",
+      "りんごを二つ買いたいです": "りんごをふたつかいたいです",
+      "いくらですか": "いくらですか",
+      "駅へ行きます": "えきへいきます",
+      "次の停留所で降りてください": "つぎのていりゅうじょでおりてください",
+      "私たちは美術館へ行きます": "わたしたちはびじゅつかんへいきます",
+      "行きます": "いきます",
+      "朝に働きます": "あさにはたらきます",
+      "六時半に起きます": "ろくじはんにおきます",
+      "彼女は夜に勉強します": "かのじょはよるにべんきょうします",
+      "働きます": "はたらきます",
+      "授業は九時に始まります": "じゅぎょうはくじにはじまります",
+      "七時四十五分です": "しちじよんじゅうごふんです",
+      "会議は正午に終わります": "かいぎはしょうごにおわります",
+      "始まります": "はじまります",
+      "会社で働いています": "かいしゃではたらいています",
+      "カスタマーサポートを担当しています": "かすたまーさぽーとをたんとうしています",
+      "チームで働いています": "ちーむではたらいています",
+      "働いています": "はたらいています",
+      "一日に二千円使います": "いちにちににせんえんつかいます",
+      "予算が厳しいです": "よさんがきびしいです",
+      "五千円貯金します": "ごせんえんちょきんします",
+      "使います": "つかいます",
+      "夜は読書するほうが好きです": "よるはどくしょするほうがすきです",
+      "生演奏の音楽が大好きです": "なまえんそうのおんがくがだいすきです",
+      "今朝から雨が降っています": "けさからあめがふっています",
+      "外は土砂降りです": "そとはどしゃぶりです",
+      "降っています": "ふっています",
+      "海辺を訪れる予定です": "うみべをおとずれるよていです",
+      "祝日で休みです": "しゅくじつでやすみです",
+      "予定です": "よていです",
+      "二人用のテーブルをお願いします": "ふたりようのてーぶるをおねがいします",
+      "お会計をお願いできますか": "おかいけいをおねがいできますか",
+      "お願いします": "おねがいします",
+      "ここで電車を乗り換える必要があります": "ここででんしゃをのりかえるひつようがあります",
+      "何番線から出発しますか": "なんばんせんからしゅっぱつしますか",
+      "乗り換える": "のりかえる",
+      "頭が痛いです": "あたまがいたいです",
+      "あまり体調が良くありません": "あまりたいちょうがよくありません",
+      "痛いです": "いたいです",
+      "このシャツのほうが安いです": "このしゃつのほうがやすいです",
+      "Mサイズはありますか": "えむさいずはありますか",
+      "安いです": "やすいです",
+      "一緒に来ませんか": "いっしょにきませんか",
+      "一緒に来ない": "いっしょにこない",
+      "来ませんか": "きませんか",
+      "昨日友達に会いました": "きのうともだちにあいました",
+      "昔の友達にばったり会いました": "むかしのともだちにばったりあいました",
+      "会いました": "あいました",
+      "アパートはとても明るかったです": "あぱーとはとてもあかるかったです",
+      "共益費は家賃に含まれていますか": "きょうえきひはやちんにふくまれていますか",
+      "明るかったです": "あかるかったです",
+      "六月に引っ越すつもりです": "ろくがつにひっこすつもりです",
+      "海外で暮らすことを考えています": "かいがいでくらすことをかんがえています",
+      "つもりです": "つもりです",
+      "どこに署名すればいいか教えていただけますか": "どこにしょめいすればいいかおしえていただけますか",
+      "予約を取りたいのですが": "よやくをとりたいのですが",
+      "教えていただけますか": "おしえていただけますか",
+      "以前はバスに乗っていました": "いぜんはばすにのっていました",
+      "外で何時間も遊んでいました": "そとでなんじかんもあそんでいました",
+      "乗っていました": "のっていました",
+      "この地域を訪れたことがありません": "このちいきをおとずれたことがありません",
+      "京都に行ったことがありますか": "きょうとにいったことがありますか",
+      "ありません": "ありません",
+      "霧のためフライトが欠航になりました": "きりのためふらいとがけっこうになりました",
+      "電車が運休になりました": "でんしゃがうんきゅうになりました",
+      "なりました": "なりました",
+      "事前に予約したほうがいいですよ": "じぜんによやくしたほうがいいですよ",
+      "早めに予約しておいたほうがいいかもしれません": "はやめによやくしておいたほうがいいかもしれません",
+      "したほうがいい": "したほうがいい",
+      "私たちは毎週連絡を取り合っています": "わたしたちはまいしゅうれんらくをとりあっています",
+      "私たちはとても仲が良いです": "わたしたちはとてもなかがいいです",
+      "取り合っています": "とりあっています",
+      "彼女は美術館が閉まっていると言いました": "かのじょはびじゅつかんがしまっているといいました",
+      "報告書は数字が誤っていたと主張しています": "ほうこくしょはすうじがあやまっていたとしゅちょうしています",
+      "言いました": "いいました",
+      "スキルを伸ばすために勉強しています": "すきるをのばすためにべんきょうしています",
+      "資格取得を目指しています": "しかくしゅとくをめざしています",
+      "ために": "ために",
+      "助けが必要なら電話してください": "たすけがひつようならでんわしてください",
+      "何か必要があれば声をかけてください": "なにかひつようがあればこえをかけてください",
+      "必要なら": "ひつようなら",
+      "実話に基づいた映画です": "じつわにもとづいたえいがです",
+      "ぜひ訪れる価値があります": "ぜひおとずれるかちがあります",
+      "基づいた": "もとづいた",
+      "全員が揃い次第始めましょう": "ぜんいんがそろいしだいはじめましょう",
+      "来週また状況を共有しましょう": "らいしゅうまたじょうきょうをきょうゆうしましょう",
+      "レベルを上げるために勉強しています": "れべるをあげるためにべんきょうしています",
+      "揃い次第": "そろいしだい",
+      "この業界で三年間働いていました": "このぎょうかいでさんねんかんはたらいていました",
+      "この分野で三年働いています": "このぶんやでさんねんはたらいています",
+      "働いていました": "はたらいていました",
+      "スケジュールを変更しなければなりませんでした": "すけじゅーるをへんこうしなければなりませんでした",
+      "納品の進捗管理を担当しています": "のうひんのしんちょくかんりをたんとうしています",
+      "なければなりませんでした": "なければなりませんでした",
+      "全員が進められるように計画が必要です": "ぜんいんがすすめられるようにけいかくがひつようです",
+      "処理時間の短縮を目指しています": "しょりじかんのたんしゅくをめざしています",
+      "ように": "ように",
+      "顧客は私たちが迅速に対応することを望んでいます": "こきゃくはわたしたちがじんそくにたいおうすることをのぞんでいます",
+      "顧客から折り返しの連絡を求められました": "こきゃくからおりかえしのれんらくをもとめられました",
+      "望んでいます": "のぞんでいます",
+      "期限が短くても私たちは成功できます": "きげんがみじかくてもわたしたちはせいこうできます",
+      "遅れが出なければ期限に間に合います": "おくれがでなければきげんにまにあいます",
+      "短くても": "みじかくても",
+      "もっと時間があればデータを確認するのに": "もっとじかんがあればでーたをかくにんするのに",
+      "知っていたらもっと早く行動していたでしょう": "しっていたらもっとはやくこうどうしていたでしょう",
+      "あれば": "あれば",
+      "売上高は十パーセント増加しました": "うりあげだかはじゅっぱーせんとぞうかしました",
+      "売上は予想を上回りました": "うりあげはよそうをうわまわりました",
+      "増加しました": "ぞうかしました",
+      "コストは売上より速く増えています": "こすとはうりあげよりはやくふえています",
+      "間接費が利益率を圧迫しています": "かんせつひがりえきりつをあっぱくしています",
+      "増えています": "ふえています",
+      "価格が上がると需要は下がります": "かかくがあがるとじゅようはさがります",
+      "需要が急激に回復しました": "じゅようがきゅうげきにかいふくしました",
+      "上がると": "あがると",
+      "インフレは購買力を低下させます": "いんふれはこうばいりょくをていかさせます",
+      "インフレが家計を圧迫しています": "いんふれがかけいをあっぱくしています",
+      "低下させます": "ていかさせます",
+      "万が一の出費に備えてお金を積み立てています": "まんがいちのしゅっぴにそなえておかねをつみたてています",
+      "予備資金を準備しておく価値があります": "よびしきんをじゅんびしておくかちがあります",
+      "積み立てています": "つみたてています",
+      "借入のコストは金利によって決まります": "かりいれのこすとはきんりによってきまります",
+      "毎月の返済額だけでなく実質年率も確認してください": "まいつきのへんさいがくだけでなくじっしつねんりつもかくにんしてください",
+      "決まります": "きまります",
+      "売上の増加は利益を保証するものではありません": "うりあげのぞうかはりえきをほしょうするものではありません",
+      "その事業はまだ損益分岐点に達していません": "そのじぎょうはまだそんえきぶんきてんにたっしていません",
+      "保証する": "ほしょうする",
+      "資産は負債と自己資本によって賄われています": "しさんはふさいとじこしほんによってまかなわれています",
+      "流動負債が流動資産を上回っています": "りゅうどうふさいがりゅうどうしさんをうわまわっています",
+      "賄われています": "まかなわれています",
+      "黒字企業でも資金不足に陥ることがあります": "くろじきぎょうでもしきんぶそくにおちいることがあります",
+      "支払いの遅延が資金繰りを圧迫しています": "しはらいのちえんがしきんぐりをあっぱくしています",
+      "陥ることがあります": "おちいることがあります",
+      "利回りが低下すれば損失のリスクが高まります": "りまわりがていかすればそんしつのりすくがたかまります",
+      "過去の実績は将来の成果を保証しません": "かこのじっせきはしょうらいのせいかをほしょうしません",
+      "低下すれば": "ていかすれば",
+      "当社の提案は品質の高さで際立っています": "とうしゃのていあんはひんしつのたかさできわだっています",
+      "当社の強みはアフターサポートにあります": "とうしゃのつよみはあふたーさぽーとにあります",
+      "際立っています": "きわだっています",
+      "納期が保証されるならこの価格を受け入れます": "のうきがほしょうされるならこのかかくをうけいれます",
+      "価格面で歩み寄ることができるかもしれません": "かかくめんであゆみよることができるかもしれません",
+      "保証されるなら": "ほしょうされるなら",
+      "各当事者は合意された条項を遵守しなければなりません": "かくとうじしゃはごういされたじょうこうをじゅんしゅしなければなりません",
+      "契約には違反時の違約金が定められています": "けいやくにはいはんじのいやくきんがさだめられています",
+      "遵守しなければなりません": "じゅんしゅしなければなりません",
+      "意見の対立にもかかわらず双方は妥協点を見出しました": "いけんのたいりつにもかかわらずそうほうはだきょうてんをみいだしました",
+      "双方は裁判外の和解を選択しました": "そうほうはさいばんがいのわかいをせんたくしました",
+      "見出しました": "みいだしました",
+      "最も有益な案件を優先すべきです": "もっともゆうえきなあんけんをゆうせんすべきです",
+      "メリットとデメリットを比較検討する必要があります": "めりっととでめりっとをひかくけんとうするひつようがあります",
+      "優先すべきです": "ゆうせんすべきです",
+      "自動化によって反復作業を減らすことができます": "じどうかによってはんぷくさぎょうをへらすことができます",
+      "この変更により業務フローが効率化されました": "このへんこうによりぎょうむふろーがこうりつかされました",
+      "減らすことができます": "へらすことができます",
+      "相関関係は因果関係を証明しません": "そうかんかんけいはいんがかんけいをしょうめいしません",
+      "この結果は因果関係を立証するには不十分です": "このけっかはいんがかんけいをりっしょうするにはふじゅうぶんです",
+      "証明しません": "しょうめいしません",
+      "言い換えれば前提を見直す必要があります": "いいかえればぜんていをみなおすひつようがあります",
+      "別の言い方をすればスコープを再考すべきです": "べつのいいかたをすればすこーぷをさいこうすべきです",
+      "言い換えれば": "いいかえれば",
+      "リスクが管理されない限り計画は延期されます": "りすくがかんりされないかぎりけいかくはえんきされます",
+      "リスクが顕在化した場合は緊急対策を発動します": "りすくがけんざいかしたばあいはきんきゅうたいさくをはつどうします",
+      "管理されない限り": "かんりされないかぎり",
+      "需要の回復にもかかわらず成長が鈍化する可能性があります": "じゅようのかいふくにもかかわらずせいちょうがどんかするかのうせいがあります",
+      "景気回復の勢いが弱まってきました": "けいきかいふくのいきおいがよわまってきました",
+      "可能性があります": "かのうせいがあります",
+      "中央銀行はインフレを抑えるために金利を引き上げます": "ちゅうおうぎんこうはいんふれをおさえるためにきんりをひきあげます",
+      "政策金利の引き上げは需要を冷やすことがあります": "せいさくきんりのひきあげはじゅようをひやすことがあります",
+      "引き上げます": "ひきあげます",
+      "輸出が増えているものの赤字は続いています": "ゆしゅつがふえているもののあかじはつづいています",
+      "貿易収支だけでは全体像の半分しか見えません": "ぼうえきしゅうしだけではぜんたいぞうのはんぶんしかみえません",
+      "増えているものの": "ふえているものの",
+      "通貨安は輸出をより割安にする場合があります": "つうかやすはゆしゅつをよりわりやすにするばあいがあります",
+      "円安は輸入コストを押し上げます": "えんやすはゆにゅうこすとをおしあげます",
+      "場合があります": "ばあいがあります",
+      "課税所得と会計上の利益を区別する必要があります": "かぜいしょとくとかいけいじょうのりえきをくべつするひつようがあります",
+      "すべての会計上の費用が税務上損金算入できるわけではありません": "すべてのかいけいじょうのひようがぜいむじょうそんきんさんにゅうできるわけではありません",
+      "区別する": "くべつする",
+      "取締役会は意思決定の透明性を確保します": "とりしまりやくかいはいしけっていのとうめいせいをかくほします",
+      "取締役会は経営の監督を担っています": "とりしまりやくかいはけいえいのかんとくをになっています",
+      "確保します": "かくほします",
+      "収益性だけであらゆる慣行を正当化することはできません": "しゅうえきせいだけであらゆるかんこうをせいとうかすることはできません",
+      "利益は倫理基準を軽視する言い訳にはなりません": "りえきはりんりきじゅんをけいしするいいわけにはなりません",
+      "正当化する": "せいとうかする",
+      "成長と環境保護を両立させることが重要です": "せいちょうとかんきょうほごをりょうりつさせることがじゅうようです",
+      "環境への外部性を考慮に入れなければなりません": "かんきょうへのがいぶせいをこうりょにいれなければなりません",
+      "両立させる": "りょうりつさせる",
+      "結果は慎重に解釈されるべきです": "けっかはしんちょうにかいしゃくされるべきです",
+      "この知見を安易に一般化することはできません": "このちけんをあんいにいっぱんかすることはできません",
+      "解釈されるべきです": "かいしゃくされるべきです",
+      "その資金調達がなければ計画は実を結ばなかったでしょう": "そのしきんちょうたつがなければけいかくはみをむすばなかったでしょう",
+      "初期資金がなければその事業は失敗していたはずです": "しょきしきんがなければそのじぎょうはしっぱいしていたはずです",
+      "なかったでしょう": "なかったでしょう",
+      "全員が懸念を表明できることが不可欠です": "ぜんいんがけねんをひょうめいできることがふかけつです",
+      "異なる意見にも公平に耳を傾けるべきです": "ことなるいけんにもこうへいにみみをかたむけるべきです",
+      "不可欠です": "ふかけつです",
+      "彼女は事前にチームへ相談すべきだったと説明しました": "かのじょはじぜんにちーむへそうだんすべきだったとせつめいしました",
+      "相互の譲歩によって膠着状態が打開されました": "そうごのじょうほによってこうちゃくじょうたいがだかいされました",
+      "相談すべきだった": "そうだんすべきだった",
+      "施策が期待通りの効果を生むかどうかが問われます": "しさくがきたいどおりのこうかをうむかどうかがとわれます",
+      "その政策が実を結ぶかどうかはまだ分かりません": "そのせいさくがみをむすぶかどうかはまだわかりません",
+      "問われます": "とわれます",
+      "高齢化は公的財政を圧迫する恐れがあります": "こうれいかはこうてきざいせいをあっぱくするおそれがあります",
+      "少子高齢化は年金制度に重い負担をかけています": "しょうしこうれいかはねんきんせいどにおもいふたんをかけています",
+      "恐れがあります": "おそれがあります",
+      "持続的な成長だけでは格差を縮小するのに十分ではありません": "じぞくてきなせいちょうだけではかくさをしゅくしょうするのにじゅうぶんではありません",
+      "成長が必ずしもより公平な結果につながるとは限りません": "せいちょうがかならずしもよりこうへいなけっかにつながるとはかぎりません",
+      "十分ではありません": "じゅうぶんではありません",
+      "認可を条件としてこの計画は開始できます": "にんかをじょうけんとしてこのけいかくはかいしできます",
+      "実施は規制当局の承認にかかっています": "じっしはきせいとうきょくのしょうにんにかかっています",
+      "条件として": "じょうけんとして",
+      "不利なシナリオを排除するのは賢明ではありません": "ふりなしなりおをはいじょするのはけんめいではありません",
+      "見通しの悪化を否定することはできません": "みとおしのあっかをひていすることはできません",
+      "排除する": "はいじょする",
+      "数字を超えて構造的な要因を検証する必要があります": "すうじをこえてこうぞうてきなよういんをけんしょうするひつようがあります",
+      "根拠を踏まえるとその仮説は見直すに値します": "こんきょをふまえるとそのかせつはみなおすにあたいします",
+      "検証する": "けんしょうする",
+      "まずこのアプローチの限界を指摘します": "まずこのあぷろーちのげんかいをしてきします",
+      "研究の制約を明確に示しておく必要があります": "けんきゅうのせいやくをめいかくにしめしておくひつようがあります",
+      "指摘します": "してきします",
+      "その主張は疑問の余地がある前提に基づいています": "そのしゅちょうはぎもんのよちがあるぜんていにもとづいています",
+      "たとえその前提を認めても結論は導き出されません": "たとえそのぜんていをみとめてもけつろんはみちびきだされません",
+      "基づいています": "もとづいています",
+      "該当資料をお送りいただけますと幸いです": "がいとうしりょうをおおくりいただけますとさいわいです",
+      "関係書類をご送付賜りますようお願い申し上げます": "かんけいしょるいをごそうふたまわりますようおねがいもうしあげます",
+      "幸いです": "さいわいです",
+      "利点がリスクを上回るかどうかを見極めることが重要です": "りてんがりすくをうわまわるかどうかをみきわめることがじゅうようです",
+      "焦点は利点がリスクを上回るかどうかにあります": "しょうてんはりてんがりすくをうわまわるかどうかにあります",
+      "見極める": "みきわめる",
+      "いかなる状況であっても私たちの分析は厳密でなければなりません": "いかなるじょうきょうであってもわたしたちのぶんせきはげんみつでなければなりません",
+      "証拠がどれほど説得力を持っていても不確実性は残ります": "しょうこがどれほどせっとくりょくをもっていてもふかくじつせいはのこります",
+      "厳密でなければなりません": "げんみつでなければなりません",
+      "京都へお越しやすどうぞお入りください": "きょうとへおこしやすどうぞおはいりください",
+      "本日はご来店いただきおおきにありがとうございます": "ほんじつはごらいてんいただきおおきにありがとうございます",
+      "お越しやす": "おこしやす",
+      "このたこ焼きめっちゃおいしいで": "このたこやきめっちゃおいしいで",
+      "ほんまにそれ冗談やろ": "ほんまにそれじょうだんやろ",
+      "めっちゃ": "めっちゃ",
+      "今日の札幌はたくさん雪が降っています": "きょうのさっぽろはたくさんゆきがふっています",
+      "温かいラーメンを食べに行きましょう": "あたたかいらーめんをたべにいきましょう"
+    }
+  },
+  "rewards": {
+    "local": [
+      "Daruma",
+      "Origami",
+      "Kimono",
+      "Maneki-neko",
+      "Pinceau de calligraphie",
+      "Pierre à encre",
+      "Papier de calligraphie",
+      "Éventail"
+    ],
+    "secrets": [
+      "Animation de calligraphie",
+      "Maneki-neko",
+      "Origami"
+    ]
+  }
+}

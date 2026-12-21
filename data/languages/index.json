@@ -1,0 +1,74 @@
+[
+  {
+    "code": "pt",
+    "name": "Portugais",
+    "fullName": "Portugais brésilien",
+    "flag": "🇧🇷",
+    "country": "Brésil",
+    "city": "Brésil",
+    "locale": "pt-BR",
+    "themeColor": "#16734b",
+    "enabled": true,
+    "script": "latin"
+  },
+  {
+    "code": "es",
+    "name": "Espagnol",
+    "fullName": "Espagnol",
+    "flag": "🇪🇸",
+    "country": "Espagne",
+    "city": "Madrid",
+    "locale": "es-ES",
+    "themeColor": "#c64532",
+    "enabled": true,
+    "script": "latin"
+  },
+  {
+    "code": "en",
+    "name": "Anglais",
+    "fullName": "Anglais",
+    "flag": "🇬🇧",
+    "country": "Royaume-Uni",
+    "city": "Londres",
+    "locale": "en-GB",
+    "themeColor": "#3156a3",
+    "enabled": true,
+    "script": "latin"
+  },
+  {
+    "code": "fr",
+    "name": "Français",
+    "fullName": "Français",
+    "flag": "🇫🇷",
+    "country": "France",
+    "city": "Paris",
+    "locale": "fr-FR",
+    "themeColor": "#25478c",
+    "enabled": false,
+    "script": "latin"
+  },
+  {
+    "code": "it",
+    "name": "Italien",
+    "fullName": "Italien",
+    "flag": "🇮🇹",
+    "country": "Italie",
+    "city": "Rome",
+    "locale": "it-IT",
+    "themeColor": "#39855c",
+    "enabled": false,
+    "script": "latin"
+  },
+  {
+    "code": "ja",
+    "name": "Japonais",
+    "fullName": "Japonais",
+    "flag": "🇯🇵",
+    "country": "Japon",
+    "city": "Tokyo",
+    "locale": "ja-JP",
+    "themeColor": "#bc3656",
+    "enabled": true,
+    "script": "cjk"
+  }
+]

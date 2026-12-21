@@ -1,0 +1,244 @@
+{
+  "french60": {
+    "names": [
+      "Leçons",
+      "Vocabulaire",
+      "Exercices",
+      "Laboratoire de conjugaison",
+      "Compréhension orale",
+      "Expression orale",
+      "Examen",
+      "Résultats"
+    ],
+    "back": "Retour aux modules",
+    "summary": "Sommaire",
+    "listen": "Écouter",
+    "slow": "Lentement",
+    "done": "Terminer cette section",
+    "verify": "Vérifier",
+    "prep": "Préparation",
+    "help": "Explications et traduction en français",
+    "read": "Lis la phrase et repère la construction grammaticale.",
+    "gap": "Complète la phrase avec la forme adaptée.",
+    "write": "Reformule sans changer le sens, puis écris un exemple personnel.",
+    "oral": "Explique la situation avec tes propres mots et justifie ton choix.",
+    "dict": "Écoute et écris exactement ce que tu entends.",
+    "model": "Exemple en contexte",
+    "review": "Vérifie le sens, les accords et le registre.",
+    "advanced": "Présente une position, une objection et une conclusion argumentée.",
+    "correct": "Correct",
+    "retry": "Consulte la réponse de référence",
+    "module": "Module"
+  },
+  "frenchExam60": {
+    "steps": [
+      "Vocabulaire",
+      "Grammaire",
+      "Lecture",
+      "Expression écrite",
+      "Écoute",
+      "Expression orale"
+    ],
+    "step": "Étape",
+    "next": "Continuer",
+    "prev": "Précédent",
+    "finish": "Corriger",
+    "missing": "Réponds à toutes les questions et confirme les notes de 0 à 15.",
+    "write": "Rédige un texte sur la situation : position, justification, objection et conclusion.",
+    "speak": "Expose ta position, présente un contre-argument et conclus.",
+    "note": "Note confirmée /15",
+    "read": "Lis et complète la phrase sans consulter la traduction.",
+    "lex": "Complète l’expression en contexte.",
+    "result": "Résultat",
+    "manual": "Évaluation manuelle",
+    "ref": "Réponse de référence",
+    "pending": "Examen non réalisé",
+    "pass": "Validé",
+    "fail": "À revoir"
+  },
+  "guide60": [
+    [
+      "A1 · Premiers pas",
+      "Présentations, vocabulaire courant et premières constructions.",
+      "Consignes et explications en français."
+    ],
+    [
+      "A2 · Autonomie élémentaire",
+      "Situations quotidiennes, récits simples et nouvelles formes verbales.",
+      "Certaines consignes passent dans la langue étudiée."
+    ],
+    [
+      "B1 · Intermédiaire",
+      "Raconter, expliquer, justifier et reformuler.",
+      "Consignes et titres davantage dans la langue étudiée, avec accompagnement français."
+    ],
+    [
+      "B2 · Intermédiaire avancé",
+      "Argumentation, situations professionnelles et nuances de registre.",
+      "Activités et examens en immersion ; aide française accessible pendant les leçons."
+    ],
+    [
+      "C1 · Avancé",
+      "Argumentation nuancée, synthèse et registre professionnel.",
+      "Immersion renforcée ; certaines explications restent disponibles en français."
+    ]
+  ],
+  "starterCosmetics": [
+    "T-shirt",
+    "Pantalon",
+    "Baskets"
+  ],
+  "starterAnimations": [
+    "Repos",
+    "Marche",
+    "Course"
+  ],
+  "commonSchedule": [
+    "Casquette",
+    "Bellingham",
+    "Sweat",
+    "Salutation",
+    "Lunettes",
+    "Saut joie",
+    "Veste",
+    "Mbappé",
+    "Sac à dos",
+    "Ronaldo",
+    "Montre",
+    "Neymar",
+    "Short",
+    "Ronaldinho",
+    "Chapeau",
+    "Écharpe",
+    "Tenue de sport",
+    "Tenue de soirée"
+  ],
+  "descriptions": {
+    "Cristo Redentor": "Statue emblématique de Rio de Janeiro, au sommet du Corcovado, inaugurée en 1931.",
+    "Favelas de Rio": "Quartiers populaires de Rio, aux histoires et cultures diverses, souvent construits sur les collines.",
+    "Pain de Sucre": "Le Pão de Açúcar domine la baie de Guanabara à Rio. Un téléphérique permet de rejoindre son sommet.",
+    "MASP · São Paulo": "Musée d’art de São Paulo, célèbre pour son bâtiment suspendu conçu par Lina Bo Bardi.",
+    "Église d’Ouro Preto": "Ouro Preto est connue pour ses églises baroques et son patrimoine colonial du Minas Gerais.",
+    "Stade du Maracanã": "Stade mythique de Rio, associé à l’histoire du football brésilien.",
+    "Pelourinho": "Quartier historique de Salvador, célèbre pour ses façades colorées et sa culture afro-brésilienne.",
+    "Phare de Barra": "Phare historique de Salvador, situé à l’entrée de la baie de Tous les Saints.",
+    "Olinda": "Ville historique du Pernambuco, connue pour ses maisons colorées et son carnaval.",
+    "Lençóis Maranhenses": "Parc national du Maranhão, célèbre pour ses dunes blanches et lagunes saisonnières.",
+    "Marché de Recife": "Lieu de commerce et de découverte de produits et spécialités du Pernambuco.",
+    "Cerrado": "Savane tropicale brésilienne à la biodiversité remarquable.",
+    "Cathédrale de Brasília": "Cathédrale moderniste conçue par Oscar Niemeyer, reconnaissable à ses colonnes courbes.",
+    "Palácio da Alvorada": "Résidence officielle du président du Brésil à Brasília.",
+    "Chapada dos Veadeiros": "Parc du Goiás connu pour ses cascades, plateaux et paysages du Cerrado.",
+    "Pantanal": "Vaste zone humide abritant notamment jaguars, caïmans et capybaras.",
+    "Fleuve Amazone": "Grand fleuve sud-américain traversant la forêt amazonienne.",
+    "Théâtre Amazonas": "Opéra historique de Manaus, inauguré en 1896.",
+    "Marché de Manaus": "Marché où découvrir poissons, fruits et produits amazoniens.",
+    "Maisons sur pilotis": "Habitations surélevées adaptées aux variations du niveau des eaux.",
+    "Forêt de Jaú": "Parc national protégeant une vaste forêt amazonienne.",
+    "Gramado": "Ville du Rio Grande do Sul connue pour son architecture et ses traditions touristiques.",
+    "Jardin botanique de Curitiba": "Jardin célèbre pour sa serre de verre et ses parterres géométriques.",
+    "Pont Hercílio Luz": "Pont suspendu emblématique de Florianópolis.",
+    "Chutes d’Iguaçu": "Ensemble spectaculaire de cascades à la frontière du Brésil et de l’Argentine.",
+    "Cathédrale de Canela": "Église de pierre de style néogothique à Canela.",
+    "Capybara": "Le capivara est le plus grand rongeur vivant, fréquent près des zones humides.",
+    "Toucan": "Oiseau tropical reconnaissable à son grand bec coloré.",
+    "Jaguar": "L’onça-pintada est un grand félin des forêts et zones humides américaines.",
+    "Pandeiro": "Tambourin brésilien utilisé notamment dans la samba et le choro.",
+    "Berimbau": "Arc musical emblématique de la capoeira.",
+    "Copacabana": "Plage emblématique de Rio, connue pour sa promenade aux motifs ondulés.",
+    "Daruma": "Figurine traditionnelle japonaise en papier mâché, symbole de persévérance et de réalisation des vœux.",
+    "Maneki-neko": "Chat porte-bonheur japonais levant la patte pour attirer la chance et la prospérité.",
+    "Origami": "Art japonais du pliage de papier, dont la grue (tsuru) symbolise la paix et la longévité.",
+    "Kimono": "Vêtement traditionnel japonais porté lors des cérémonies, festivals et occasions particulières.",
+    "Éventail": "Éventail pliant traditionnel (sensu), utilisé au théâtre, dans les arts et au quotidien en été.",
+    "Pinceau de calligraphie": "Fude : pinceau en bambou utilisé pour la calligraphie japonaise (shodō).",
+    "Pierre à encre": "Suzuri : pierre taillée servant à broyer le bâton d’encre avec de l’eau.",
+    "Papier de calligraphie": "Washi : papier artisanal japonais aux fibres longues utilisé en calligraphie.",
+    "Animation de calligraphie": "Geste maîtrisé du shodō, entre concentration et fluidité du trait."
+  },
+  "frenchSynonyms": [
+    [
+      "habite à",
+      "vis à",
+      "réside à"
+    ],
+    [
+      "maintenant",
+      "à présent"
+    ],
+    [
+      "prendre le bus",
+      "prendre l autobus"
+    ]
+  ],
+  "frenchExtra": [
+    [
+      "je voudrais",
+      "j aimerais",
+      "je souhaiterais"
+    ],
+    [
+      "nous voudrions",
+      "nous aimerions",
+      "nous souhaiterions"
+    ],
+    [
+      "mettre de côté",
+      "épargner"
+    ],
+    [
+      "par conséquent",
+      "en conséquence"
+    ],
+    [
+      "en revanche",
+      "par contre"
+    ],
+    [
+      "en d autres termes",
+      "autrement dit"
+    ],
+    [
+      "il est nécessaire de",
+      "il faut"
+    ],
+    [
+      "au sujet de",
+      "à propos de"
+    ],
+    [
+      "en ce moment",
+      "actuellement"
+    ],
+    [
+      "tous les jours",
+      "chaque jour"
+    ],
+    [
+      "prendre une décision",
+      "décider"
+    ],
+    [
+      "trouver un compromis",
+      "parvenir à un compromis"
+    ],
+    [
+      "en dépit de",
+      "malgré"
+    ]
+  ],
+  "frenchNuances": [
+    [
+      "habite|vis|réside",
+      "Habiter et vivre sont courants pour le domicile ; résider est plus formel."
+    ],
+    [
+      "travail|boulot",
+      "Boulot est familier ; travail est neutre."
+    ],
+    [
+      "maintenant|présent",
+      "À présent est légèrement plus soutenu que maintenant."
+    ]
+  ]
+}

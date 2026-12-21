@@ -1,0 +1,3111 @@
+{
+  "code": "pt",
+  "name": "Portugais",
+  "fullName": "Portugais brésilien",
+  "flag": "🇧🇷",
+  "country": "Brésil",
+  "city": "Brésil",
+  "locale": "pt-BR",
+  "themeColor": "#16734b",
+  "enabled": true,
+  "script": "latin",
+  "grammarMode": "conjugation",
+  "pronouns": [
+    "Eu",
+    "Você / ele / ela",
+    "Nós",
+    "Vocês / eles / elas"
+  ],
+  "pronounLabels": [
+    "Je",
+    "Tu (você) / il / elle",
+    "Nous",
+    "Vous / ils / elles"
+  ],
+  "levels": [
+    {
+      "code": "A1",
+      "name": "Premiers pas",
+      "count": 10
+    },
+    {
+      "code": "A2",
+      "name": "Autonomie élémentaire",
+      "count": 12
+    },
+    {
+      "code": "B1",
+      "name": "Intermédiaire",
+      "count": 14
+    },
+    {
+      "code": "B2",
+      "name": "Intermédiaire avancé",
+      "count": 18
+    },
+    {
+      "code": "C1",
+      "name": "Avancé",
+      "count": 18
+    }
+  ],
+  "immersion": {
+    "names": [
+      "Lições",
+      "Vocabulário",
+      "Exercícios",
+      "Laboratório de conjugação",
+      "Compreensão oral",
+      "Expressão oral",
+      "Exame",
+      "Resultados"
+    ],
+    "back": "Voltar aos módulos",
+    "summary": "Sumário",
+    "listen": "Ouvir",
+    "slow": "Mais devagar",
+    "done": "Concluir esta seção",
+    "verify": "Verificar",
+    "voice": "Voz automática",
+    "prep": "Preparação",
+    "help": "Explicações e tradução em francês",
+    "read": "Leia a frase e identifique a construção gramatical.",
+    "gap": "Complete a frase com a forma adequada.",
+    "write": "Reformule a frase sem alterar o sentido. Depois, escreva um exemplo da sua vida.",
+    "oral": "Explique a situação com suas próprias palavras. Dê um exemplo e justifique sua escolha.",
+    "dict": "Ouça e escreva exatamente o que você ouviu.",
+    "model": "Exemplo em contexto",
+    "review": "Compare sua resposta com o exemplo. Confira o sentido, a concordância e o registro.",
+    "advanced": "Apresente uma posição, uma objeção e uma conclusão fundamentada.",
+    "correct": "Correto",
+    "retry": "Confira a resposta de referência",
+    "module": "Módulo",
+    "secret": "Percurso secreto",
+    "fr": "Atividades de tradução e exame em francês"
+  },
+  "exam": {
+    "steps": [
+      "Vocabulário",
+      "Gramática",
+      "Leitura",
+      "Escrita",
+      "Escuta",
+      "Fala"
+    ],
+    "step": "Etapa",
+    "next": "Continuar",
+    "prev": "Anterior",
+    "finish": "Corrigir",
+    "missing": "Responda a todas as perguntas e confirme as notas de 0 a 15.",
+    "write": "Escreva um texto sobre a situação: apresente uma posição, uma justificativa, uma objeção e uma conclusão.",
+    "speak": "Explique sua posição, apresente um contra-argumento e conclua.",
+    "note": "Nota confirmada /15",
+    "read": "Leia e complete a frase sem consultar a tradução.",
+    "lex": "Complete a expressão no contexto.",
+    "result": "Resultado",
+    "manual": "Avaliação manual",
+    "ref": "Resposta de referência",
+    "pending": "Ainda não realizado",
+    "pass": "Aprovado",
+    "fail": "Revisar"
+  },
+  "diagnostic": [
+    [
+      "Comment dire « bonjour » le matin ?",
+      [
+        "Bom dia",
+        "Boa noite",
+        "Obrigado"
+      ],
+      0
+    ],
+    [
+      "Complète : Eu ___ francês.",
+      [
+        "sou",
+        "estou",
+        "tem"
+      ],
+      0
+    ],
+    [
+      "Traduis : Eu moro em Paris.",
+      [
+        "Je travaille à Paris",
+        "J’habite à Paris",
+        "Je vais à Paris"
+      ],
+      1
+    ],
+    [
+      "Complète : Nós ___ português.",
+      [
+        "fala",
+        "falam",
+        "falamos"
+      ],
+      2
+    ],
+    [
+      "Hier, j’ai travaillé.",
+      [
+        "Ontem trabalhei",
+        "Amanhã trabalho",
+        "Hoje trabalharei"
+      ],
+      0
+    ],
+    [
+      "Si j’avais le temps, je voyagerais.",
+      [
+        "Se eu tenho tempo, viajo",
+        "Se eu tivesse tempo, viajaria",
+        "Se eu terei tempo, viajarei"
+      ],
+      1
+    ],
+    [
+      "Il faut que tu viennes.",
+      [
+        "É preciso que você venha",
+        "É preciso que você vem",
+        "É preciso que você vir"
+      ],
+      0
+    ],
+    [
+      "Bien que le projet soit complexe, nous avancerons.",
+      [
+        "Embora o projeto seja complexo, avançaremos",
+        "Porque o projeto é complexo, paramos",
+        "Se o projeto foi complexo, avançamos"
+      ],
+      0
+    ],
+    [
+      "Choisis la formulation professionnelle : malgré la baisse du chiffre d’affaires, la marge a progressé.",
+      [
+        "Apesar da queda da receita, a margem aumentou",
+        "A receita caiu porque a margem caiu",
+        "A margem é igual à receita"
+      ],
+      0
+    ],
+    [
+      "Choisis la phrase exprimant une hypothèse passée non réalisée.",
+      [
+        "Se tivéssemos previsto o risco, teríamos agido antes",
+        "Se prevemos o risco, agimos agora",
+        "Quando previrmos o risco, agiremos"
+      ],
+      0
+    ]
+  ],
+  "modules": [
+    {
+      "id": 1,
+      "level": "A1",
+      "title": "Se présenter",
+      "focus": "Identité et présentation",
+      "sentences": [
+        {
+          "fr": "Je suis étudiant.",
+          "target": "Eu sou estudante."
+        },
+        {
+          "fr": "Enchantée, je suis Júlia.",
+          "target": "Prazer, sou a Júlia."
+        },
+        {
+          "fr": "Nous sommes étudiants.",
+          "target": "Nós somos estudantes."
+        }
+      ],
+      "nativeContext": "Prazer, sou a Júlia.",
+      "gapWord": "sou",
+      "grammarNote": "Ser — être : identité, origine, profession ou caractéristique. Sou brasileiro = je suis brésilien.\nEstar — être : état ou localisation. Estou em casa = je suis chez moi. La distinction ne se réduit pas à permanent/temporaire.",
+      "contextNote": "Prazer : formule de rencontre ; sou vient de ser, pour l’identité.",
+      "pedagogy": {
+        "usage": "Identité, profession et origine : le verbe ne décrit pas nécessairement une qualité permanente.",
+        "forms": [
+          [
+            "ser — être · présent",
+            [
+              "sou",
+              "é",
+              "somos",
+              "são"
+            ]
+          ],
+          [
+            "estar — être (état, lieu) · présent",
+            [
+              "estou",
+              "está",
+              "estamos",
+              "estão"
+            ]
+          ]
+        ],
+        "note": "Ser — être : identité, origine, profession ou caractéristique. Sou brasileiro = je suis brésilien.\nEstar — être : état ou localisation. Estou em casa = je suis chez moi. La distinction ne se réduit pas à permanent/temporaire."
+      }
+    },
+    {
+      "id": 2,
+      "level": "A1",
+      "title": "La famille",
+      "focus": "Possession",
+      "sentences": [
+        {
+          "fr": "J’ai deux frères.",
+          "target": "Tenho dois irmãos."
+        },
+        {
+          "fr": "Chez nous, nous sommes quatre.",
+          "target": "Lá em casa somos quatro."
+        },
+        {
+          "fr": "Elle a une sœur.",
+          "target": "Ela tem uma irmã."
+        }
+      ],
+      "nativeContext": "Lá em casa somos quatro.",
+      "gapWord": "Tenho",
+      "grammarNote": "Ter — avoir : exprime une possession, un âge ou une sensation. Tenho fome = j’ai faim.\nHaver — exister : há um banco = il y a une banque. Au Brésil, tem um banco est courant à l’oral. Haver peut aussi servir d’auxiliaire, mais ter est plus courant dans les temps composés.",
+      "contextNote": "Lá em casa : chez nous ; somos quatre personnes, avec ser.",
+      "pedagogy": {
+        "usage": "Possession, âge et sensations : distinguer le verbe lexical de l’auxiliaire qui accompagne un participe passé.",
+        "forms": [
+          [
+            "ter — avoir · présent",
+            [
+              "tenho",
+              "tem",
+              "temos",
+              "têm"
+            ]
+          ]
+        ],
+        "note": "Ter — avoir : exprime une possession, un âge ou une sensation. Tenho fome = j’ai faim. Ter sert aussi d’auxiliaire dans les temps composés : tenho trabalhado = je travaille régulièrement ces derniers temps.\nHaver — exister : há um banco = il y a une banque. Au Brésil, tem um banco est courant à l’oral. Haver peut également être auxiliaire dans un registre plus soutenu."
+      }
+    },
+    {
+      "id": 3,
+      "level": "A1",
+      "title": "La maison",
+      "focus": "Localisation",
+      "sentences": [
+        {
+          "fr": "La clé est sur la table.",
+          "target": "A chave está na mesa."
+        },
+        {
+          "fr": "Où est la télécommande ?",
+          "target": "Cadê o controle remoto?"
+        },
+        {
+          "fr": "Les livres sont dans la chambre.",
+          "target": "Os livros estão no quarto."
+        }
+      ],
+      "nativeContext": "Cadê o controle remoto?",
+      "gapWord": "está",
+      "grammarNote": "estar : lieu d’une personne ou d’un objet ; ser : lieu d’un événement.",
+      "contextNote": "Cadê : où est/sont, familier brésilien ; controle remoto : télécommande.",
+      "pedagogy": {
+        "usage": "Localisation : identifier ce qui est situé et le lieu ; une préposition introduit généralement ce lieu.",
+        "forms": [
+          [
+            "ser — être · présent",
+            [
+              "sou",
+              "é",
+              "somos",
+              "são"
+            ]
+          ],
+          [
+            "estar — être (état, lieu) · présent",
+            [
+              "estou",
+              "está",
+              "estamos",
+              "estão"
+            ]
+          ]
+        ],
+        "note": "estar : lieu d’une personne ou d’un objet ; ser : lieu d’un événement."
+      }
+    },
+    {
+      "id": 4,
+      "level": "A1",
+      "title": "Les repas",
+      "focus": "Expression des goûts",
+      "sentences": [
+        {
+          "fr": "J’aime le café.",
+          "target": "Gosto de café."
+        },
+        {
+          "fr": "On va déjeuner à l’extérieur ?",
+          "target": "A gente vai almoçar fora?"
+        },
+        {
+          "fr": "Nous aimons les fruits.",
+          "target": "Gostamos de frutas."
+        }
+      ],
+      "nativeContext": "A gente vai almoçar fora?",
+      "gapWord": "Gosto",
+      "grammarNote": "Gostar de — aimer, apprécier : suivi de de devant un nom ou un infinitif. Gosto de café = j’aime le café.\nAmar — aimer profondément, adorer : suivi directement du complément. Amo música = j’adore la musique.",
+      "contextNote": "A gente : nous à l’oral, suivi du singulier vai ; almoçar fora : déjeuner à l’extérieur de chez soi (pas nécessairement en plein air).",
+      "pedagogy": {
+        "usage": "Goûts : distinguer une préférence ordinaire d’un enthousiasme marqué.",
+        "forms": [
+          [
+            "gostar — aimer, apprécier · présent",
+            [
+              "gosto",
+              "gosta",
+              "gostamos",
+              "gostam"
+            ]
+          ],
+          [
+            "amar — aimer profondément · présent",
+            [
+              "amo",
+              "ama",
+              "amamos",
+              "amam"
+            ]
+          ]
+        ],
+        "note": "Gostar de — aimer, apprécier : suivi de de devant un nom ou un infinitif. Gosto de café = j’aime le café.\nAmar — aimer profondément, adorer : suivi directement du complément. Amo música = j’adore la musique."
+      }
+    },
+    {
+      "id": 5,
+      "level": "A1",
+      "title": "Les achats",
+      "focus": "Quantité et prix",
+      "sentences": [
+        {
+          "fr": "Combien coûte ce livre ?",
+          "target": "Quanto custa este livro?"
+        },
+        {
+          "fr": "On peut payer par Pix ?",
+          "target": "Dá pra pagar via Pix?"
+        },
+        {
+          "fr": "Je veux acheter deux pommes.",
+          "target": "Quero comprar duas maçãs."
+        }
+      ],
+      "nativeContext": "Dá pra pagar no Pix?",
+      "gapWord": "custa",
+      "grammarNote": "custar : custa au singulier, custam au pluriel ; quanto custa ?",
+      "contextNote": "Dá pra + infinitif : est-il possible de, familier ; Pix : paiement instantané brésilien.",
+      "pedagogy": {
+        "usage": "Prix : la question demande un montant ; la forme verbale dépend de la construction et du sujet.",
+        "forms": [
+          [
+            "custar — coûter · présent",
+            [
+              "custo",
+              "custa",
+              "custamos",
+              "custam"
+            ]
+          ]
+        ],
+        "note": "custar : custa au singulier, custam au pluriel ; quanto custa ?"
+      }
+    },
+    {
+      "id": 6,
+      "level": "A1",
+      "title": "La ville",
+      "focus": "Direction et déplacement",
+      "sentences": [
+        {
+          "fr": "Je vais à la gare.",
+          "target": "Vou à estação."
+        },
+        {
+          "fr": "Je descends au prochain arrêt.",
+          "target": "Desço no próximo ponto."
+        },
+        {
+          "fr": "Nous allons au musée.",
+          "target": "Vamos ao museu."
+        }
+      ],
+      "nativeContext": "Desço no próximo ponto.",
+      "gapWord": "Vou",
+      "grammarNote": "ir : vou, vai, vamos, vão ; a + a = à, a + o = ao.",
+      "contextNote": "Descer : descendre d’un véhicule ; ponto : arrêt de bus.",
+      "pedagogy": {
+        "usage": "Déplacement : distinguer la destination d’une intention future.",
+        "forms": [
+          [
+            "ir — aller · présent",
+            [
+              "vou",
+              "vai",
+              "vamos",
+              "vão"
+            ]
+          ]
+        ],
+        "note": "ir : vou, vai, vamos, vão ; a + a = à, a + o = ao."
+      }
+    },
+    {
+      "id": 7,
+      "level": "A1",
+      "title": "La journée",
+      "focus": "Présent et habitudes",
+      "sentences": [
+        {
+          "fr": "Je travaille le matin.",
+          "target": "Trabalho de manhã."
+        },
+        {
+          "fr": "J’ai l’habitude de me réveiller tôt.",
+          "target": "Costumo acordar cedo."
+        },
+        {
+          "fr": "Elle étudie le soir.",
+          "target": "Ela estuda à noite."
+        }
+      ],
+      "nativeContext": "Costumo acordar cedo.",
+      "gapWord": "Trabalho",
+      "grammarNote": "Présent régulier en -ar : trabalho, trabalha, trabalhamos, trabalham.",
+      "contextNote": "Costumar + infinitif : avoir l’habitude de ; acordar : se réveiller.",
+      "pedagogy": {
+        "usage": "Routine : le présent exprime ici une habitude, non une action forcément en cours.",
+        "forms": [
+          [
+            "trabalhar — travailler · présent",
+            [
+              "trabalho",
+              "trabalha",
+              "trabalhamos",
+              "trabalham"
+            ]
+          ]
+        ],
+        "note": "Présent régulier en -ar : trabalho, trabalha, trabalhamos, trabalham."
+      }
+    },
+    {
+      "id": 8,
+      "level": "A1",
+      "title": "Le temps",
+      "focus": "Heures et rendez-vous",
+      "sentences": [
+        {
+          "fr": "Le cours commence à neuf heures.",
+          "target": "A aula começa às nove horas."
+        },
+        {
+          "fr": "Il est huit heures moins le quart.",
+          "target": "São quinze pras oito."
+        },
+        {
+          "fr": "La réunion finit à midi.",
+          "target": "A reunião termina ao meio-dia."
+        }
+      ],
+      "nativeContext": "São quinze pras oito.",
+      "gapWord": "começa",
+      "grammarNote": "Começar : começa ; terminar : termina. Às nove horas = à neuf heures ; ao meio-dia = à midi.",
+      "contextNote": "Pras : contraction familière de para as ; quinze pras oito : 7 h 45.",
+      "pedagogy": {
+        "usage": "Horaires : distinguer l’heure précise de la durée.",
+        "forms": [
+          [
+            "começar — commencer · présent",
+            [
+              "começo",
+              "começa",
+              "começamos",
+              "começam"
+            ]
+          ],
+          [
+            "terminar — terminer · présent",
+            [
+              "termino",
+              "termina",
+              "terminamos",
+              "terminam"
+            ]
+          ]
+        ],
+        "note": "Começar : começa ; terminar : termina. Às nove horas = à neuf heures ; ao meio-dia = à midi."
+      }
+    },
+    {
+      "id": 9,
+      "level": "A1",
+      "title": "Le travail",
+      "focus": "Présent et profession",
+      "sentences": [
+        {
+          "fr": "Je travaille dans une entreprise.",
+          "target": "Trabalho em uma empresa."
+        },
+        {
+          "fr": "Je travaille au service clientèle.",
+          "target": "Trabalho com atendimento ao cliente."
+        },
+        {
+          "fr": "Nous travaillons en équipe.",
+          "target": "Trabalhamos em equipe."
+        }
+      ],
+      "nativeContext": "Trabalho com atendimento ao cliente.",
+      "gapWord": "Trabalho",
+      "grammarNote": "trabalhar em : travailler dans ; trabalhar para : travailler pour.",
+      "contextNote": "Atendimento ao cliente : service client ; trabalhar com indique le domaine.",
+      "pedagogy": {
+        "usage": "Travail : distinguer l’employeur, le secteur et la fonction exercée.",
+        "forms": [
+          [
+            "trabalhar — travailler · présent",
+            [
+              "trabalho",
+              "trabalha",
+              "trabalhamos",
+              "trabalham"
+            ]
+          ]
+        ],
+        "note": "trabalhar em : travailler dans ; trabalhar para : travailler pour."
+      }
+    },
+    {
+      "id": 10,
+      "level": "A1",
+      "title": "Le budget",
+      "focus": "Nombres et dépenses",
+      "sentences": [
+        {
+          "fr": "Je dépense vingt euros par jour.",
+          "target": "Gasto vinte euros por dia."
+        },
+        {
+          "fr": "Cela rentre dans mon budget.",
+          "target": "Isso cabe no meu orçamento."
+        },
+        {
+          "fr": "Nous économisons cinquante euros.",
+          "target": "Economizamos cinquenta euros."
+        }
+      ],
+      "nativeContext": "Isso cabe no meu orçamento.",
+      "gapWord": "Gasto",
+      "grammarNote": "gastar : dépenser ; economizar : économiser ; por dia = par jour.",
+      "contextNote": "Caber : tenir dans ; cabe est le présent à la troisième personne.",
+      "pedagogy": {
+        "usage": "Budget : distinguer l’argent dépensé de l’argent mis de côté.",
+        "forms": [
+          [
+            "gastar — dépenser · présent",
+            [
+              "gasto",
+              "gasta",
+              "gastamos",
+              "gastam"
+            ]
+          ],
+          [
+            "economizar — économiser · présent",
+            [
+              "economizo",
+              "economiza",
+              "economizamos",
+              "economizam"
+            ]
+          ]
+        ],
+        "note": "gastar : dépenser ; economizar : économiser ; por dia = par jour."
+      }
+    },
+    {
+      "id": 11,
+      "level": "A2",
+      "title": "Les loisirs",
+      "focus": "Verbes de préférence",
+      "sentences": [
+        {
+          "fr": "Je préfère lire le soir.",
+          "target": "Prefiro ler à noite."
+        },
+        {
+          "fr": "J’aime écouter de la musique en live.",
+          "target": "Curto ouvir música ao vivo."
+        },
+        {
+          "fr": "Je travaille le matin.",
+          "target": "Trabalho de manhã."
+        }
+      ],
+      "nativeContext": "Curto ouvir música ao vivo.",
+      "gapWord": "Prefiro",
+      "grammarNote": "preferir : prefiro, prefere ; gostar de : apprécier.",
+      "contextNote": "Curtir : apprécier, familier ; ouvir música ao vivo : écouter de la musique en concert.",
+      "pedagogy": {
+        "usage": "Préférence : préciser l’activité ou l’objet préféré.",
+        "forms": [
+          [
+            "gostar — aimer, apprécier · présent",
+            [
+              "gosto",
+              "gosta",
+              "gostamos",
+              "gostam"
+            ]
+          ],
+          [
+            "preferir — préférer · présent",
+            [
+              "prefiro",
+              "prefere",
+              "preferimos",
+              "preferem"
+            ]
+          ]
+        ],
+        "note": "preferir : prefiro, prefere ; gostar de : apprécier."
+      }
+    },
+    {
+      "id": 12,
+      "level": "A2",
+      "title": "La météo",
+      "focus": "Expressions impersonnelles",
+      "sentences": [
+        {
+          "fr": "Il pleut depuis ce matin.",
+          "target": "Está chovendo desde esta manhã."
+        },
+        {
+          "fr": "Un violent orage va éclater.",
+          "target": "Vai cair um temporal."
+        },
+        {
+          "fr": "Je préfère lire le soir.",
+          "target": "Prefiro ler à noite."
+        }
+      ],
+      "nativeContext": "Vai cair um temporal.",
+      "gapWord": "chovendo",
+      "grammarNote": "estar + gérondif : está chovendo ; chover : pleuvoir.",
+      "contextNote": "Temporal : violent orage ; vai cair annonce un événement imminent.",
+      "pedagogy": {
+        "usage": "Météo : la pluie est un phénomène impersonnel ; le repère temporel précise son début.",
+        "forms": [
+          [
+            "estar — être (état, lieu) · présent",
+            [
+              "estou",
+              "está",
+              "estamos",
+              "estão"
+            ]
+          ]
+        ],
+        "note": "estar + gérondif : está chovendo ; chover : pleuvoir."
+      }
+    },
+    {
+      "id": 13,
+      "level": "A2",
+      "title": "Les vacances",
+      "focus": "Futur proche",
+      "sentences": [
+        {
+          "fr": "Nous allons visiter la côte.",
+          "target": "Vamos visitar o litoral."
+        },
+        {
+          "fr": "Nous allons passer le jour férié à la plage.",
+          "target": "Vamos passar o feriado na praia."
+        },
+        {
+          "fr": "Je préfère lire le soir.",
+          "target": "Prefiro ler à noite."
+        }
+      ],
+      "nativeContext": "Vamos passar o feriado na praia.",
+      "gapWord": "Vamos",
+      "grammarNote": "ir + infinitif sans préposition : vamos visitar.",
+      "contextNote": "Passar o feriado : passer le jour férié ; na = em + a.",
+      "pedagogy": {
+        "usage": "Projet : l’infinitif désigne l’action envisagée.",
+        "forms": [
+          [
+            "ir — aller · présent",
+            [
+              "vou",
+              "vai",
+              "vamos",
+              "vão"
+            ]
+          ]
+        ],
+        "note": "ir + infinitif sans préposition : vamos visitar."
+      }
+    },
+    {
+      "id": 14,
+      "level": "A2",
+      "title": "Le restaurant",
+      "focus": "Demandes polies",
+      "sentences": [
+        {
+          "fr": "Je voudrais une table pour deux.",
+          "target": "Gostaria de uma mesa para dois."
+        },
+        {
+          "fr": "Pouvez-vous apporter l’addition ?",
+          "target": "Pode trazer a conta, por favor?"
+        },
+        {
+          "fr": "Je préfère lire le soir.",
+          "target": "Prefiro ler à noite."
+        }
+      ],
+      "nativeContext": "Pode trazer a conta, por favor?",
+      "gapWord": "Gostaria",
+      "grammarNote": "gostaria de + nom ou infinitif : demande polie ; quero est plus direct.",
+      "contextNote": "Trazer : apporter ; pode + infinitif formule une demande polie.",
+      "pedagogy": {
+        "usage": "Demande polie : la forme atténuée laisse davantage de place à l’interlocuteur.",
+        "forms": [
+          [
+            "gostar — aimer · conditionnel",
+            [
+              "gostaria",
+              "gostaria",
+              "gostaríamos",
+              "gostariam"
+            ]
+          ]
+        ],
+        "note": "gostaria de + nom ou infinitif : demande polie ; quero est plus direct."
+      }
+    },
+    {
+      "id": 15,
+      "level": "A2",
+      "title": "La santé",
+      "focus": "Expression de la douleur",
+      "sentences": [
+        {
+          "fr": "J’ai mal à la tête.",
+          "target": "Estou com dor de cabeça."
+        },
+        {
+          "fr": "Je suis un peu grippé.",
+          "target": "Tô meio gripado."
+        },
+        {
+          "fr": "Nous allons visiter la côte.",
+          "target": "Vamos visitar o litoral."
+        }
+      ],
+      "nativeContext": "Tô meio gripado.",
+      "gapWord": "Estou",
+      "grammarNote": "estar com dor de : avoir mal ; doer : faire mal.",
+      "contextNote": "Tô : forme orale de estou ; gripado : grippé ou enrhumé dans l’usage courant, sans diagnostic précis.",
+      "pedagogy": {
+        "usage": "Santé : exprimer le symptôme sans traduire mot à mot les constructions françaises.",
+        "forms": [
+          [
+            "estar — être (état, lieu) · présent",
+            [
+              "estou",
+              "está",
+              "estamos",
+              "estão"
+            ]
+          ]
+        ],
+        "note": "estar com dor de : avoir mal ; doer : faire mal."
+      }
+    },
+    {
+      "id": 16,
+      "level": "A2",
+      "title": "Les vêtements",
+      "focus": "Comparaison",
+      "sentences": [
+        {
+          "fr": "Cette chemise est moins chère.",
+          "target": "Esta camisa é mais barata."
+        },
+        {
+          "fr": "Vous avez ce tee-shirt en taille M ?",
+          "target": "Tem essa camiseta no tamanho M?"
+        },
+        {
+          "fr": "Je voudrais une table pour deux.",
+          "target": "Gostaria de uma mesa para dois."
+        }
+      ],
+      "nativeContext": "Tem essa camiseta no tamanho M?",
+      "gapWord": "é",
+      "grammarNote": "mais barato que : moins cher que ; menos caro que : équivalent.",
+      "contextNote": "Tem : existence à l’oral brésilien ; tamanho : taille de vêtement.",
+      "pedagogy": {
+        "usage": "Comparaison : identifier les deux éléments comparés et le critère de comparaison.",
+        "forms": [],
+        "note": "mais barato que : moins cher que ; menos caro que : équivalent."
+      }
+    },
+    {
+      "id": 17,
+      "level": "A2",
+      "title": "Les invitations",
+      "focus": "Propositions",
+      "sentences": [
+        {
+          "fr": "Veux-tu venir avec nous ?",
+          "target": "Você quer vir conosco?"
+        },
+        {
+          "fr": "On va prendre un café ?",
+          "target": "Bora tomar um café?"
+        },
+        {
+          "fr": "Il faut changer de train ici.",
+          "target": "É preciso trocar de trem aqui."
+        }
+      ],
+      "nativeContext": "Bora tomar um café?",
+      "gapWord": "quer",
+      "grammarNote": "querer : vouloir ; gostaria de : demande plus douce.",
+      "contextNote": "Bora : invitation familière issue de vamos embora ; tomar um café : prendre un café.",
+      "pedagogy": {
+        "usage": "Invitation : distinguer la proposition amicale de la demande formelle.",
+        "forms": [
+          [
+            "querer — vouloir · présent",
+            [
+              "quero",
+              "quer",
+              "queremos",
+              "querem"
+            ]
+          ]
+        ],
+        "note": "querer : vouloir ; gostaria de : demande plus douce."
+      }
+    },
+    {
+      "id": 18,
+      "level": "A2",
+      "title": "Les souvenirs",
+      "focus": "Passé accompli",
+      "sentences": [
+        {
+          "fr": "Hier, j’ai rencontré un ami.",
+          "target": "Ontem encontrei um amigo."
+        },
+        {
+          "fr": "J’ai fini par croiser un collègue.",
+          "target": "Acabei encontrando um colega."
+        },
+        {
+          "fr": "J’ai mal à la tête.",
+          "target": "Estou com dor de cabeça."
+        }
+      ],
+      "nativeContext": "Acabei encontrando um colega.",
+      "gapWord": "encontrei",
+      "grammarNote": "Pretérito perfeito : encontrei, encontrou ; action terminée.",
+      "contextNote": "Acabar + gérondif : finir par faire quelque chose ; colega : collègue ou camarade.",
+      "pedagogy": {
+        "usage": "Passé accompli : le repère temporel situe un événement terminé.",
+        "forms": [
+          [
+            "encontrar — rencontrer · passé accompli",
+            [
+              "encontrei",
+              "encontrou",
+              "encontramos",
+              "encontraram"
+            ]
+          ]
+        ],
+        "note": "Pretérito perfeito : encontrei, encontrou ; action terminée."
+      }
+    },
+    {
+      "id": 19,
+      "level": "A2",
+      "title": "Le logement",
+      "focus": "Description au passé",
+      "sentences": [
+        {
+          "fr": "L’appartement était très lumineux.",
+          "target": "O apartamento era muito luminoso."
+        },
+        {
+          "fr": "Le loyer comprend-il les charges de copropriété ?",
+          "target": "O aluguel já inclui o condomínio?"
+        },
+        {
+          "fr": "Cette chemise est moins chère.",
+          "target": "Esta camisa é mais barata."
+        }
+      ],
+      "nativeContext": "O aluguel já inclui o condomínio?",
+      "gapWord": "era",
+      "grammarNote": "Imparfait : era, estava ; era décrit une caractéristique, estava un état.",
+      "contextNote": "Aluguel : loyer ; condomínio : charges de copropriété selon le contrat.",
+      "pedagogy": {
+        "usage": "Description passée : le verbe situe une caractéristique ou un état dans le passé.",
+        "forms": [
+          [
+            "ser — être · imparfait",
+            [
+              "era",
+              "era",
+              "éramos",
+              "eram"
+            ]
+          ]
+        ],
+        "note": "Imparfait : era, estava ; era décrit une caractéristique, estava un état."
+      }
+    },
+    {
+      "id": 20,
+      "level": "A2",
+      "title": "Les projets",
+      "focus": "Intention",
+      "sentences": [
+        {
+          "fr": "Je compte déménager en juin.",
+          "target": "Pretendo me mudar em junho."
+        },
+        {
+          "fr": "J’envisage de changer de travail.",
+          "target": "Estou pensando em trocar de emprego."
+        },
+        {
+          "fr": "Veux-tu venir avec nous ?",
+          "target": "Você quer vir conosco?"
+        }
+      ],
+      "nativeContext": "Estou pensando em trocar de emprego.",
+      "gapWord": "Pretendo",
+      "grammarNote": "pretender + infinitif : avoir l’intention ; mudar-se : déménager.",
+      "contextNote": "Pensar em + infinitif : envisager ; trocar de emprego : changer de travail.",
+      "pedagogy": {
+        "usage": "Intention : le projet n’est pas encore présenté comme réalisé.",
+        "forms": [
+          [
+            "pretender — avoir l’intention · présent",
+            [
+              "pretendo",
+              "pretende",
+              "pretendemos",
+              "pretendem"
+            ]
+          ]
+        ],
+        "note": "pretender + infinitif : avoir l’intention ; mudar-se : déménager."
+      }
+    },
+    {
+      "id": 21,
+      "level": "A2",
+      "title": "Les démarches",
+      "focus": "Demande indirecte",
+      "sentences": [
+        {
+          "fr": "Pouvez-vous me dire où signer ?",
+          "target": "Pode me dizer onde assinar?"
+        },
+        {
+          "fr": "Je dois obtenir un duplicata du document.",
+          "target": "Preciso tirar a segunda via do documento."
+        },
+        {
+          "fr": "Hier, j’ai rencontré un ami.",
+          "target": "Ontem encontrei um amigo."
+        }
+      ],
+      "nativeContext": "Preciso tirar a segunda via do documento.",
+      "gapWord": "Pode",
+      "grammarNote": "poder : pode ; onde + infinitif introduit une question indirecte.",
+      "contextNote": "Tirar a segunda via : obtenir un duplicata administratif.",
+      "pedagogy": {
+        "usage": "Question indirecte : la demande porte sur une information intégrée à une autre phrase.",
+        "forms": [
+          [
+            "poder — pouvoir · présent",
+            [
+              "posso",
+              "pode",
+              "podemos",
+              "podem"
+            ]
+          ]
+        ],
+        "note": "Poder — pouvoir : exprime une possibilité ou une permission. Posso entrar? = Puis-je entrer ?\nOnde + infinitif : indique le lieu recherché, par exemple onde assinar = où signer."
+      }
+    },
+    {
+      "id": 22,
+      "level": "A2",
+      "title": "Les habitudes passées",
+      "focus": "Imparfait et habitudes",
+      "sentences": [
+        {
+          "fr": "Avant, nous prenions le bus.",
+          "target": "Antes, pegávamos o ônibus."
+        },
+        {
+          "fr": "Enfant, je jouais constamment dans la rue.",
+          "target": "Quando era criança, vivia brincando na rua."
+        },
+        {
+          "fr": "L’appartement était très lumineux.",
+          "target": "O apartamento era muito luminoso."
+        }
+      ],
+      "nativeContext": "Quando era criança, vivia brincando na rua.",
+      "gapWord": "pegávamos",
+      "grammarNote": "Imparfait en -ava : pegávamos, habitude passée.",
+      "contextNote": "Viver + gérondif : faire très souvent ; vivia est à l’imparfait.",
+      "pedagogy": {
+        "usage": "Habitude passée : l’action était répétée, contrairement à un événement ponctuel.",
+        "forms": [
+          [
+            "pegar — prendre · imparfait",
+            [
+              "pegava",
+              "pegava",
+              "pegávamos",
+              "pegavam"
+            ]
+          ]
+        ],
+        "note": "Imparfait en -ava : pegávamos, habitude passée."
+      }
+    },
+    {
+      "id": 23,
+      "level": "B1",
+      "title": "Les imprévus",
+      "focus": "Cause et conséquence",
+      "sentences": [
+        {
+          "fr": "Le vol a été annulé à cause du brouillard.",
+          "target": "O voo foi cancelado por causa da neblina."
+        },
+        {
+          "fr": "Il y a eu un problème à l’embarquement.",
+          "target": "Deu um problema no embarque."
+        },
+        {
+          "fr": "Pouvez-vous me dire où signer ?",
+          "target": "Pode me dizer onde assinar?"
+        }
+      ],
+      "nativeContext": "Deu um problema no embarque.",
+      "gapWord": "cancelado",
+      "grammarNote": "ser + participe : foi cancelado ; por causa de introduit la cause.",
+      "contextNote": "Dar um problema : survenir, familier ; embarque : embarquement.",
+      "pedagogy": {
+        "usage": "Voix passive : le sujet subit l’action ; l’auteur peut rester non précisé.",
+        "forms": [
+          [
+            "ser cancelado — être annulé · passé accompli",
+            [
+              "fui cancelado",
+              "foi cancelado",
+              "fomos cancelados",
+              "foram cancelados"
+            ]
+          ]
+        ],
+        "note": "ser + participe : foi cancelado ; por causa de introduit la cause."
+      }
+    },
+    {
+      "id": 24,
+      "level": "B1",
+      "title": "Les conseils",
+      "focus": "Modalité",
+      "sentences": [
+        {
+          "fr": "Tu devrais réserver à l’avance.",
+          "target": "Você deveria reservar com antecedência."
+        },
+        {
+          "fr": "À ta place, je partirais plus tôt.",
+          "target": "Se eu fosse você, iria mais cedo."
+        },
+        {
+          "fr": "Avant, nous prenions le bus.",
+          "target": "Antes, pegávamos o ônibus."
+        }
+      ],
+      "nativeContext": "Se eu fosse você, iria mais cedo.",
+      "gapWord": "deveria",
+      "grammarNote": "deveria + infinitif : conseil ; deve peut exprimer une obligation.",
+      "contextNote": "Se eu fosse você : à ta place ; fosse est le subjonctif imparfait, iria le conditionnel.",
+      "pedagogy": {
+        "usage": "Conseil : distinguer une recommandation d’une obligation stricte.",
+        "forms": [
+          [
+            "dever — devoir · conditionnel",
+            [
+              "deveria",
+              "deveria",
+              "deveríamos",
+              "deveriam"
+            ]
+          ]
+        ],
+        "note": "deveria + infinitif : conseil ; deve peut exprimer une obligation."
+      }
+    },
+    {
+      "id": 25,
+      "level": "B1",
+      "title": "Les relations",
+      "focus": "Pronoms et réciprocité",
+      "sentences": [
+        {
+          "fr": "Nous nous écrivons chaque semaine.",
+          "target": "Nós nos escrevemos toda semana."
+        },
+        {
+          "fr": "On s’entend très bien.",
+          "target": "A gente se dá muito bem."
+        },
+        {
+          "fr": "Je n’ai jamais visité cette région.",
+          "target": "Nunca visitei esta região."
+        }
+      ],
+      "nativeContext": "A gente se dá muito bem.",
+      "gapWord": "escrevemos",
+      "grammarNote": "nos escrevemos : réciprocité ; gostar de : affection ou goût ; amar : amour intense ; querer : vouloir. Gostar de exprime le goût ou l’affection ; amar exprime un amour fort. Querer signifie vouloir et ne traduit pas automatiquement aimer.",
+      "contextNote": "Dar-se bem : bien s’entendre ; a gente se dá au singulier.",
+      "pedagogy": {
+        "usage": "Réciprocité : chaque personne accomplit l’action envers l’autre.",
+        "forms": [],
+        "note": "Nós nos escrevemos : nous nous écrivons, avec une valeur réciproque. Au singulier, le pronom réfléchi ne peut pas exprimer une réciprocité entre plusieurs personnes. Les formes réciproques concernent les sujets pluriels : nós nos escrevemos ; eles se escrevem."
+      }
+    },
+    {
+      "id": 26,
+      "level": "B1",
+      "title": "Les médias",
+      "focus": "Discours rapporté",
+      "sentences": [
+        {
+          "fr": "Elle a dit que le musée était fermé.",
+          "target": "Ela disse que o museu estava fechado."
+        },
+        {
+          "fr": "Selon le reportage, il y a eu des retards.",
+          "target": "Segundo a reportagem, houve atrasos."
+        },
+        {
+          "fr": "Le vol a été annulé à cause du brouillard.",
+          "target": "O voo foi cancelado por causa da neblina."
+        }
+      ],
+      "nativeContext": "Segundo a reportagem, houve atrasos.",
+      "gapWord": "disse",
+      "grammarNote": "disse que : discours rapporté ; estava décrit un état passé.",
+      "contextNote": "Segundo : selon ; houve est le passé impersonnel de haver.",
+      "pedagogy": {
+        "usage": "Discours rapporté : restituer les paroles sans les citer directement.",
+        "forms": [
+          [
+            "estar — être · imparfait",
+            [
+              "estava",
+              "estava",
+              "estávamos",
+              "estavam"
+            ]
+          ]
+        ],
+        "note": "disse que : discours rapporté ; estava décrit un état passé."
+      }
+    },
+    {
+      "id": 27,
+      "level": "B1",
+      "title": "Les études",
+      "focus": "But",
+      "sentences": [
+        {
+          "fr": "J’étudie pour améliorer mon niveau.",
+          "target": "Estudo para melhorar meu nível."
+        },
+        {
+          "fr": "Je suis une formation technique.",
+          "target": "Estou fazendo um curso técnico."
+        },
+        {
+          "fr": "Tu devrais réserver à l’avance.",
+          "target": "Você deveria reservar com antecedência."
+        }
+      ],
+      "nativeContext": "Estou fazendo um curso técnico.",
+      "gapWord": "Estudo",
+      "grammarNote": "para + infinitif : but lorsque le sujet reste le même.",
+      "contextNote": "Fazer um curso : suivre une formation ; técnico : professionnel ou technique.",
+      "pedagogy": {
+        "usage": "But : la construction indique le résultat recherché, pas la cause.",
+        "forms": [],
+        "note": "para + infinitif : but lorsque le sujet reste le même."
+      }
+    },
+    {
+      "id": 28,
+      "level": "B1",
+      "title": "Les services",
+      "focus": "Condition",
+      "sentences": [
+        {
+          "fr": "Si tu as besoin d’aide, appelle-moi.",
+          "target": "Se precisar de ajuda, me ligue."
+        },
+        {
+          "fr": "Si tu as besoin de quoi que ce soit, préviens-moi.",
+          "target": "Qualquer coisa, me avisa."
+        },
+        {
+          "fr": "Nous nous écrivons chaque semaine.",
+          "target": "Nós nos escrevemos toda semana."
+        }
+      ],
+      "nativeContext": "Qualquer coisa, me avisa.",
+      "gapWord": "precisar",
+      "grammarNote": "se + futur du subjonctif : se precisar ; impératif : ligue.",
+      "contextNote": "Qualquer coisa : si besoin dans ce contexte ; me avisa est courant à l’oral.",
+      "pedagogy": {
+        "usage": "Condition : la réalisation de l’action dépend d’une circonstance.",
+        "forms": [
+          [
+            "precisar — avoir besoin · futur du subjonctif",
+            [
+              "precisar",
+              "precisar",
+              "precisarmos",
+              "precisarem"
+            ]
+          ]
+        ],
+        "note": "se + futur du subjonctif : se precisar ; impératif : ligue."
+      }
+    },
+    {
+      "id": 29,
+      "level": "B1",
+      "title": "La culture",
+      "focus": "Relatives",
+      "sentences": [
+        {
+          "fr": "C’est un film qui raconte une histoire vraie.",
+          "target": "É um filme que conta uma história real."
+        },
+        {
+          "fr": "Ce marché vaut le détour.",
+          "target": "Vale a pena conhecer essa feira."
+        },
+        {
+          "fr": "Elle a dit que le musée était fermé.",
+          "target": "Ela disse que o museu estava fechado."
+        }
+      ],
+      "nativeContext": "Vale a pena conhecer essa feira.",
+      "gapWord": "conta",
+      "grammarNote": "que : relatif sujet ou objet ; contar : raconter.",
+      "contextNote": "Valer a pena + infinitif : valoir le coup ; feira : marché ou salon selon le contexte.",
+      "pedagogy": {
+        "usage": "Relative : la proposition apporte une information sur un nom.",
+        "forms": [
+          [
+            "contar — raconter, compter · présent",
+            [
+              "conto",
+              "conta",
+              "contamos",
+              "contam"
+            ]
+          ]
+        ],
+        "note": "que : relatif sujet ou objet ; contar : raconter."
+      }
+    },
+    {
+      "id": 30,
+      "level": "B1",
+      "title": "Les réunions",
+      "focus": "Organisation temporelle",
+      "sentences": [
+        {
+          "fr": "Nous commencerons dès que tout le monde sera arrivé.",
+          "target": "Começaremos assim que todos chegarem."
+        },
+        {
+          "fr": "Mettons-nous d’accord sur les prochaines étapes.",
+          "target": "Vamos alinhar os próximos passos."
+        },
+        {
+          "fr": "J’étudie pour améliorer mon niveau.",
+          "target": "Estudo para melhorar meu nível."
+        }
+      ],
+      "nativeContext": "Vamos alinhar os próximos passos.",
+      "gapWord": "chegarem",
+      "grammarNote": "assim que + futur du subjonctif : chegarem.",
+      "contextNote": "Alinhar : se mettre d’accord sur ; próximos passos : prochaines étapes.",
+      "pedagogy": {
+        "usage": "Temps futur : l’action principale dépend du moment où une autre action se réalise.",
+        "forms": [
+          [
+            "chegar — arriver · futur du subjonctif",
+            [
+              "chegar",
+              "chegar",
+              "chegarmos",
+              "chegarem"
+            ]
+          ]
+        ],
+        "note": "assim que + futur du subjonctif : chegarem."
+      }
+    },
+    {
+      "id": 31,
+      "level": "B1",
+      "title": "Les responsabilités",
+      "focus": "Obligation passée",
+      "sentences": [
+        {
+          "fr": "Nous avons dû modifier le calendrier.",
+          "target": "Tivemos que alterar o cronograma."
+        },
+        {
+          "fr": "J’ai été chargé de suivre les livraisons.",
+          "target": "Fiquei encarregado de acompanhar as entregas."
+        },
+        {
+          "fr": "C’est un film qui raconte une histoire vraie.",
+          "target": "É um filme que conta uma história real."
+        }
+      ],
+      "nativeContext": "Fiquei encarregado de acompanhar as entregas.",
+      "gapWord": "Tivemos",
+      "grammarNote": "ter que au passé : tivemos que + infinitif.",
+      "contextNote": "Ficar encarregado de : se voir confier ; acompanhar : suivre.",
+      "pedagogy": {
+        "usage": "Obligation passée : la nécessité est située dans le passé.",
+        "forms": [
+          [
+            "ter que — devoir · passé",
+            [
+              "tive que",
+              "teve que",
+              "tivemos que",
+              "tiveram que"
+            ]
+          ],
+          [
+            "ter — avoir · présent",
+            [
+              "tenho",
+              "tem",
+              "temos",
+              "têm"
+            ]
+          ]
+        ],
+        "note": "ter que au passé : tivemos que + infinitif."
+      }
+    },
+    {
+      "id": 32,
+      "level": "B1",
+      "title": "Les objectifs",
+      "focus": "Subordination de but",
+      "sentences": [
+        {
+          "fr": "Il faut un plan pour que chacun puisse avancer.",
+          "target": "É preciso um plano para que todos possam avançar."
+        },
+        {
+          "fr": "Nous devons définir des objectifs réalisables.",
+          "target": "Precisamos definir metas viáveis."
+        },
+        {
+          "fr": "Nous commencerons dès que tout le monde sera arrivé.",
+          "target": "Começaremos assim que todos chegarem."
+        }
+      ],
+      "nativeContext": "Precisamos definir metas viáveis.",
+      "gapWord": "possam",
+      "grammarNote": "para que + subjonctif : possam, sujet distinct.",
+      "contextNote": "Metas : objectifs mesurables ; viáveis : réalisables.",
+      "pedagogy": {
+        "usage": "But : distinguer le sujet de l’action principale et celui du résultat recherché.",
+        "forms": [
+          [
+            "poder — pouvoir · subjonctif présent",
+            [
+              "possa",
+              "possa",
+              "possamos",
+              "possam"
+            ]
+          ]
+        ],
+        "note": "para que + subjonctif : possam, sujet distinct."
+      }
+    },
+    {
+      "id": 33,
+      "level": "B1",
+      "title": "Les clients",
+      "focus": "Demandes et attentes",
+      "sentences": [
+        {
+          "fr": "Le client souhaite que nous répondions rapidement.",
+          "target": "O cliente deseja que respondamos rapidamente."
+        },
+        {
+          "fr": "Le client a demandé une réponse avant vendredi.",
+          "target": "O cliente pediu um retorno até sexta."
+        },
+        {
+          "fr": "J’ai travaillé pendant trois ans dans ce secteur.",
+          "target": "Trabalhei durante três anos nesse setor."
+        }
+      ],
+      "nativeContext": "O cliente pediu um retorno até sexta.",
+      "gapWord": "respondamos",
+      "grammarNote": "querer que + subjonctif : respondamos.",
+      "contextNote": "Retorno : réponse ou retour d’information ; até sexta : au plus tard vendredi.",
+      "pedagogy": {
+        "usage": "Volonté : distinguer la personne qui formule le souhait de celle qui doit agir.",
+        "forms": [
+          [
+            "responder — répondre · subjonctif présent",
+            [
+              "responda",
+              "responda",
+              "respondamos",
+              "respondam"
+            ]
+          ]
+        ],
+        "note": "Desejar que + subjonctif — souhaiter que : O cliente deseja que respondamos rapidamente = Le client souhaite que nous répondions rapidement. Le sujet de desejar diffère de celui de responder."
+      }
+    },
+    {
+      "id": 34,
+      "level": "B1",
+      "title": "Les délais",
+      "focus": "Concession",
+      "sentences": [
+        {
+          "fr": "Même si le délai est court, nous pouvons réussir.",
+          "target": "Mesmo que o prazo seja curto, podemos ter sucesso."
+        },
+        {
+          "fr": "Nous avons le temps, à condition que l’équipe s’organise.",
+          "target": "Dá tempo, desde que a equipe se organize."
+        },
+        {
+          "fr": "Nous avons dû modifier le calendrier.",
+          "target": "Tivemos que alterar o cronograma."
+        }
+      ],
+      "nativeContext": "Dá tempo, desde que a equipe se organize.",
+      "gapWord": "seja",
+      "grammarNote": "mesmo que + subjonctif : seja.",
+      "contextNote": "Dar tempo : avoir assez de temps ; desde que + subjonctif exprime une condition.",
+      "pedagogy": {
+        "usage": "Concession : un obstacle est reconnu sans empêcher la conclusion.",
+        "forms": [
+          [
+            "ser — être · subjonctif présent",
+            [
+              "seja",
+              "seja",
+              "sejamos",
+              "sejam"
+            ]
+          ]
+        ],
+        "note": "mesmo que + subjonctif : seja."
+      }
+    },
+    {
+      "id": 35,
+      "level": "B1",
+      "title": "Les décisions",
+      "focus": "Hypothèse",
+      "sentences": [
+        {
+          "fr": "Si j’avais plus de temps, je vérifierais les données.",
+          "target": "Se tivesse mais tempo, verificaria os dados."
+        },
+        {
+          "fr": "Si ça marche, on élargit le projet.",
+          "target": "Se der certo, a gente amplia o projeto."
+        },
+        {
+          "fr": "Il faut un plan pour que chacun puisse avancer.",
+          "target": "É preciso um plano para que todos possam avançar."
+        }
+      ],
+      "nativeContext": "Se der certo, a gente amplia o projeto.",
+      "gapWord": "tivesse",
+      "grammarNote": "se + imparfait du subjonctif, conditionnel : tivesse, verificaria.",
+      "contextNote": "Se der certo : si cela marche ; der est le futur du subjonctif de dar.",
+      "pedagogy": {
+        "usage": "Hypothèse : la conséquence est envisagée, non affirmée comme réelle.",
+        "forms": [
+          [
+            "ter — avoir · imparfait du subjonctif",
+            [
+              "tivesse",
+              "tivesse",
+              "tivéssemos",
+              "tivessem"
+            ]
+          ]
+        ],
+        "note": "se + imparfait du subjonctif, conditionnel : tivesse, verificaria."
+      }
+    },
+    {
+      "id": 36,
+      "level": "B1",
+      "title": "Les revenus",
+      "focus": "Quantification",
+      "sentences": [
+        {
+          "fr": "Le chiffre d’affaires a augmenté de dix pour cent.",
+          "target": "A receita aumentou dez por cento."
+        },
+        {
+          "fr": "Le chiffre d’affaires a dépassé les prévisions.",
+          "target": "O faturamento ficou acima do previsto."
+        },
+        {
+          "fr": "Le client souhaite que nous répondions rapidement.",
+          "target": "O cliente deseja que respondamos rapidamente."
+        }
+      ],
+      "nativeContext": "O faturamento ficou acima do previsto.",
+      "gapWord": "aumentou",
+      "grammarNote": "aumentar : augmenter ; receita : revenu ; dez por cento.",
+      "contextNote": "Faturamento : chiffre d’affaires ; acima do previsto : supérieur aux prévisions.",
+      "pedagogy": {
+        "usage": "Variation : distinguer le montant de la hausse de la valeur finale.",
+        "forms": [
+          [
+            "aumentar — augmenter · passé simple",
+            [
+              "aumentei",
+              "aumentou",
+              "aumentamos",
+              "aumentaram"
+            ]
+          ]
+        ],
+        "note": "aumentar : augmenter ; receita : revenu ; dez por cento."
+      }
+    },
+    {
+      "id": 37,
+      "level": "B2",
+      "title": "Les coûts",
+      "focus": "Comparaison et évolution",
+      "sentences": [
+        {
+          "fr": "Les coûts progressent plus vite que les ventes.",
+          "target": "Os custos crescem mais rápido que as vendas."
+        },
+        {
+          "fr": "Les coûts fixes pèsent sur le budget.",
+          "target": "Os custos fixos pesam no orçamento."
+        },
+        {
+          "fr": "Même si le délai est court, nous pouvons réussir.",
+          "target": "Mesmo que o prazo seja curto, podemos ter sucesso."
+        }
+      ],
+      "nativeContext": "Os custos fixos pesam no orçamento.",
+      "gapWord": "crescem",
+      "grammarNote": "mais rápido que : plus vite que ; custos : coûts.",
+      "contextNote": "Custos fixos : coûts fixes ; pesar no orçamento : peser sur le budget.",
+      "pedagogy": {
+        "usage": "Comparaison économique : comparer le rythme de variation, non seulement les montants.",
+        "forms": [
+          [
+            "crescer — croître · présent",
+            [
+              "cresço",
+              "cresce",
+              "crescemos",
+              "crescem"
+            ]
+          ]
+        ],
+        "note": "mais rápido que : plus vite que ; custos : coûts."
+      }
+    },
+    {
+      "id": 38,
+      "level": "B2",
+      "title": "L’inflation",
+      "focus": "Définition et conséquence",
+      "sentences": [
+        {
+          "fr": "L’inflation réduit le pouvoir d’achat.",
+          "target": "A inflação reduz o poder de compra."
+        },
+        {
+          "fr": "La hausse des prix érode le pouvoir d’achat.",
+          "target": "A alta dos preços corrói o poder de compra."
+        },
+        {
+          "fr": "Le chiffre d’affaires a augmenté de dix pour cent.",
+          "target": "A receita aumentou dez por cento."
+        }
+      ],
+      "nativeContext": "A alta dos preços corrói o poder de compra.",
+      "gapWord": "reduz",
+      "grammarNote": "Reduzir — réduire : reduz à la troisième personne du singulier ; poder de compra — pouvoir d’achat.",
+      "contextNote": "Corrói : présent de corroer, éroder ; poder de compra : pouvoir d’achat.",
+      "pedagogy": {
+        "usage": "Pouvoir d’achat : quantité de biens et services accessible avec un revenu donné.",
+        "forms": [
+          [
+            "reduzir — réduire · présent",
+            [
+              "reduzo",
+              "reduz",
+              "reduzimos",
+              "reduzem"
+            ]
+          ]
+        ],
+        "note": "Reduzir — réduire : O aumento dos preços reduz o poder de compra = La hausse des prix réduit le pouvoir d’achat.\nPoder de compra — pouvoir d’achat : ici poder est un nom, pas un verbe."
+      }
+    },
+    {
+      "id": 39,
+      "level": "B2",
+      "title": "L’épargne",
+      "focus": "Objectif financier",
+      "sentences": [
+        {
+          "fr": "Nous mettons de l’argent de côté pour les imprévus.",
+          "target": "Guardamos dinheiro para imprevistos."
+        },
+        {
+          "fr": "Il vaut la peine de constituer une épargne de précaution.",
+          "target": "Vale a pena montar uma reserva de emergência."
+        },
+        {
+          "fr": "Les coûts progressent plus vite que les ventes.",
+          "target": "Os custos crescem mais rápido que as vendas."
+        }
+      ],
+      "nativeContext": "Vale a pena montar uma reserva de emergência.",
+      "gapWord": "Guardamos",
+      "grammarNote": "guardar dinheiro : mettre de côté ; economizar : économiser.",
+      "contextNote": "Montar uma reserva : constituer une réserve ; emergência : urgence.",
+      "pedagogy": {
+        "usage": "Épargne : argent mis de côté pour une dépense future ou un imprévu.",
+        "forms": [
+          [
+            "economizar — économiser · présent",
+            [
+              "economizo",
+              "economiza",
+              "economizamos",
+              "economizam"
+            ]
+          ]
+        ],
+        "note": "guardar dinheiro : mettre de côté ; economizar : économiser."
+      }
+    },
+    {
+      "id": 40,
+      "level": "B2",
+      "title": "Le crédit",
+      "focus": "Condition et coût",
+      "sentences": [
+        {
+          "fr": "Le coût du crédit dépend du taux d’intérêt.",
+          "target": "O custo do crédito depende da taxa de juros."
+        },
+        {
+          "fr": "La mensualité rentre dans le budget, mais les intérêts sont élevés.",
+          "target": "A parcela cabe no orçamento, mas os juros são altos."
+        },
+        {
+          "fr": "La demande baisse lorsque les prix augmentent.",
+          "target": "A demanda cai quando os preços aumentam."
+        }
+      ],
+      "nativeContext": "A parcela cabe no orçamento, mas os juros são altos.",
+      "gapWord": "depende",
+      "grammarNote": "depender de : dépendre de ; taxa de juros : taux d’intérêt.",
+      "contextNote": "Parcela : mensualité ou échéance ; juros : intérêts.",
+      "pedagogy": {
+        "usage": "Crédit : distinguer le taux d’intérêt du coût total du financement.",
+        "forms": [
+          [
+            "depender — dépendre · présent",
+            [
+              "dependo",
+              "depende",
+              "dependemos",
+              "dependem"
+            ]
+          ]
+        ],
+        "note": "depender de : dépendre de ; taxa de juros : taux d’intérêt."
+      }
+    },
+    {
+      "id": 41,
+      "level": "B2",
+      "title": "La rentabilité",
+      "focus": "Opposition",
+      "sentences": [
+        {
+          "fr": "Une hausse du chiffre d’affaires ne garantit pas un bénéfice.",
+          "target": "Um aumento do faturamento não garante lucro."
+        },
+        {
+          "fr": "L’entreprise fonctionne à perte.",
+          "target": "O negócio opera no vermelho."
+        },
+        {
+          "fr": "L’inflation réduit le pouvoir d’achat.",
+          "target": "A inflação reduz o poder de compra."
+        }
+      ],
+      "nativeContext": "O negócio opera no vermelho.",
+      "gapWord": "garante",
+      "grammarNote": "faturamento : chiffre d’affaires ; lucro : bénéfice.",
+      "contextNote": "Operar no vermelho : fonctionner à perte, expression imagée.",
+      "pedagogy": {
+        "usage": "Rentabilité : le chiffre d’affaires ne tient pas compte de toutes les charges.",
+        "forms": [],
+        "note": "Faturamento — chiffre d’affaires : montant des ventes sur une période, avant déduction des charges.\nLucro — bénéfice : résultat positif après déduction des charges pertinentes."
+      }
+    },
+    {
+      "id": 42,
+      "level": "B2",
+      "title": "Le bilan",
+      "focus": "Voix passive",
+      "sentences": [
+        {
+          "fr": "Les actifs sont financés par des dettes et des capitaux propres.",
+          "target": "Os ativos são financiados por dívidas e patrimônio líquido."
+        },
+        {
+          "fr": "Les capitaux propres sont devenus négatifs.",
+          "target": "O patrimônio líquido ficou negativo."
+        },
+        {
+          "fr": "Nous mettons de l’argent de côté pour les imprévus.",
+          "target": "Guardamos dinheiro para imprevistos."
+        }
+      ],
+      "nativeContext": "O patrimônio líquido ficou negativo.",
+      "gapWord": "financiados",
+      "grammarNote": "ser + participe accordé : financiados ; patrimônio líquido : capitaux propres.",
+      "contextNote": "Patrimônio líquido : capitaux propres ; ficar negativo : devenir négatif.",
+      "pedagogy": {
+        "usage": "Bilan : les actifs sont financés par des dettes et des capitaux propres.",
+        "forms": [
+          [
+            "ser — être · présent",
+            [
+              "sou",
+              "é",
+              "somos",
+              "são"
+            ]
+          ]
+        ],
+        "note": "ser + participe accordé : financiados ; patrimônio líquido : capitaux propres."
+      }
+    },
+    {
+      "id": 43,
+      "level": "B2",
+      "title": "La trésorerie",
+      "focus": "Contraste",
+      "sentences": [
+        {
+          "fr": "Une entreprise rentable peut manquer de liquidités.",
+          "target": "Uma empresa lucrativa pode ficar sem caixa."
+        },
+        {
+          "fr": "La trésorerie s’est tendue à cause des retards d’encaissement.",
+          "target": "O caixa apertou por causa dos atrasos nos recebimentos."
+        },
+        {
+          "fr": "Le coût du crédit dépend du taux d’intérêt.",
+          "target": "O custo do crédito depende da taxa de juros."
+        }
+      ],
+      "nativeContext": "O caixa apertou por causa dos atrasos nos recebimentos.",
+      "gapWord": "ficar",
+      "grammarNote": "ficar sem : se retrouver sans ; caixa : trésorerie.",
+      "contextNote": "Caixa : trésorerie ; apertar : devenir tendu ; recebimentos : encaissements.",
+      "pedagogy": {
+        "usage": "Trésorerie : un bénéfice comptable ne garantit pas des liquidités disponibles.",
+        "forms": [],
+        "note": "ficar sem : se retrouver sans ; caixa : trésorerie."
+      }
+    },
+    {
+      "id": 44,
+      "level": "B2",
+      "title": "Les investissements",
+      "focus": "Hypothèse et risque",
+      "sentences": [
+        {
+          "fr": "Si les rendements diminuent, le risque de perte augmente.",
+          "target": "Se os retornos diminuírem, o risco de perda aumenta."
+        },
+        {
+          "fr": "Le rendement attendu n’élimine pas le risque.",
+          "target": "O retorno esperado não elimina o risco."
+        },
+        {
+          "fr": "Une hausse du chiffre d’affaires ne garantit pas un bénéfice.",
+          "target": "Um aumento do faturamento não garante lucro."
+        }
+      ],
+      "nativeContext": "O retorno esperado não elimina o risco.",
+      "gapWord": "diminuírem",
+      "grammarNote": "se + futur du subjonctif : diminuírem.",
+      "contextNote": "Retorno esperado : rendement attendu ; não elimina : ne supprime pas.",
+      "pedagogy": {
+        "usage": "Risque : le rendement attendu ne constitue pas une garantie.",
+        "forms": [
+          [
+            "diminuir — diminuer · futur du subjonctif",
+            [
+              "diminuir",
+              "diminuir",
+              "diminuirmos",
+              "diminuírem"
+            ]
+          ]
+        ],
+        "note": "se + futur du subjonctif : diminuírem."
+      }
+    },
+    {
+      "id": 45,
+      "level": "B2",
+      "title": "La concurrence",
+      "focus": "Comparaison stratégique",
+      "sentences": [
+        {
+          "fr": "Notre offre se distingue par sa qualité.",
+          "target": "Nossa oferta se diferencia pela qualidade."
+        },
+        {
+          "fr": "Notre avantage distinctif est le service après-vente.",
+          "target": "Nosso diferencial é o pós-venda."
+        },
+        {
+          "fr": "Les actifs sont financés par des dettes et des capitaux propres.",
+          "target": "Os ativos são financiados por dívidas e patrimônio líquido."
+        }
+      ],
+      "nativeContext": "Nosso diferencial é o pós-venda.",
+      "gapWord": "diferencia",
+      "grammarNote": "diferenciar-se por : se distinguer par.",
+      "contextNote": "Diferencial : avantage distinctif ; pós-venda : service après-vente.",
+      "pedagogy": {
+        "usage": "Différenciation : caractéristique qui distingue une offre de ses concurrentes.",
+        "forms": [],
+        "note": "diferenciar-se por : se distinguer par."
+      }
+    },
+    {
+      "id": 46,
+      "level": "B2",
+      "title": "Les contrats",
+      "focus": "Obligation juridique",
+      "sentences": [
+        {
+          "fr": "Chaque partie doit respecter les clauses convenues.",
+          "target": "Cada parte deve respeitar as cláusulas acordadas."
+        },
+        {
+          "fr": "La clause prévoit une pénalité en cas de manquement.",
+          "target": "A cláusula prevê multa por descumprimento."
+        },
+        {
+          "fr": "Si les rendements diminuent, le risque de perte augmente.",
+          "target": "Se os retornos diminuírem, o risco de perda aumenta."
+        }
+      ],
+      "nativeContext": "A cláusula prevê multa por descumprimento.",
+      "gapWord": "deve",
+      "grammarNote": "dever + infinitif : obligation ; cláusulas acordadas : clauses convenues.",
+      "contextNote": "Prever : prévoir dans un contrat ; multa : pénalité ; descumprimento : non-respect.",
+      "pedagogy": {
+        "usage": "Contrat : une clause fixe un droit, une obligation ou une condition.",
+        "forms": [
+          [
+            "dever — devoir · présent",
+            [
+              "devo",
+              "deve",
+              "devemos",
+              "devem"
+            ]
+          ]
+        ],
+        "note": "dever + infinitif : obligation ; cláusulas acordadas : clauses convenues."
+      }
+    },
+    {
+      "id": 47,
+      "level": "B2",
+      "title": "Les litiges",
+      "focus": "Concession et résolution",
+      "sentences": [
+        {
+          "fr": "Malgré le désaccord, les parties ont trouvé un compromis.",
+          "target": "Apesar da divergência, as partes chegaram a um acordo por meio de concessões mútuas."
+        },
+        {
+          "fr": "Les parties ont recherché une solution négociée.",
+          "target": "As partes buscaram uma saída negociada."
+        },
+        {
+          "fr": "Notre offre se distingue par sa qualité.",
+          "target": "Nossa oferta se diferencia pela qualidade."
+        }
+      ],
+      "nativeContext": "As partes buscaram uma saída negociada.",
+      "gapWord": "chegaram",
+      "grammarNote": "apesar de + nom : malgré ; chegar a : parvenir à.",
+      "contextNote": "Saída negociada : solution négociée ; buscar : rechercher.",
+      "pedagogy": {
+        "usage": "Concession : le désaccord initial n’empêche pas un accord final.",
+        "forms": [],
+        "note": "apesar de + nom : malgré ; chegar a : parvenir à."
+      }
+    },
+    {
+      "id": 48,
+      "level": "B2",
+      "title": "La stratégie",
+      "focus": "Priorisation",
+      "sentences": [
+        {
+          "fr": "Il convient de privilégier les projets les plus utiles.",
+          "target": "Convém priorizar os projetos mais úteis."
+        },
+        {
+          "fr": "Il convient d’évaluer le coût d’opportunité.",
+          "target": "Cabe avaliar o custo de oportunidade."
+        },
+        {
+          "fr": "Nous accepterions ce prix si le délai était garanti.",
+          "target": "Aceitaríamos esse preço se o prazo fosse garantido."
+        }
+      ],
+      "nativeContext": "Cabe avaliar o custo de oportunidade.",
+      "gapWord": "Convém",
+      "grammarNote": "convém + infinitif : il convient de ; priorizar : privilégier.",
+      "contextNote": "Cabe + infinitif : il convient de ; custo de oportunidade : coût d’opportunité.",
+      "pedagogy": {
+        "usage": "Priorisation : comparer les options selon leur utilité et les ressources disponibles.",
+        "forms": [],
+        "note": "convém + infinitif : il convient de ; priorizar : privilégier."
+      }
+    },
+    {
+      "id": 49,
+      "level": "B2",
+      "title": "La productivité",
+      "focus": "Relation de cause",
+      "sentences": [
+        {
+          "fr": "L’automatisation permet de réduire les tâches répétitives.",
+          "target": "A automação permite reduzir as tarefas repetitivas."
+        },
+        {
+          "fr": "La mesure a libéré l’équipe des tâches manuelles.",
+          "target": "A medida liberou a equipe de tarefas manuais."
+        },
+        {
+          "fr": "Chaque partie doit respecter les clauses convenues.",
+          "target": "Cada parte deve respeitar as cláusulas acordadas."
+        }
+      ],
+      "nativeContext": "A medida liberou a equipe de tarefas manuais.",
+      "gapWord": "permite",
+      "grammarNote": "permitir + infinitif : permettre de ; reduzir : réduire.",
+      "contextNote": "Liberar alguém de : dispenser de ; tarefas manuais : tâches manuelles.",
+      "pedagogy": {
+        "usage": "Automatisation : distinguer le moyen technique du résultat obtenu.",
+        "forms": [
+          [
+            "reduzir — réduire · présent",
+            [
+              "reduzo",
+              "reduz",
+              "reduzimos",
+              "reduzem"
+            ]
+          ],
+          [
+            "permitir — permettre · présent",
+            [
+              "permito",
+              "permite",
+              "permitimos",
+              "permitem"
+            ]
+          ]
+        ],
+        "note": "permitir + infinitif : permettre de ; reduzir : réduire."
+      }
+    },
+    {
+      "id": 50,
+      "level": "B2",
+      "title": "Les données",
+      "focus": "Prudence analytique",
+      "sentences": [
+        {
+          "fr": "Une corrélation ne prouve pas une causalité.",
+          "target": "Uma correlação não comprova causalidade."
+        },
+        {
+          "fr": "Les données indiquent une tendance, pas une cause.",
+          "target": "Os dados apontam uma tendência, não uma causa."
+        },
+        {
+          "fr": "Malgré le désaccord, les parties ont trouvé un compromis.",
+          "target": "Apesar da divergência, as partes chegaram a um acordo por meio de concessões mútuas."
+        }
+      ],
+      "nativeContext": "Os dados apontam uma tendência, não uma causa.",
+      "gapWord": "comprova",
+      "grammarNote": "comprovar : prouver ; correlação : corrélation.",
+      "contextNote": "Apontar : indiquer sans démontrer ; tendência : tendance.",
+      "pedagogy": {
+        "usage": "Causalité : une association statistique ne suffit pas à démontrer une cause.",
+        "forms": [
+          [
+            "comprovar — prouver · présent",
+            [
+              "comprovo",
+              "comprova",
+              "comprovamos",
+              "comprovam"
+            ]
+          ]
+        ],
+        "note": "comprovar : prouver ; correlação : corrélation."
+      }
+    },
+    {
+      "id": 51,
+      "level": "B2",
+      "title": "La communication",
+      "focus": "Reformulation",
+      "sentences": [
+        {
+          "fr": "Autrement dit, nous devons revoir nos hypothèses.",
+          "target": "Em outras palavras, devemos rever nossas hipóteses."
+        },
+        {
+          "fr": "En résumé, nous devons revoir le périmètre.",
+          "target": "Em resumo, precisamos rever o escopo."
+        },
+        {
+          "fr": "Il convient de privilégier les projets les plus utiles.",
+          "target": "Convém priorizar os projetos mais úteis."
+        }
+      ],
+      "nativeContext": "Em resumo, precisamos rever o escopo.",
+      "gapWord": "devemos",
+      "grammarNote": "em outras palavras : reformulation ; rever : réexaminer.",
+      "contextNote": "Escopo : périmètre d’un projet ; rever : réexaminer.",
+      "pedagogy": {
+        "usage": "Reformulation : présenter la même idée sous une forme plus claire.",
+        "forms": [
+          [
+            "rever — réexaminer · présent",
+            [
+              "revejo",
+              "revê",
+              "revemos",
+              "reveem"
+            ]
+          ]
+        ],
+        "note": "em outras palavras : reformulation ; rever : réexaminer."
+      }
+    },
+    {
+      "id": 52,
+      "level": "B2",
+      "title": "La gestion des risques",
+      "focus": "Condition et prévention",
+      "sentences": [
+        {
+          "fr": "À moins que les risques soient maîtrisés, le projet sera reporté.",
+          "target": "A menos que os riscos sejam controlados, o projeto será adiado."
+        },
+        {
+          "fr": "Si le risque se concrétise, nous activerons le plan de secours.",
+          "target": "Caso o risco se concretize, acionaremos o plano de contingência."
+        },
+        {
+          "fr": "L’automatisation permet de réduire les tâches répétitives.",
+          "target": "A automação permite reduzir as tarefas repetitivas."
+        }
+      ],
+      "nativeContext": "Caso o risco se concretize, acionaremos o plano de contingência.",
+      "gapWord": "sejam",
+      "grammarNote": "a menos que + subjonctif : sejam ; será adiado : futur passif.",
+      "contextNote": "Caso + subjonctif : au cas où ; acionar : déclencher.",
+      "pedagogy": {
+        "usage": "Condition restrictive : la conséquence se produit sauf si la condition est remplie.",
+        "forms": [
+          [
+            "ser — être · subjonctif présent",
+            [
+              "seja",
+              "seja",
+              "sejamos",
+              "sejam"
+            ]
+          ]
+        ],
+        "note": "a menos que + subjonctif : sejam ; será adiado : futur passif."
+      }
+    },
+    {
+      "id": 53,
+      "level": "B2",
+      "title": "La politique monétaire",
+      "focus": "But et mécanisme",
+      "sentences": [
+        {
+          "fr": "La banque centrale relève ses taux afin de freiner l’inflation.",
+          "target": "O banco central eleva os juros para conter a inflação."
+        },
+        {
+          "fr": "Le taux Selic influence le coût du crédit au Brésil.",
+          "target": "A Selic influencia o custo do crédito no Brasil."
+        },
+        {
+          "fr": "Autrement dit, nous devons revoir nos hypothèses.",
+          "target": "Em outras palavras, devemos rever nossas hipóteses."
+        }
+      ],
+      "nativeContext": "A Selic influencia o custo do crédito no Brasil.",
+      "gapWord": "eleva",
+      "grammarNote": "para + infinitif : but ; conter : freiner.",
+      "contextNote": "Selic : taux directeur de référence brésilien ; custo do crédito : coût du crédit.",
+      "pedagogy": {
+        "usage": "Politique monétaire : le but indiqué est de freiner l’inflation.",
+        "forms": [
+          [
+            "conter — contenir, freiner · présent",
+            [
+              "contenho",
+              "contém",
+              "contemos",
+              "contêm"
+            ]
+          ]
+        ],
+        "note": "para + infinitif : but ; conter : freiner."
+      }
+    },
+    {
+      "id": 54,
+      "level": "B2",
+      "title": "Le commerce international",
+      "focus": "Concession",
+      "sentences": [
+        {
+          "fr": "Bien que les exportations progressent, le déficit persiste.",
+          "target": "Embora as exportações cresçam, o déficit persiste."
+        },
+        {
+          "fr": "Le solde commercial ne dit pas tout.",
+          "target": "O saldo comercial não conta toda a história."
+        },
+        {
+          "fr": "À moins que les risques soient maîtrisés, le projet sera reporté.",
+          "target": "A menos que os riscos sejam controlados, o projeto será adiado."
+        }
+      ],
+      "nativeContext": "O saldo comercial não conta toda a história.",
+      "gapWord": "cresçam",
+      "grammarNote": "embora + subjonctif : cresçam.",
+      "contextNote": "Saldo comercial : différence entre exportations et importations de biens.",
+      "pedagogy": {
+        "usage": "Concession économique : deux évolutions peuvent coexister malgré leur contraste.",
+        "forms": [
+          [
+            "crescer — croître · subjonctif présent",
+            [
+              "cresça",
+              "cresça",
+              "cresçamos",
+              "cresçam"
+            ]
+          ]
+        ],
+        "note": "embora + subjonctif : cresçam."
+      }
+    },
+    {
+      "id": 55,
+      "level": "C1",
+      "title": "Les devises",
+      "focus": "Hypothèse économique",
+      "sentences": [
+        {
+          "fr": "Une monnaie plus faible peut rendre les exportations moins chères.",
+          "target": "Uma moeda mais fraca pode baratear as exportações."
+        },
+        {
+          "fr": "La dépréciation du real renchérit les intrants importés.",
+          "target": "A desvalorização do real encarece os insumos importados."
+        },
+        {
+          "fr": "La croissance pourrait ralentir malgré la reprise de la demande.",
+          "target": "O crescimento poderia desacelerar apesar da recuperação da demanda."
+        }
+      ],
+      "nativeContext": "A desvalorização do real encarece os insumos importados.",
+      "gapWord": "baratear",
+      "grammarNote": "poder + infinitif : possibilité ; baratear : rendre moins cher.",
+      "contextNote": "Insumos : intrants ; encarecer : renchérir ; real : monnaie brésilienne.",
+      "pedagogy": {
+        "usage": "Change : une monnaie moins chère peut modifier le prix relatif des exportations.",
+        "forms": [
+          [
+            "poder — pouvoir · présent",
+            [
+              "posso",
+              "pode",
+              "podemos",
+              "podem"
+            ]
+          ]
+        ],
+        "note": "poder + infinitif : possibilité ; baratear : rendre moins cher."
+      }
+    },
+    {
+      "id": 56,
+      "level": "C1",
+      "title": "La fiscalité",
+      "focus": "Distinction",
+      "sentences": [
+        {
+          "fr": "Il faut distinguer le bénéfice imposable du résultat comptable.",
+          "target": "É preciso distinguir o lucro tributável do resultado contábil."
+        },
+        {
+          "fr": "Toute charge comptable n’est pas fiscalement déductible.",
+          "target": "Nem toda despesa contábil é dedutível para fins fiscais."
+        },
+        {
+          "fr": "La banque centrale relève ses taux afin de freiner l’inflation.",
+          "target": "O banco central eleva os juros para conter a inflação."
+        }
+      ],
+      "nativeContext": "Nem toda despesa contábil é dedutível para fins fiscais.",
+      "gapWord": "distinguir",
+      "grammarNote": "distinguir X de Y : distinguer ; lucro tributável : bénéfice imposable.",
+      "contextNote": "Dedutível : déductible ; para fins fiscais : à des fins fiscales.",
+      "pedagogy": {
+        "usage": "Fiscalité : le résultat comptable et la base imposable peuvent différer.",
+        "forms": [
+          [
+            "distinguir — distinguer · présent",
+            [
+              "distingo",
+              "distingue",
+              "distinguimos",
+              "distinguem"
+            ]
+          ]
+        ],
+        "note": "distinguir X de Y : distinguer ; lucro tributável : bénéfice imposable."
+      }
+    },
+    {
+      "id": 57,
+      "level": "C1",
+      "title": "La gouvernance",
+      "focus": "Responsabilité",
+      "sentences": [
+        {
+          "fr": "Le conseil veille à ce que les décisions soient transparentes.",
+          "target": "O conselho zela para que as decisões sejam transparentes."
+        },
+        {
+          "fr": "Il appartient au conseil de contrôler la gestion.",
+          "target": "Cabe ao conselho fiscalizar a gestão."
+        },
+        {
+          "fr": "Bien que les exportations progressent, le déficit persiste.",
+          "target": "Embora as exportações cresçam, o déficit persiste."
+        }
+      ],
+      "nativeContext": "Cabe ao conselho fiscalizar a gestão.",
+      "gapWord": "sejam",
+      "grammarNote": "zelar para que + subjonctif : sejam.",
+      "contextNote": "Cabe ao conselho : il revient au conseil ; fiscalizar : contrôler.",
+      "pedagogy": {
+        "usage": "Gouvernance : le conseil exerce une fonction de surveillance ou de direction selon le système.",
+        "forms": [
+          [
+            "ser — être · subjonctif présent",
+            [
+              "seja",
+              "seja",
+              "sejamos",
+              "sejam"
+            ]
+          ]
+        ],
+        "note": "zelar para que + subjonctif : sejam."
+      }
+    },
+    {
+      "id": 58,
+      "level": "C1",
+      "title": "L’éthique",
+      "focus": "Argumentation",
+      "sentences": [
+        {
+          "fr": "La rentabilité ne saurait justifier toutes les pratiques.",
+          "target": "A rentabilidade não pode justificar todas as práticas."
+        },
+        {
+          "fr": "On ne peut renoncer à l’intégrité au nom du profit.",
+          "target": "Não se pode abrir mão da integridade em nome do lucro."
+        },
+        {
+          "fr": "Une monnaie plus faible peut rendre les exportations moins chères.",
+          "target": "Uma moeda mais fraca pode baratear as exportações."
+        }
+      ],
+      "nativeContext": "Não se pode abrir mão da integridade em nome do lucro.",
+      "gapWord": "justificar",
+      "grammarNote": "não pode + infinitif : impossibilité ou interdiction ; justificar : justifier.",
+      "contextNote": "Abrir mão de : renoncer à ; em nome de : au nom de.",
+      "pedagogy": {
+        "usage": "Éthique : la rentabilité ne dispense pas de respecter les obligations morales ou légales.",
+        "forms": [
+          [
+            "justificar — justifier · présent",
+            [
+              "justifico",
+              "justifica",
+              "justificamos",
+              "justificam"
+            ]
+          ]
+        ],
+        "note": "não pode + infinitif : impossibilité ou interdiction ; justificar : justifier."
+      }
+    },
+    {
+      "id": 59,
+      "level": "C1",
+      "title": "Le développement durable",
+      "focus": "Arbitrage",
+      "sentences": [
+        {
+          "fr": "Il importe de concilier croissance et protection de l’environnement.",
+          "target": "É importante conciliar crescimento e proteção ambiental."
+        },
+        {
+          "fr": "Il faut tenir compte des externalités environnementales.",
+          "target": "É preciso levar em conta as externalidades ambientais."
+        },
+        {
+          "fr": "Il faut distinguer le bénéfice imposable du résultat comptable.",
+          "target": "É preciso distinguir o lucro tributável do resultado contábil."
+        }
+      ],
+      "nativeContext": "É preciso levar em conta as externalidades ambientais.",
+      "gapWord": "conciliar",
+      "grammarNote": "é importante + infinitif ; conciliar X com Y : concilier.",
+      "contextNote": "Levar em conta : prendre en compte ; externalidades : effets sur des tiers.",
+      "pedagogy": {
+        "usage": "Arbitrage : concilier des objectifs potentiellement concurrents.",
+        "forms": [
+          [
+            "conciliar — concilier · présent",
+            [
+              "concilio",
+              "concilia",
+              "conciliamos",
+              "conciliam"
+            ]
+          ]
+        ],
+        "note": "é importante + infinitif ; conciliar X com Y : concilier."
+      }
+    },
+    {
+      "id": 60,
+      "level": "C1",
+      "title": "La recherche",
+      "focus": "Réserve méthodologique",
+      "sentences": [
+        {
+          "fr": "Les résultats doivent être interprétés avec prudence.",
+          "target": "Os resultados devem ser interpretados com cautela."
+        },
+        {
+          "fr": "Les résultats ne sont pas nécessairement généralisables.",
+          "target": "Os achados não são necessariamente generalizáveis."
+        },
+        {
+          "fr": "Le conseil veille à ce que les décisions soient transparentes.",
+          "target": "O conselho zela para que as decisões sejam transparentes."
+        }
+      ],
+      "nativeContext": "Os achados não são necessariamente generalizáveis.",
+      "gapWord": "interpretados",
+      "grammarNote": "devem ser + participe : obligation passive.",
+      "contextNote": "Achados : résultats de recherche ; generalizáveis : généralisables.",
+      "pedagogy": {
+        "usage": "Prudence scientifique : ne pas généraliser au-delà de ce que les données permettent.",
+        "forms": [
+          [
+            "dever ser interpretado — devoir être interprété · présent",
+            [
+              "devo ser interpretado",
+              "deve ser interpretado",
+              "devemos ser interpretados",
+              "devem ser interpretados"
+            ]
+          ]
+        ],
+        "note": "Dever + ser + participe passé — devoir être : obligation à la voix passive. Devem ser interpretados = doivent être interprétés. Le participe s’accorde avec le sujet."
+      }
+    },
+    {
+      "id": 61,
+      "level": "C1",
+      "title": "Le leadership",
+      "focus": "Subordination et nuance",
+      "sentences": [
+        {
+          "fr": "Il est essentiel que chacun puisse exprimer ses réserves.",
+          "target": "É essencial que todos possam expressar suas ressalvas."
+        },
+        {
+          "fr": "Il est essentiel de donner la parole aux personnes en désaccord.",
+          "target": "É fundamental dar voz a quem discorda."
+        },
+        {
+          "fr": "Il importe de concilier croissance et protection de l’environnement.",
+          "target": "É importante conciliar crescimento e proteção ambiental."
+        }
+      ],
+      "nativeContext": "É fundamental dar voz a quem discorda.",
+      "gapWord": "possam",
+      "grammarNote": "é essencial que + subjonctif : possam.",
+      "contextNote": "Dar voz a : donner la parole à ; quem discorda : ceux qui ne sont pas d’accord.",
+      "pedagogy": {
+        "usage": "Délibération : permettre aux participants de formuler leurs objections.",
+        "forms": [
+          [
+            "poder — pouvoir · subjonctif présent",
+            [
+              "possa",
+              "possa",
+              "possamos",
+              "possam"
+            ]
+          ]
+        ],
+        "note": "é essencial que + subjonctif : possam."
+      }
+    },
+    {
+      "id": 62,
+      "level": "C1",
+      "title": "La médiation",
+      "focus": "Discours indirect",
+      "sentences": [
+        {
+          "fr": "Elle a expliqué qu’il aurait fallu consulter les équipes.",
+          "target": "Ela explicou que teria sido necessário consultar as equipes."
+        },
+        {
+          "fr": "L’impasse n’a été surmontée qu’après des concessions des deux côtés.",
+          "target": "O impasse só foi superado após concessões de ambos os lados."
+        },
+        {
+          "fr": "Les résultats doivent être interprétés avec prudence.",
+          "target": "Os resultados devem ser interpretados com cautela."
+        }
+      ],
+      "nativeContext": "O impasse só foi superado após concessões de ambos os lados.",
+      "gapWord": "teria",
+      "grammarNote": "teria sido necessário + infinitif : nécessité passée hypothétique.",
+      "contextNote": "Impasse : blocage ; concessões : concessions ; após : après.",
+      "pedagogy": {
+        "usage": "Regret ou nécessité passée : distinguer ce qui aurait été souhaitable de ce qui a réellement eu lieu.",
+        "forms": [],
+        "note": "teria sido necessário + infinitif : nécessité passée hypothétique."
+      }
+    },
+    {
+      "id": 63,
+      "level": "C1",
+      "title": "Les politiques publiques",
+      "focus": "Évaluation",
+      "sentences": [
+        {
+          "fr": "Encore faut-il que les mesures produisent les effets attendus.",
+          "target": "Ainda é preciso que as medidas produzam os efeitos esperados."
+        },
+        {
+          "fr": "Reste à savoir si la mesure produira ses effets.",
+          "target": "Resta saber se a medida surtirá efeito."
+        },
+        {
+          "fr": "Sans ce financement, le projet n’aurait pas abouti.",
+          "target": "Sem esse financiamento, o projeto não teria dado certo."
+        }
+      ],
+      "nativeContext": "Resta saber se a medida surtirá efeito.",
+      "gapWord": "produzam",
+      "grammarNote": "é preciso que + subjonctif : produzam.",
+      "contextNote": "Surtir efeito : produire un effet ; surtirá est au futur.",
+      "pedagogy": {
+        "usage": "Évaluation : distinguer l’objectif annoncé de l’effet réellement obtenu.",
+        "forms": [
+          [
+            "produzir — produire · subjonctif présent",
+            [
+              "produza",
+              "produza",
+              "produzamos",
+              "produzam"
+            ]
+          ]
+        ],
+        "note": "é preciso que + subjonctif : produzam."
+      }
+    },
+    {
+      "id": 64,
+      "level": "C1",
+      "title": "La démographie",
+      "focus": "Projection",
+      "sentences": [
+        {
+          "fr": "Le vieillissement pourrait peser sur les finances publiques.",
+          "target": "O envelhecimento poderia pressionar as finanças públicas."
+        },
+        {
+          "fr": "Le vieillissement tend à mettre le système de retraite sous pression.",
+          "target": "O envelhecimento tende a pressionar a previdência."
+        },
+        {
+          "fr": "Il est essentiel que chacun puisse exprimer ses réserves.",
+          "target": "É essencial que todos possam expressar suas ressalvas."
+        }
+      ],
+      "nativeContext": "O envelhecimento tende a pressionar a previdência.",
+      "gapWord": "poderia",
+      "grammarNote": "poderia + infinitif : projection incertaine.",
+      "contextNote": "Previdência : système de protection sociale, notamment retraite ici.",
+      "pedagogy": {
+        "usage": "Démographie : la projection reste incertaine et dépend de plusieurs facteurs.",
+        "forms": [
+          [
+            "poder — pouvoir · conditionnel",
+            [
+              "poderia",
+              "poderia",
+              "poderíamos",
+              "poderiam"
+            ]
+          ]
+        ],
+        "note": "poderia + infinitif : projection incertaine."
+      }
+    },
+    {
+      "id": 65,
+      "level": "C1",
+      "title": "Les inégalités",
+      "focus": "Argument nuancé",
+      "sentences": [
+        {
+          "fr": "Une croissance soutenue ne suffit pas à réduire les inégalités.",
+          "target": "Um crescimento sustentado não basta para reduzir as desigualdades."
+        },
+        {
+          "fr": "La croissance n’implique pas une meilleure répartition des revenus.",
+          "target": "Crescer não implica distribuir melhor a renda."
+        },
+        {
+          "fr": "Elle a expliqué qu’il aurait fallu consulter les équipes.",
+          "target": "Ela explicou que teria sido necessário consultar as equipes."
+        }
+      ],
+      "nativeContext": "Crescer não implica distribuir melhor a renda.",
+      "gapWord": "basta",
+      "grammarNote": "não basta para + infinitif : ne suffit pas à.",
+      "contextNote": "Implicar + infinitif : entraîner nécessairement ; renda : revenu.",
+      "pedagogy": {
+        "usage": "Inégalités : la croissance globale ne garantit pas une répartition plus équitable.",
+        "forms": [],
+        "note": "não basta para + infinitif : ne suffit pas à."
+      }
+    },
+    {
+      "id": 66,
+      "level": "C1",
+      "title": "La réglementation",
+      "focus": "Restriction",
+      "sentences": [
+        {
+          "fr": "Sous réserve d’autorisation, le projet pourra être lancé.",
+          "target": "Mediante autorização, o projeto poderá ser iniciado."
+        },
+        {
+          "fr": "Le projet est subordonné à l’obtention du permis.",
+          "target": "O projeto está condicionado à obtenção da licença."
+        },
+        {
+          "fr": "Encore faut-il que les mesures produisent les effets attendus.",
+          "target": "Ainda é preciso que as medidas produzam os efeitos esperados."
+        }
+      ],
+      "nativeContext": "O projeto está condicionado à obtenção da licença.",
+      "gapWord": "poderá",
+      "grammarNote": "mediante + nom : sous réserve de ; poderá ser + participe : futur passif.",
+      "contextNote": "Condicionado a : soumis à ; obtenção : obtention.",
+      "pedagogy": {
+        "usage": "Autorisation : l’action dépend d’une décision préalable.",
+        "forms": [
+          [
+            "poder ser iniciado — pouvoir être lancé · futur",
+            [
+              "poderei ser iniciado",
+              "poderá ser iniciado",
+              "poderemos ser iniciados",
+              "poderão ser iniciados"
+            ]
+          ]
+        ],
+        "note": "Mediante — moyennant, sous réserve de, selon le complément.\nPoderá ser + participe : possibilité future à la voix passive. O projeto poderá ser iniciado = Le projet pourra être lancé."
+      }
+    },
+    {
+      "id": 67,
+      "level": "C1",
+      "title": "La prospective",
+      "focus": "Scénarios",
+      "sentences": [
+        {
+          "fr": "Il serait imprudent d’écarter un scénario défavorable.",
+          "target": "Seria imprudente descartar um cenário desfavorável."
+        },
+        {
+          "fr": "On ne peut exclure une dégradation de la situation.",
+          "target": "Não se pode descartar uma piora do cenário."
+        },
+        {
+          "fr": "Le vieillissement pourrait peser sur les finances publiques.",
+          "target": "O envelhecimento poderia pressionar as finanças públicas."
+        }
+      ],
+      "nativeContext": "Não se pode descartar uma piora do cenário.",
+      "gapWord": "Seria",
+      "grammarNote": "seria + adjectif + infinitif : jugement hypothétique.",
+      "contextNote": "Descartar : exclure ; piora : détérioration.",
+      "pedagogy": {
+        "usage": "Scénario : ne pas confondre possibilité et prévision certaine.",
+        "forms": [
+          [
+            "ser — être · conditionnel",
+            [
+              "seria",
+              "seria",
+              "seríamos",
+              "seriam"
+            ]
+          ]
+        ],
+        "note": "seria + adjectif + infinitif : jugement hypothétique."
+      }
+    },
+    {
+      "id": 68,
+      "level": "C1",
+      "title": "La synthèse",
+      "focus": "Hiérarchisation",
+      "sentences": [
+        {
+          "fr": "Au-delà des chiffres, il faut examiner les facteurs structurels.",
+          "target": "Além dos números, é preciso examinar os fatores estruturais."
+        },
+        {
+          "fr": "Au vu des éléments probants, l’hypothèse mérite d’être revue.",
+          "target": "À luz das evidências, a hipótese merece revisão."
+        },
+        {
+          "fr": "Une croissance soutenue ne suffit pas à réduire les inégalités.",
+          "target": "Um crescimento sustentado não basta para reduzir as desigualdades."
+        }
+      ],
+      "nativeContext": "À luz das evidências, a hipótese merece revisão.",
+      "gapWord": "examinar",
+      "grammarNote": "além de : au-delà de ; é preciso + infinitif.",
+      "contextNote": "À luz de : à la lumière de ; merece revisão : mérite d’être réexaminée.",
+      "pedagogy": {
+        "usage": "Analyse : dépasser les chiffres pour examiner les mécanismes sous-jacents.",
+        "forms": [],
+        "note": "além de : au-delà de ; é preciso + infinitif."
+      }
+    },
+    {
+      "id": 69,
+      "level": "C1",
+      "title": "Le débat",
+      "focus": "Réfutation",
+      "sentences": [
+        {
+          "fr": "Cet argument repose sur une prémisse contestable.",
+          "target": "Esse argumento se baseia em uma premissa questionável."
+        },
+        {
+          "fr": "Même en admettant la prémisse, la conclusion n’en découle pas.",
+          "target": "Ainda que se admita a premissa, a conclusão não decorre dela."
+        },
+        {
+          "fr": "Il serait imprudent d’écarter un scénario défavorable.",
+          "target": "Seria imprudente descartar um cenário desfavorável."
+        }
+      ],
+      "nativeContext": "Ainda que se admita a premissa, a conclusão não decorre dela.",
+      "gapWord": "baseia",
+      "grammarNote": "basear-se em : se fonder sur.",
+      "contextNote": "Ainda que + subjonctif : même si ; decorre de : découle de.",
+      "pedagogy": {
+        "usage": "Argumentation : distinguer la prémisse de la conclusion qui en est tirée.",
+        "forms": [],
+        "note": "basear-se em : se fonder sur."
+      }
+    },
+    {
+      "id": 70,
+      "level": "C1",
+      "title": "La rédaction formelle",
+      "focus": "Registre soutenu",
+      "sentences": [
+        {
+          "fr": "Nous vous saurions gré de nous transmettre ces documents.",
+          "target": "Agradeceríamos que nos enviassem esses documentos."
+        },
+        {
+          "fr": "Nous vous prions de transmettre les documents.",
+          "target": "Solicitamos, por gentileza, o envio dos documentos."
+        },
+        {
+          "fr": "Au-delà des chiffres, il faut examiner les facteurs structurels.",
+          "target": "Além dos números, é preciso examinar os fatores estruturais."
+        }
+      ],
+      "nativeContext": "Solicitamos, por gentileza, o envio dos documentos.",
+      "gapWord": "enviassem",
+      "grammarNote": "agradeceríamos que + imparfait du subjonctif : enviassem.",
+      "contextNote": "Solicitamos : nous demandons, formel ; por gentileza : s’il vous plaît.",
+      "pedagogy": {
+        "usage": "Correspondance : la demande atténuée convient à un échange professionnel formel.",
+        "forms": [
+          [
+            "enviar — envoyer · imparfait du subjonctif",
+            [
+              "enviasse",
+              "enviasse",
+              "enviássemos",
+              "enviassem"
+            ]
+          ]
+        ],
+        "note": "agradeceríamos que + imparfait du subjonctif : enviassem."
+      }
+    },
+    {
+      "id": 71,
+      "level": "C1",
+      "title": "La prise de décision",
+      "focus": "Arbitrage complexe",
+      "sentences": [
+        {
+          "fr": "Il s’agit de déterminer si les avantages l’emportent sur les risques.",
+          "target": "Trata-se de determinar se os benefícios superam os riscos."
+        },
+        {
+          "fr": "La question est de savoir si le gain compense le risque.",
+          "target": "A questão é saber se o ganho compensa o risco."
+        },
+        {
+          "fr": "Je soulignerai d’abord les limites de cette approche.",
+          "target": "Destacarei primeiro as limitações dessa abordagem."
+        }
+      ],
+      "nativeContext": "A questão é saber se o ganho compensa o risco.",
+      "gapWord": "superam",
+      "grammarNote": "trata-se de + infinitif ; se : si dans une interrogation indirecte.",
+      "contextNote": "A questão é saber se : la question est de savoir si ; compensar : contrebalancer ou justifier le risque.",
+      "pedagogy": {
+        "usage": "Arbitrage : comparer les bénéfices et les risques sans présupposer le résultat.",
+        "forms": [],
+        "note": "trata-se de + infinitif ; se : si dans une interrogation indirecte."
+      }
+    },
+    {
+      "id": 72,
+      "level": "C1",
+      "title": "La synthèse finale",
+      "focus": "Concession et conclusion",
+      "sentences": [
+        {
+          "fr": "Quelles que soient les circonstances, notre analyse doit rester rigoureuse.",
+          "target": "Quaisquer que sejam as circunstâncias, nossa análise deve permanecer rigorosa."
+        },
+        {
+          "fr": "Si convaincantes que soient les données, un doute subsiste.",
+          "target": "Por mais convincentes que sejam os dados, há margem para dúvida."
+        },
+        {
+          "fr": "Cet argument repose sur une prémisse contestable.",
+          "target": "Esse argumento se baseia em uma premissa questionável."
+        }
+      ],
+      "nativeContext": "Por mais convincentes que sejam os dados, há margem para dúvida.",
+      "gapWord": "sejam",
+      "grammarNote": "quaisquer que sejam : concession au subjonctif.",
+      "contextNote": "Por mais + adjectif + que + subjonctif : concession ; sejam est le subjonctif de ser ; margem para dúvida : place au doute.",
+      "pedagogy": {
+        "usage": "Conclusion : maintenir la rigueur du raisonnement quelles que soient les circonstances.",
+        "forms": [
+          [
+            "ser — être · subjonctif présent",
+            [
+              "seja",
+              "seja",
+              "sejamos",
+              "sejam"
+            ]
+          ]
+        ],
+        "note": "quaisquer que sejam : concession au subjonctif."
+      }
+    }
+  ],
+  "secrets": [
+    {
+      "id": 101,
+      "unlockAt": 22,
+      "title": "🇵🇹 Portugal · Au café",
+      "description": "Portugais européen : pequeno-almoço, autocarro",
+      "sentences": [
+        {
+          "fr": "Je prends le petit-déjeuner à huit heures.",
+          "target": "Tomo o pequeno-almoço às oito horas."
+        },
+        {
+          "fr": "Je prends le bus pour Lisbonne.",
+          "target": "Apanho o autocarro para Lisboa."
+        }
+      ],
+      "gapWord": "Tomo",
+      "contextNote": "Pequeno-almoço : petit-déjeuner au Portugal ; apanhar o autocarro : prendre le bus. Au Brésil : café da manhã, pegar o ônibus.",
+      "reward": "Azulejo"
+    },
+    {
+      "id": 102,
+      "unlockAt": 54,
+      "title": "🇦🇴 Angola · À Luanda",
+      "description": "Découvrir le portugais angolais : transport et vie quotidienne",
+      "sentences": [
+        {
+          "fr": "Je vais au marché de Luanda.",
+          "target": "Vou ao mercado de Luanda."
+        },
+        {
+          "fr": "Nous allons prendre un candongueiro.",
+          "target": "Vamos apanhar um candongueiro."
+        }
+      ],
+      "gapWord": "Vou",
+      "contextNote": "Candongueiro : taxi collectif en Angola ; apanhar : prendre un transport.",
+      "reward": "Masque artisanal"
+    }
+  ],
+  "grading": {
+    "synonyms": [
+      [
+        "obrigado",
+        "obrigada"
+      ],
+      [
+        "ônibus",
+        "autocarro"
+      ]
+    ],
+    "extraSynonyms": [
+      [
+        "todos os dias",
+        "diariamente"
+      ],
+      [
+        "por isso",
+        "por essa razão"
+      ],
+      [
+        "em outras palavras",
+        "dito de outra forma"
+      ],
+      [
+        "apesar de",
+        "a despeito de"
+      ],
+      [
+        "tomar uma decisão",
+        "decidir"
+      ],
+      [
+        "guardar dinheiro",
+        "economizar dinheiro",
+        "poupar dinheiro"
+      ],
+      [
+        "taxa de juros",
+        "taxa de juro"
+      ],
+      [
+        "banheiro",
+        "casa de banho"
+      ],
+      [
+        "suco",
+        "sumo"
+      ],
+      [
+        "café da manhã",
+        "pequeno almoço"
+      ],
+      [
+        "equipe",
+        "equipa"
+      ]
+    ],
+    "nuances": [
+      [
+        "moro|vivo|resido|moramos|vivemos|residimos|mora|vive|reside",
+        "Morar indique le lieu de résidence ; viver peut aussi signifier vivre au sens large ; residir est plus formel."
+      ],
+      [
+        "obrigado|obrigada",
+        "Obrigado ou obrigada selon le genre de la personne qui remercie."
+      ],
+      [
+        "ônibus|autocarro",
+        "Ônibus est courant au Brésil ; autocarro au Portugal."
+      ],
+      [
+        "gosto|gostar|amo|amar",
+        "Gostar de exprime une préférence ou une affection ; amar exprime généralement un amour plus intense."
+      ],
+      [
+        "quero|querer|gostaria",
+        "Querer exprime une volonté ; gostaria de formule un souhait plus poli."
+      ],
+      [
+        "sou|ser|estou|estar",
+        "Ser caractérise ou identifie ; estar situe ou décrit un état. La distinction ne se réduit pas à permanent/temporaire."
+      ],
+      [
+        "tenho|ter|haver|há",
+        "Ter exprime notamment la possession ; haver peut exprimer l’existence ou servir d’auxiliaire."
+      ],
+      [
+        "falo|converso",
+        "Falar signifie parler ; conversar suppose généralement un échange."
+      ],
+      [
+        "oi|olá",
+        "Oi est courant et familier au Brésil ; olá est une salutation plus neutre."
+      ]
+    ],
+    "readings": {}
+  },
+  "rewards": {
+    "local": [
+      "Pandeiro",
+      "Samba",
+      "Ballon de football",
+      "Capoeira",
+      "Tasse de café",
+      "Frevo",
+      "Maillot du Brésil",
+      "Surf",
+      "Capybara"
+    ],
+    "secrets": [
+      "Azulejo",
+      "Masque artisanal"
+    ]
+  }
+}

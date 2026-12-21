@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Língua · Apprendre en explorant</title>
+  <meta name="theme-color" content="#7351e7">
+  <link rel="stylesheet" href="./src/styles/app.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body data-page="home">
+  <header class="topbar">
+    <div class="brand"><strong>língua<em>.</em></strong> <small>MODULAR</small></div>
+    <div class="topbar-right">
+      <span id="xpBadge" class="xp-pill">✦ 0 XP</span>
+      <button id="accountBtn" class="ghost-btn" type="button">Mon compte</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <nav class="nav" aria-label="Navigation">
+      <button data-page="home" class="active" type="button"><span aria-hidden="true">⌂</span>Accueil</button>
+      <button data-page="course" type="button"><span aria-hidden="true">▤</span>Formation</button>
+      <button data-page="character" type="button"><span aria-hidden="true">♙</span>Personnage</button>
+    </nav>
+
+    <section id="homeView" class="view">
+      <div class="panel hero-intro">
+        <small>UNE LANGUE. UN MONDE. UN AVENIR.</small>
+        <h1>Ton aventure commence ici.</h1>
+        <p>Choisis une langue, suis ton parcours personnalisé du A1 au C1 et collectionne tes récompenses culturelles en 3D.</p>
+      </div>
+      <section class="panel">
+        <div class="brand-hero"><b>língua<em>.</em></b><p>Apprendre en explorant.</p></div>
+        <h2>Choisis ta langue</h2>
+        <div id="languagesGrid" class="lang-grid"></div>
+      </section>
+    </section>
+
+    <section id="courseView" class="view hidden">
+      <div id="onboardHost" class="panel hidden"></div>
+      <div id="courseHost" class="panel"></div>
+    </section>
+
+    <section id="characterView" class="view hidden">
+      <div class="panel world-panel">
+        <div class="world-header">
+          <div>
+            <small>EXPLORATION 3D</small>
+            <h2 id="sceneTitle">Mon explorateur</h2>
+          </div>
+          <div class="controls">
+            <button id="modeWorldBtn" type="button">Panorama</button>
+            <button id="modeAvatarBtn" class="active" type="button">Personnage</button>
+            <button id="nightBtn" type="button">Jour / Nuit</button>
+            <button id="celebrateBtn" type="button">Célébration</button>
+          </div>
+        </div>
+        <div id="viewport3d" class="viewport3d"></div>
+        <div class="avatar-colors">
+          <label>Teint <input id="skinColor" type="color" value="#b8896d"></label>
+          <label>Tenue <input id="shirtColor" type="color" value="#50685c"></label>
+          <button id="conceptArtBtn" type="button" class="ghost-btn">Voir la maquette artistique</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Ma collection et récompenses</h2>
+        <div class="controls">
+          <select id="collectFilterLang">
+            <option value="all">Toutes les langues</option>
+          </select>
+          <input id="collectSearch" placeholder="Rechercher une récompense…">
+        </div>
+        <p id="collectCount" class="muted"></p>
+        <div id="collectionGrid" class="collection-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="artDialog" class="art-dialog">
+    <button id="closeArtBtn" type="button">Fermer ×</button>
+    <p>Maquette artistique — chargée à la demande.</p>
+    <img id="artImage" alt="Maquette artistique Língua">
+  </dialog>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

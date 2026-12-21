@@ -1,0 +1,274 @@
+import {
+  loadManifest,
+  loadLanguagePack,
+  loadRewardsMeta,
+  loadLocalState,
+  saveLocalState,
+  syncProgressServer,
+  resolveConceptArtUrl,
+} from './core/api.js';
+import { CourseJourney } from './course/journey.js';
+import { World3DViewer } from './world3d/viewer.js';
+
+const $ = (id) => document.getElementById(id);
+
+const state = loadLocalState();
+const packCache = new Map();
+let manifest = [];
+let rewardsMeta = null;
+let journey = null;
+let viewer = null;
+
+function showToast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => el.classList.add('hidden'), 3200);
+}
+
+function updateTheme(page) {
+  const active = manifest.find((m) => m.code === state.activeLang);
+  document.body.style.setProperty('--theme', page === 'home' ? '#7351e7' : active?.themeColor || '#7351e7');
+}
+
+function navigate(page) {
+  document.body.dataset.page = page;
+  document.querySelectorAll('.nav button').forEach((b) => {
+    b.classList.toggle('active', b.dataset.page === page);
+  });
+  $('homeView').classList.toggle('hidden', page !== 'home');
+  $('courseView').classList.toggle('hidden', page !== 'course');
+  $('characterView').classList.toggle('hidden', page !== 'character');
+  updateTheme(page);
+  if (page === 'character') {
+    viewer.init();
+    renderCollection();
+  }
+}
+
+async function selectLanguage(code) {
+  state.activeLang = code;
+  saveLocalState(state);
+  let pack = packCache.get(code);
+  if (!pack) {
+    pack = await loadLanguagePack(code);
+    packCache.set(code, pack);
+  }
+  viewer.city = pack.city || 'Tokyo';
+  journey.setPack(pack);
+  navigate('course');
+  journey.render();
+}
+
+function renderHomeGrid() {
+  const grid = $('languagesGrid');
+  grid.replaceChildren();
+  for (const item of manifest) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'lang-card';
+    btn.disabled = !item.enabled;
+    btn.innerHTML = `<span class="flag">${item.flag}</span><strong>${item.name}</strong><small>${item.enabled ? item.country : 'Coming soon'}</small>`;
+    if (item.enabled) {
+      btn.onclick = () => selectLanguage(item.code);
+    }
+    grid.append(btn);
+  }
+}
+
+function earnedRewardsSet() {
+  const earned = new Set(rewardsMeta.starterCosmetics || []);
+  for (const item of manifest.filter((m) => m.enabled)) {
+    const lp = state.progress[item.code];
+    if (!lp) continue;
+    const pack = packCache.get(item.code);
+    if (!pack) continue;
+    const common = rewardsMeta.commonSchedule || [];
+    const local = pack.rewards?.local || [];
+    for (const [idStr, ok] of Object.entries(lp.passed || {})) {
+      if (!ok) continue;
+      const id = Number(idStr);
+      if (id === 1) common.slice(0, 2).forEach((x) => earned.add(x));
+      else if (id <= 17 && common[id]) earned.add(common[id]);
+      if (id >= 2 && id <= local.length + 1) earned.add(local[id - 2]);
+      if (id >= 101) {
+        const sec = pack.secrets?.find((s) => s.id === id);
+        if (sec?.reward) earned.add(sec.reward);
+      }
+    }
+  }
+  return earned;
+}
+
+async function renderCollection() {
+  for (const item of manifest.filter((m) => m.enabled && !packCache.has(m.code))) {
+    packCache.set(item.code, await loadLanguagePack(item.code));
+  }
+  const filterSelect = $('collectFilterLang');
+  if (filterSelect.options.length === 1) {
+    for (const item of manifest.filter((m) => m.enabled)) {
+      filterSelect.add(new Option(item.name, item.code));
+    }
+  }
+
+  const allItems = [];
+  for (const name of rewardsMeta.starterCosmetics || []) {
+    allItems.push({ lang: 'Commun', code: 'common', name });
+  }
+  for (const name of rewardsMeta.commonSchedule || []) {
+    allItems.push({ lang: 'Commun', code: 'common', name });
+  }
+  for (const item of manifest.filter((m) => m.enabled)) {
+    const pack = packCache.get(item.code);
+    const uniqueNames = [...new Set([...(pack?.rewards?.local || []), ...(pack?.rewards?.secrets || [])])];
+    for (const name of uniqueNames) {
+      allItems.push({ lang: item.name, code: item.code, name });
+    }
+  }
+
+  const earned = earnedRewardsSet();
+  const filterCode = filterSelect.value;
+  const query = $('collectSearch').value.trim().toLowerCase();
+  const filtered = allItems.filter(
+    (entry) =>
+      (filterCode === 'all' || entry.code === filterCode) &&
+      (!query || `${entry.name} ${entry.lang}`.toLowerCase().includes(query))
+  );
+
+  $('collectCount').textContent = `${filtered.length} / ${allItems.length} entrées`;
+  const grid = $('collectionGrid');
+  grid.replaceChildren();
+  for (const entry of filtered) {
+    const unlocked = earned.has(entry.name);
+    const card = document.createElement('article');
+    card.className = `collect-card${unlocked ? '' : ' locked'}`;
+    const thumb = viewer.renderRewardThumb(entry.name);
+    if (thumb) {
+      const img = document.createElement('img');
+      img.src = thumb;
+      img.alt = entry.name;
+      card.append(img);
+    }
+    const meta = document.createElement('small');
+    meta.textContent = `${entry.lang} · ${unlocked ? 'Débloqué' : 'À débloquer'}`;
+    const title = document.createElement('strong');
+    title.textContent = entry.name;
+    const desc = document.createElement('small');
+    desc.textContent = rewardsMeta.descriptions?.[entry.name] || 'Récompense de progression.';
+    card.append(meta, title, desc);
+    grid.append(card);
+  }
+}
+
+async function boot() {
+  try {
+    [manifest, rewardsMeta] = await Promise.all([loadManifest(), loadRewardsMeta()]);
+  } catch (err) {
+    showToast(err.message);
+    return;
+  }
+
+  $('xpBadge').textContent = `✦ ${state.xp || 0} XP`;
+  viewer = new World3DViewer($('viewport3d'));
+  viewer.skinColor = state.appearance.skin;
+  viewer.shirtColor = state.appearance.shirt;
+  $('skinColor').value = state.appearance.skin;
+  $('shirtColor').value = state.appearance.shirt;
+
+  journey = new CourseJourney({
+    courseHost: $('courseHost'),
+    onboardHost: $('onboardHost'),
+    state,
+    rewardsMeta,
+    onProgressChange: () => {
+      $('xpBadge').textContent = `✦ ${state.xp || 0} XP`;
+      saveLocalState(state);
+      syncProgressServer(state);
+    },
+    onToast: showToast,
+  });
+
+  document.querySelectorAll('.nav button').forEach((btn) => {
+    btn.onclick = async () => {
+      if (btn.dataset.page === 'course' && !journey.pack) {
+        await selectLanguage(state.activeLang || 'pt');
+        return;
+      }
+      navigate(btn.dataset.page);
+    };
+  });
+
+  $('modeWorldBtn').onclick = () => {
+    viewer.mode = 'world';
+    $('modeWorldBtn').classList.add('active');
+    $('modeAvatarBtn').classList.remove('active');
+    $('sceneTitle').textContent = viewer.city;
+    viewer.rebuild(true);
+  };
+  $('modeAvatarBtn').onclick = () => {
+    viewer.mode = 'avatar';
+    $('modeAvatarBtn').classList.add('active');
+    $('modeWorldBtn').classList.remove('active');
+    $('sceneTitle').textContent = 'Mon explorateur';
+    viewer.rebuild(true);
+  };
+  $('nightBtn').onclick = () => {
+    viewer.night = !viewer.night;
+    viewer.applyLighting();
+  };
+  $('celebrateBtn').onclick = () => {
+    viewer.celebrating = !viewer.celebrating;
+    $('celebrateBtn').classList.toggle('active', viewer.celebrating);
+  };
+  $('skinColor').oninput = (e) => {
+    state.appearance.skin = e.target.value;
+    viewer.skinColor = e.target.value;
+    viewer.rebuild();
+    saveLocalState(state);
+  };
+  $('shirtColor').oninput = (e) => {
+    state.appearance.shirt = e.target.value;
+    viewer.shirtColor = e.target.value;
+    viewer.rebuild();
+    saveLocalState(state);
+  };
+  $('conceptArtBtn').onclick = () => {
+    $('artImage').src = resolveConceptArtUrl();
+    $('artDialog').showModal();
+  };
+  $('closeArtBtn').onclick = () => $('artDialog').close();
+  $('collectFilterLang').onchange = renderCollection;
+  $('collectSearch').oninput = renderCollection;
+
+  $('accountBtn').onclick = () => {
+    const [backdrop, sheet] = journey.createModal();
+    const h2 = document.createElement('h2');
+    h2.textContent = 'Mon compte et sauvegarde';
+    const info = document.createElement('p');
+    info.textContent = `XP total : ${state.xp || 0} · Langue active : ${state.activeLang}`;
+    const reset = document.createElement('button');
+    reset.type = 'button';
+    reset.textContent = 'Réinitialiser la progression';
+    reset.onclick = () => {
+      if (confirm('Effacer toute la progression locale ?')) {
+        localStorage.removeItem('lingua_modular_state_v1');
+        location.reload();
+      }
+    };
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'primary';
+    close.textContent = 'Fermer';
+    close.onclick = () => backdrop.remove();
+    const row = document.createElement('div');
+    row.className = 'controls';
+    row.append(reset, close);
+    sheet.append(h2, info, row);
+  };
+
+  renderHomeGrid();
+  navigate('home');
+}
+
+boot();

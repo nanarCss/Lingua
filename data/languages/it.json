@@ -1,0 +1,16 @@
+{
+  "code": "it",
+  "name": "Italien",
+  "fullName": "Italien",
+  "flag": "🇮🇹",
+  "country": "Italie",
+  "city": "Rome",
+  "locale": "it-IT",
+  "themeColor": "#39855c",
+  "enabled": false,
+  "script": "latin",
+  "grammarMode": "conjugation",
+  "levels": [],
+  "modules": [],
+  "secrets": []
+}
