@@ -2,7 +2,7 @@ services:
   lingua:
     build: .
     ports:
-      - "127.0.0.1:8080:8080"
+      - "${LINGUA_BIND_PORT:-2626}:8080"
     volumes:
       - lingua_data:/var/lib/lingua
     read_only: true
