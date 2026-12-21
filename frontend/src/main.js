@@ -24,6 +24,12 @@ import {
 } from './core/api.js';
 import { CourseJourney } from './course/journey.js';
 import { World3DViewer } from './world3d/viewer.js';
+import {
+  ANIMATION_CATALOG,
+  WORLD_DESTINATIONS,
+  equipSlotForName,
+  findAnimationIndex,
+} from './world3d/animations.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -212,8 +218,10 @@ function navigate(page) {
   $('adminView').classList.toggle('hidden', page !== 'admin');
   updateTheme(page);
   if (page === 'character') {
+    syncWorldExplorer();
     viewer.init();
-    renderCollection();
+    viewer.rebuild(true);
+    renderCharacterTabs();
   } else if (page === 'admin') {
     renderAdminPanel();
   }
@@ -244,7 +252,10 @@ async function selectLanguage(code) {
       return;
     }
   }
-  viewer.city = pack.city || 'Tokyo';
+  const destInfo = WORLD_DESTINATIONS[code];
+  viewer.langCode = code;
+  viewer.city = destInfo?.city || pack.city || 'Tokyo';
+  viewer.completedCount = countCompletedModules(code);
   journey.setPack(pack);
   updateSidebarSummary();
   navigate('course');
@@ -299,6 +310,149 @@ function earnedRewardsSet() {
   return earned;
 }
 
+let characterTab = 'cos';
+
+function countCompletedModules(code) {
+  const passed = state.progress?.[code]?.passed || {};
+  let n = 0;
+  while (passed[String(n + 1)]) n++;
+  return n;
+}
+
+function isAnimationName(name) {
+  const low = (name || '').toLowerCase();
+  if ((rewardsMeta?.starterAnimations || []).some((x) => x.toLowerCase() === low)) return true;
+  if (low.includes('animation') || low.includes('saut joie')) return true;
+  return ANIMATION_CATALOG.some((a) => a[0].toLowerCase() === low);
+}
+
+function syncWorldExplorer() {
+  const destSelect = $('worldDestSelect');
+  if (destSelect && destSelect.options.length === 0) {
+    for (const [code, info] of Object.entries(WORLD_DESTINATIONS)) {
+      destSelect.add(new Option(info.label, code));
+    }
+  }
+  const code = state.activeLang && WORLD_DESTINATIONS[state.activeLang] ? state.activeLang : 'pt';
+  if (destSelect) destSelect.value = code;
+  const dest = WORLD_DESTINATIONS[code] || WORLD_DESTINATIONS.pt;
+  const done = countCompletedModules(code);
+  const packItem = manifest.find((m) => m.code === code);
+  const total = packItem?.counts?.reduce((a, b) => a + b, 0) || (code === 'pt' ? 72 : code === 'es' ? 64 : 80);
+
+  viewer.langCode = code;
+  viewer.city = dest.city;
+  viewer.completedCount = done;
+  viewer.region = $('worldRegionSelect')?.value || 'all';
+
+  $('sceneTitle').textContent = viewer.mode === 'world' ? dest.city : 'Mon explorateur';
+  const regionWrap = $('worldRegionWrap');
+  if (regionWrap) regionWrap.classList.toggle('hidden', code !== 'pt');
+
+  const pct = Math.min(100, Math.round((done / Math.max(1, total)) * 100));
+  if ($('worldBuildLabel')) {
+    $('worldBuildLabel').textContent = `Construction du monde (${dest.city}) · ${pct} % (${done} / ${total} modules validés)`;
+  }
+  if ($('worldBuildProgress')) $('worldBuildProgress').value = pct;
+
+  const disc = $('worldDiscoveries');
+  if (disc) {
+    disc.replaceChildren();
+    const list =
+      code === 'pt' && dest.landmarks
+        ? (viewer.region === 'all' ? Object.values(dest.landmarks).flat() : dest.landmarks[viewer.region] || [])
+        : dest.landmarks || [];
+    list.forEach(([at, name], idx) => {
+      const unlocked = idx === 0 || done >= at;
+      const pill = document.createElement('span');
+      pill.className = `discovery-pill${unlocked ? '' : ' locked'}`;
+      pill.textContent = unlocked ? `✓ ${name}` : `🔒 ${name}`;
+      disc.append(pill);
+    });
+  }
+}
+
+function renderCharacterTabs() {
+  $('tabCosmeticsBtn')?.classList.toggle('primary', characterTab === 'cos');
+  $('tabAnimationsBtn')?.classList.toggle('primary', characterTab === 'ani');
+  $('cosmeticsPane')?.classList.toggle('hidden', characterTab !== 'cos');
+  $('animationsPane')?.classList.toggle('hidden', characterTab !== 'ani');
+  if (characterTab === 'cos') renderCollection();
+  else renderAnimationsTab();
+}
+
+function renderAnimationsTab() {
+  const earned = earnedRewardsSet();
+  const grid = $('animationsGrid');
+  if (!grid) return;
+  grid.replaceChildren();
+
+  const celeb = state.appearance?.celebration || 'Bellingham';
+  if ($('animStatus')) {
+    $('animStatus').textContent = `Célébration équipée : ${celeb} · Choisis une animation débloquée pour la jouer sur ton personnage.`;
+  }
+
+  const starters = new Set((rewardsMeta?.starterAnimations || []).map((x) => x.toLowerCase()));
+  const seen = new Set();
+  const candidates = [...(rewardsMeta?.starterAnimations || [])];
+  for (const name of rewardsMeta?.commonSchedule || []) {
+    if (isAnimationName(name)) candidates.push(name);
+  }
+  for (const [animName, kind] of ANIMATION_CATALOG) {
+    if (kind === 'human' && !candidates.some((c) => c.toLowerCase() === animName.toLowerCase())) {
+      candidates.push(animName);
+    }
+  }
+
+  for (const name of candidates) {
+    const low = name.toLowerCase();
+    if (seen.has(low)) continue;
+    seen.add(low);
+    const unlocked = starters.has(low) || earned.has(name);
+    const idx = findAnimationIndex(name);
+    const card = document.createElement('article');
+    card.className = `collect-card${unlocked ? '' : ' locked'}${celeb.toLowerCase() === low ? ' equipped' : ''}`;
+    const meta = document.createElement('small');
+    meta.textContent = unlocked ? (starters.has(low) ? 'De base' : 'Débloquée') : 'À débloquer';
+    const title = document.createElement('strong');
+    title.textContent = name;
+    card.append(meta, title);
+
+    if (unlocked) {
+      const actions = document.createElement('div');
+      actions.className = 'controls';
+      const playBtn = document.createElement('button');
+      playBtn.type = 'button';
+      playBtn.textContent = '▶ Jouer';
+      playBtn.onclick = () => {
+        viewer.mode = 'avatar';
+        viewer.celebrating = false;
+        viewer.animIndex = idx;
+        $('modeAvatarBtn')?.classList.add('active');
+        $('modeWorldBtn')?.classList.remove('active');
+        $('celebrateBtn')?.classList.remove('active');
+        $('sceneTitle').textContent = 'Mon explorateur';
+        viewer.rebuild(true);
+        showToast(`Animation : ${name}`);
+      };
+      const setBtn = document.createElement('button');
+      setBtn.type = 'button';
+      setBtn.className = celeb.toLowerCase() === low ? 'primary' : '';
+      setBtn.textContent = celeb.toLowerCase() === low ? '★ Célébration' : 'Célébration';
+      setBtn.onclick = () => {
+        state.appearance.celebration = name;
+        viewer.celebrationIndex = idx;
+        persistState();
+        renderAnimationsTab();
+        showToast(`Célébration définie : ${name}`);
+      };
+      actions.append(playBtn, setBtn);
+      card.append(actions);
+    }
+    grid.append(card);
+  }
+}
+
 async function renderCollection() {
   for (const item of manifest.filter((m) => m.enabled && !packCache.has(m.code))) {
     try {
@@ -308,10 +462,20 @@ async function renderCollection() {
     }
   }
   const filterSelect = $('collectFilterLang');
-  if (filterSelect.options.length === 1) {
+  if (filterSelect.options.length <= 2) {
     for (const item of manifest.filter((m) => m.enabled)) {
-      filterSelect.add(new Option(item.name, item.code));
+      if (![...filterSelect.options].some((o) => o.value === item.code)) {
+        filterSelect.add(new Option(item.name, item.code));
+      }
     }
+  }
+
+  const eq = (state.appearance.equipped ??= { body: 'T-shirt', legs: 'Pantalon', feet: 'Baskets' });
+  if ($('equippedSummary')) {
+    const activeItems = Object.values(eq).filter(Boolean);
+    $('equippedSummary').textContent = activeItems.length
+      ? `Tenue équipée : ${activeItems.join(' · ')}`
+      : 'Aucun cosmétique équipé.';
   }
 
   const allItems = [];
@@ -319,13 +483,13 @@ async function renderCollection() {
     allItems.push({ lang: 'Commun', code: 'common', name });
   }
   for (const name of rewardsMeta.commonSchedule || []) {
-    allItems.push({ lang: 'Commun', code: 'common', name });
+    if (!isAnimationName(name)) allItems.push({ lang: 'Commun', code: 'common', name });
   }
   for (const item of manifest.filter((m) => m.enabled)) {
     const pack = packCache.get(item.code);
     const uniqueNames = [...new Set([...(pack?.rewards?.local || []), ...(pack?.rewards?.secrets || [])])];
     for (const name of uniqueNames) {
-      allItems.push({ lang: item.name, code: item.code, name });
+      if (!isAnimationName(name)) allItems.push({ lang: item.name, code: item.code, name });
     }
   }
 
@@ -338,13 +502,15 @@ async function renderCollection() {
       (!query || `${entry.name} ${entry.lang}`.toLowerCase().includes(query))
   );
 
-  $('collectCount').textContent = `${filtered.length} / ${allItems.length} entrées`;
+  $('collectCount').textContent = `${filtered.length} / ${allItems.length} objets et cosmétiques`;
   const grid = $('collectionGrid');
   grid.replaceChildren();
   for (const entry of filtered) {
     const unlocked = earned.has(entry.name);
+    const slot = equipSlotForName(entry.name);
+    const isEquipped = !!slot && eq[slot] === entry.name;
     const card = document.createElement('article');
-    card.className = `collect-card${unlocked ? '' : ' locked'}`;
+    card.className = `collect-card${unlocked ? '' : ' locked'}${isEquipped ? ' equipped' : ''}`;
     const thumb = viewer.renderRewardThumb(entry.name);
     if (thumb) {
       const img = document.createElement('img');
@@ -359,6 +525,26 @@ async function renderCollection() {
     const desc = document.createElement('small');
     desc.textContent = rewardsMeta.descriptions?.[entry.name] || 'Récompense de progression.';
     card.append(meta, title, desc);
+
+    if (unlocked && slot) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = isEquipped ? 'primary' : '';
+      btn.textContent = isEquipped ? 'Équipé ✓' : 'Équiper';
+      btn.onclick = () => {
+        if (eq[slot] === entry.name) delete eq[slot];
+        else eq[slot] = entry.name;
+        viewer.equipped = eq;
+        viewer.mode = 'avatar';
+        $('modeAvatarBtn')?.classList.add('active');
+        $('modeWorldBtn')?.classList.remove('active');
+        $('sceneTitle').textContent = 'Mon explorateur';
+        viewer.rebuild();
+        persistState();
+        renderCollection();
+      };
+      card.append(btn);
+    }
     grid.append(card);
   }
 }
@@ -508,12 +694,121 @@ async function renderAdminPanel() {
   }
 }
 
+function showRewardUnlockedModal(modId, unlocked) {
+  if (!unlocked?.length) return;
+  viewer.celebrating = true;
+  const [backdrop, sheet] = journey.createModal();
+  const ey = document.createElement('small');
+  ey.className = 'eyebrow';
+  ey.textContent = `MODULE ${modId} VALIDÉ · RÉCOMPENSE DÉBLOQUÉE`;
+  const h2 = document.createElement('h2');
+  h2.textContent = unlocked.join(' & ');
+  sheet.append(ey, h2);
+
+  for (const name of unlocked) {
+    const thumb = viewer.initialized ? viewer.renderRewardThumb(name) : '';
+    if (thumb) {
+      const img = document.createElement('img');
+      img.className = 'reward-modal-thumb';
+      img.src = thumb;
+      img.alt = name;
+      sheet.append(img);
+    }
+    const p = document.createElement('p');
+    p.textContent = rewardsMeta?.descriptions?.[name] || `${name} est maintenant disponible dans Monde & Personnage.`;
+    sheet.append(p);
+  }
+
+  const row = document.createElement('div');
+  row.className = 'controls';
+  const viewBtn = document.createElement('button');
+  viewBtn.type = 'button';
+  viewBtn.textContent = 'Voir dans Monde & Personnage';
+  viewBtn.onclick = () => {
+    backdrop.remove();
+    navigate('character');
+  };
+  const okBtn = document.createElement('button');
+  okBtn.type = 'button';
+  okBtn.className = 'primary';
+  okBtn.textContent = 'Continuer (+50 XP)';
+  okBtn.onclick = () => backdrop.remove();
+  row.append(viewBtn, okBtn);
+  sheet.append(row);
+}
+
+function showExplorerTutorial() {
+  const [backdrop, sheet] = journey.createModal();
+  let step = 0;
+  const draw = () => {
+    sheet.replaceChildren();
+    const ey = document.createElement('small');
+    ey.className = 'eyebrow';
+    ey.textContent = 'TUTORIEL EXPLORATEUR';
+    sheet.append(ey);
+
+    if (step === 0) {
+      const h2 = document.createElement('h2');
+      h2.textContent = 'Une langue. Un monde. Un avenir.';
+      const p = document.createElement('p');
+      p.textContent = '1. Choisis une langue pour personnaliser ton parcours (métier, diagnostic A0→C1). 2. Valide tes modules pour construire les monuments de chaque pays en 3D et débloquer tenues, objets et animations.';
+      sheet.append(h2, p);
+    } else {
+      const h2 = document.createElement('h2');
+      h2.textContent = 'Personnalise ton explorateur';
+      const p = document.createElement('p');
+      p.textContent = 'Choisis tes couleurs de départ (modifiables à tout moment dans Monde & Personnage).';
+      const colors = document.createElement('div');
+      colors.className = 'avatar-colors';
+      for (const [key, label] of [['skin', 'Teint'], ['shirt', 'Tenue'], ['hair', 'Cheveux']]) {
+        const lbl = document.createElement('label');
+        lbl.textContent = label + ' ';
+        const inp = document.createElement('input');
+        inp.type = 'color';
+        inp.value = state.appearance[key] || '#50685c';
+        inp.oninput = (e) => {
+          state.appearance[key] = e.target.value;
+          applyLoadedState();
+          viewer.rebuild();
+          persistState();
+        };
+        lbl.append(inp);
+        colors.append(lbl);
+      }
+      sheet.append(h2, p, colors);
+    }
+
+    const row = document.createElement('div');
+    row.className = 'controls';
+    if (step === 0) {
+      const next = document.createElement('button');
+      next.type = 'button';
+      next.className = 'primary';
+      next.textContent = 'Personnaliser mon explorateur ›';
+      next.onclick = () => { step = 1; draw(); };
+      row.append(next);
+    }
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = step === 1 ? 'primary' : '';
+    close.textContent = step === 1 ? 'C’est parti !' : 'Fermer';
+    close.onclick = () => backdrop.remove();
+    row.append(close);
+    sheet.append(row);
+  };
+  draw();
+}
+
 function applyLoadedState() {
   $('xpBadge').textContent = `✦ ${state.xp || 0} XP`;
   viewer.skinColor = state.appearance.skin;
   viewer.shirtColor = state.appearance.shirt;
+  viewer.hairColor = state.appearance.hair || '#2c221e';
+  viewer.equipped = state.appearance.equipped || { body: 'T-shirt', legs: 'Pantalon', feet: 'Baskets' };
+  viewer.celebrationIndex = findAnimationIndex(state.appearance.celebration || 'Bellingham');
   $('skinColor').value = state.appearance.skin;
   $('shirtColor').value = state.appearance.shirt;
+  if ($('hairColor')) $('hairColor').value = viewer.hairColor;
   journey.state = state;
 }
 
@@ -565,9 +860,11 @@ async function boot() {
     onProgressChange: () => {
       $('xpBadge').textContent = `✦ ${state.xp || 0} XP`;
       updateSidebarSummary();
+      syncWorldExplorer();
       persistState();
     },
     onToast: showToast,
+    onRewardUnlocked: (modId, unlocked) => showRewardUnlockedModal(modId, unlocked),
   });
   applyLoadedState();
 
@@ -650,6 +947,8 @@ async function boot() {
     };
   });
 
+  $('tutorialBtn').onclick = () => showExplorerTutorial();
+
   $('modeWorldBtn').onclick = () => {
     viewer.mode = 'world';
     $('modeWorldBtn').classList.add('active');
@@ -664,6 +963,7 @@ async function boot() {
     $('sceneTitle').textContent = 'Mon explorateur';
     viewer.rebuild(true);
   };
+  $('recenterBtn').onclick = () => viewer.recenter();
   $('nightBtn').onclick = () => {
     viewer.night = !viewer.night;
     viewer.applyLighting();
@@ -671,7 +971,26 @@ async function boot() {
   $('celebrateBtn').onclick = () => {
     viewer.celebrating = !viewer.celebrating;
     $('celebrateBtn').classList.toggle('active', viewer.celebrating);
+    if (viewer.celebrating && viewer.mode !== 'avatar') {
+      viewer.mode = 'avatar';
+      $('modeAvatarBtn').classList.add('active');
+      $('modeWorldBtn').classList.remove('active');
+      $('sceneTitle').textContent = 'Mon explorateur';
+      viewer.rebuild(true);
+    }
   };
+  $('worldDestSelect').onchange = (e) => {
+    state.activeLang = e.target.value;
+    syncWorldExplorer();
+    viewer.rebuild(true);
+    persistState();
+  };
+  $('worldRegionSelect').onchange = () => {
+    syncWorldExplorer();
+    viewer.rebuild(true);
+  };
+  $('tabCosmeticsBtn').onclick = () => { characterTab = 'cos'; renderCharacterTabs(); };
+  $('tabAnimationsBtn').onclick = () => { characterTab = 'ani'; renderCharacterTabs(); };
   $('skinColor').oninput = (e) => {
     state.appearance.skin = e.target.value;
     viewer.skinColor = e.target.value;
@@ -681,6 +1000,12 @@ async function boot() {
   $('shirtColor').oninput = (e) => {
     state.appearance.shirt = e.target.value;
     viewer.shirtColor = e.target.value;
+    viewer.rebuild();
+    persistState();
+  };
+  $('hairColor').oninput = (e) => {
+    state.appearance.hair = e.target.value;
+    viewer.hairColor = e.target.value;
     viewer.rebuild();
     persistState();
   };
@@ -768,6 +1093,64 @@ async function boot() {
       pwSection.append(pwTitle, form);
       sheet.append(pwSection);
     }
+
+    const backupSection = document.createElement('section');
+    backupSection.className = 'card-box backup-section';
+    const bTitle = document.createElement('h3');
+    bTitle.textContent = 'Sauvegarde portable (JSON)';
+    const bHint = document.createElement('p');
+    bHint.className = 'muted';
+    bHint.textContent = 'Exporte ou restaure ta progression et ton explorateur au format Lingua.';
+    const bRow = document.createElement('div');
+    bRow.className = 'controls';
+    const exportBtn = document.createElement('button');
+    exportBtn.type = 'button';
+    exportBtn.textContent = 'Exporter sauvegarde JSON';
+    exportBtn.onclick = () => {
+      const payload = {
+        app: 'Lingua',
+        schema: 2,
+        exportedAt: new Date().toISOString(),
+        state,
+      };
+      const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `lingua-sauvegarde-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Sauvegarde JSON exportée.');
+    };
+    const importBtn = document.createElement('button');
+    importBtn.type = 'button';
+    importBtn.textContent = 'Importer sauvegarde JSON';
+    const fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.accept = 'application/json,.json';
+    fileInput.className = 'hidden';
+    importBtn.onclick = () => fileInput.click();
+    fileInput.onchange = async () => {
+      const file = fileInput.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        const imported = parsed?.app === 'Lingua' && parsed?.state && typeof parsed.state === 'object' ? parsed.state : null;
+        if (!imported || typeof imported.progress !== 'object') {
+          throw new Error('Fichier de sauvegarde Lingua invalide.');
+        }
+        state = { ...defaultState(), ...imported };
+        applyLoadedState();
+        updateSidebarSummary();
+        persistState();
+        backdrop.remove();
+        showToast('Sauvegarde restaurée et synchronisée.');
+      } catch (err) {
+        showToast(err.message || 'Import impossible.');
+      }
+    };
+    bRow.append(exportBtn, importBtn, fileInput);
+    backupSection.append(bTitle, bHint, bRow);
+    sheet.append(backupSection);
 
     const reset = document.createElement('button');
     reset.type = 'button';

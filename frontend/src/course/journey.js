@@ -13,14 +13,54 @@ import {
   isExamPassed,
 } from './grading.js';
 
+const DOMAIN_VOCAB = {
+  'Data et IA': {
+    pt: [['dados', 'données'], ['projeto', 'projet'], ['modelo', 'modèle'], ['Eu trabalho com dados.', 'Je travaille avec des données.'], ['Eu gosto de tecnologia.', 'J’aime la technologie.']],
+    es: [['datos', 'données'], ['proyecto', 'projet'], ['modelo', 'modèle'], ['Trabajo con datos.', 'Je travaille avec des données.'], ['Me gusta la tecnología.', 'J’aime la technologie.']],
+    en: [['data', 'données'], ['project', 'projet'], ['model', 'modèle'], ['I work with data.', 'Je travaille avec des données.'], ['I enjoy technology.', 'J’aime la technologie.']],
+    ja: [['データ (dēta)', 'données'], ['プロジェクト (purojekuto)', 'projet'], ['モデル (moderu)', 'modèle'], ['私はデータを分析します。', 'J’analyse des données.'], ['テクノロジーが好きです。', 'J’aime la technologie.']],
+  },
+  'Informatique et cybersécurité': {
+    pt: [['software', 'logiciel'], ['segurança', 'sécurité'], ['rede', 'réseau'], ['Eu trabalho com segurança digital.', 'Je travaille en cybersécurité.'], ['Eu protejo os sistemas.', 'Je protège les systèmes.']],
+    es: [['software', 'logiciel'], ['seguridad', 'sécurité'], ['red', 'réseau'], ['Trabajo en ciberseguridad.', 'Je travaille en cybersécurité.'], ['Protejo los sistemas.', 'Je protège les systèmes.']],
+    en: [['software', 'logiciel'], ['security', 'sécurité'], ['network', 'réseau'], ['I work in cybersecurity.', 'Je travaille en cybersécurité.'], ['I protect systems and data.', 'Je protège les systèmes et données.']],
+    ja: [['システム (shisutemu)', 'système'], ['セキュリティ (sekyuriti)', 'sécurité'], ['ネットワーク (nettowāku)', 'réseau'], ['システムを守ります。', 'Je protège les systèmes.'], ['毎日テストします。', 'Je teste chaque jour.']],
+  },
+  'Finance et comptabilité': {
+    pt: [['dinheiro', 'argent'], ['conta', 'compte'], ['custo', 'coût'], ['Eu trabalho com finanças.', 'Je travaille dans la finance.'], ['Eu analiso o orçamento.', 'J’analyse le budget.']],
+    es: [['dinero', 'argent'], ['cuenta', 'compte'], ['coste', 'coût'], ['Trabajo en finanzas.', 'Je travaille dans la finance.'], ['Analizo el presupuesto.', 'J’analyse le budget.']],
+    en: [['budget', 'budget'], ['account', 'compte'], ['cost', 'coût'], ['I work in finance.', 'Je travaille dans la finance.'], ['I review quarterly accounts.', 'J’examine les comptes trimestriels.']],
+    ja: [['会計 (kaikei)', 'comptabilité'], ['予算 (yosan)', 'budget'], ['費用 (hiyō)', 'coût'], ['会計の仕事をしています。', 'Je travaille en comptabilité.'], ['予算を確認します。', 'Je vérifie le budget.']],
+  },
+  'Commerce et marketing': {
+    pt: [['cliente', 'client'], ['produto', 'produit'], ['venda', 'vente'], ['Eu trabalho com vendas.', 'Je travaille dans la vente.'], ['Eu gosto de marketing.', 'J’aime le marketing.']],
+    es: [['cliente', 'client'], ['producto', 'produit'], ['venta', 'vente'], ['Trabajo en ventas.', 'Je travaille dans la vente.'], ['Me gusta el marketing.', 'J’aime le marketing.']],
+    en: [['client', 'client'], ['product', 'produit'], ['campaign', 'campagne'], ['I work with clients.', 'Je travaille avec des clients.'], ['I launch product campaigns.', 'Je lance des campagnes produit.']],
+    ja: [['お客様 (okyakusama)', 'client'], ['製品 (seihin)', 'produit'], ['販売 (hanbai)', 'vente'], ['お客様と話します。', 'Je parle avec les clients.'], ['新しい製品を紹介します。', 'Je présente un nouveau produit.']],
+  },
+  'Art et création': {
+    pt: [['arte', 'art'], ['música', 'musique'], ['obra', 'œuvre'], ['Eu trabalho com arte.', 'Je travaille dans l’art.'], ['Eu gosto de design.', 'J’aime le design.']],
+    es: [['arte', 'art'], ['música', 'musique'], ['obra', 'œuvre'], ['Trabajo en arte y diseño.', 'Je travaille dans l’art et le design.'], ['Me gusta la música.', 'J’aime la musique.']],
+    en: [['art', 'art'], ['design', 'design'], ['studio', 'atelier'], ['I work in creative design.', 'Je travaille dans le design créatif.'], ['I explore visual arts.', 'J’explore les arts visuels.']],
+    ja: [['デザイン (dezain)', 'design'], ['音楽 (ongaku)', 'musique'], ['作品 (sakuhin)', 'œuvre'], ['デザインを作ります。', 'Je crée des designs.'], ['日本の美術が好きです。', 'J’aime l’art japonais.']],
+  },
+  Autre: {
+    pt: [['trabalho', 'travail'], ['empresa', 'entreprise'], ['equipe', 'équipe'], ['Eu trabalho em uma empresa.', 'Je travaille dans une entreprise.'], ['Eu gosto do meu trabalho.', 'J’aime mon travail.']],
+    es: [['trabajo', 'travail'], ['empresa', 'entreprise'], ['equipo', 'équipe'], ['Trabajo en una empresa.', 'Je travaille dans une entreprise.'], ['Me gusta mi trabajo.', 'J’aime mon travail.']],
+    en: [['work', 'travail'], ['company', 'entreprise'], ['team', 'équipe'], ['I work in a team.', 'Je travaille en équipe.'], ['I enjoy learning.', 'J’aime apprendre.']],
+    ja: [['仕事 (shigoto)', 'travail'], ['会社 (kaisha)', 'entreprise'], ['チーム (chīmu)', 'équipe'], ['会社で働いています。', 'Je travaille en entreprise.'], ['チームと協力します。', 'Je collabore avec l’équipe.']],
+  },
+};
+
 export class CourseJourney {
-  constructor({ courseHost, onboardHost, state, rewardsMeta, onProgressChange, onToast }) {
+  constructor({ courseHost, onboardHost, state, rewardsMeta, onProgressChange, onToast, onRewardUnlocked }) {
     this.courseHost = courseHost;
     this.onboardHost = onboardHost;
     this.state = state;
     this.rewardsMeta = rewardsMeta;
     this.onProgressChange = onProgressChange;
     this.onToast = onToast;
+    this.onRewardUnlocked = onRewardUnlocked;
 
     this.pack = null;
     this.screen = 'home'; // 'home' | 'level' | 'module' | 'writing'
@@ -86,6 +126,7 @@ export class CourseJourney {
       const unlocked = this.rewardsForModule(id);
       if (unlocked.length) {
         this.onToast(`Module ${id} validé · Récompense débloquée : ${unlocked.join(', ')}`);
+        this.onRewardUnlocked?.(id, unlocked);
       } else {
         this.onToast(`Module ${id} validé · +50 XP`);
       }
@@ -541,8 +582,10 @@ export class CourseJourney {
         this.el(h, 'p', `${s2.target} — ${s2.fr}`);
         audioControls(h, s2.target);
       }
+      if (mod.id === 1) this.renderDomainVocab(h);
     } else if (this.tabIdx === 1) {
       if (mod.contextNote) this.el(h, 'p', mod.contextNote);
+      if (mod.id === 1) this.renderDomainVocab(h);
       addCheck(h, 'v1', s0.fr, s0.target, pack.code);
       addCheck(h, 'v2', s1.target, s1.fr, 'fr');
       if (!isSecret && levelIdx >= 1) {
@@ -593,6 +636,37 @@ export class CourseJourney {
         this.tabIdx = -1;
         this.renderModule();
       }, true);
+    }
+  }
+
+  resolveProfileDomain() {
+    const p = this.state.profiles[this.pack.code] || {};
+    if (DOMAIN_VOCAB[p.domain]) return p.domain;
+    const job = p.job || '';
+    if (/data|\bIA\b|intelligence artificielle/i.test(job)) return 'Data et IA';
+    if (/cyber|sécurité|info|dev|code|réseau|logiciel/i.test(job)) return 'Informatique et cybersécurité';
+    if (/financ|compta|banque|audit/i.test(job)) return 'Finance et comptabilité';
+    if (/commerce|vente|market/i.test(job)) return 'Commerce et marketing';
+    if (/art|musique|design|créa/i.test(job)) return 'Art et création';
+    return p.domain || p.job ? 'Autre' : '';
+  }
+
+  renderDomainVocab(host) {
+    const domain = this.resolveProfileDomain();
+    const rows = DOMAIN_VOCAB[domain]?.[this.pack.code];
+    if (!domain || !rows?.length) return;
+    const box = this.el(host, 'section', '');
+    box.className = 'card-box';
+    this.el(box, 'h4', `Vocabulaire de ton métier · ${domain}`);
+    for (const [target, fr] of rows) {
+      const row = this.el(box, 'div', '');
+      row.className = 'conj-row';
+      const strong = this.el(row, 'strong', target);
+      strong.className = 'domain-target';
+      const right = this.el(row, 'div', '');
+      right.className = 'controls';
+      this.el(right, 'span', fr);
+      this.btn(right, '🔊', () => speak(target.replace(/\s*\([^)]*\)/g, ''), this.pack.locale, false, this.state.voices[this.pack.locale], this.onToast));
     }
   }
 

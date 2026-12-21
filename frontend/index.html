@@ -12,7 +12,7 @@
     <div class="topbar-inner">
       <div class="brand">
         <strong>língua<em>.</em></strong>
-        <span class="version-pill">Workspace</span>
+        <span class="version-pill">V0.66 · Exploration</span>
       </div>
       <div class="topbar-right">
         <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Basculer thème clair ou sombre" title="Thème clair / sombre"></button>
@@ -32,7 +32,7 @@
         <nav class="nav">
           <button data-page="home" class="active" type="button"><span class="nav-ico" aria-hidden="true">⌂</span><span>Accueil</span></button>
           <button data-page="course" type="button"><span class="nav-ico" aria-hidden="true">▤</span><span>Formation</span></button>
-          <button data-page="character" type="button"><span class="nav-ico" aria-hidden="true">♙</span><span>Personnage</span></button>
+          <button data-page="character" type="button"><span class="nav-ico" aria-hidden="true">♙</span><span>Monde &amp; Personnage</span></button>
           <button data-page="admin" id="navAdminBtn" class="hidden" type="button"><span class="nav-ico" aria-hidden="true">⚙</span><span>Admin</span></button>
         </nav>
       </div>
@@ -73,9 +73,12 @@
 
       <section id="homeView" class="view hidden">
         <div class="doc-hero">
-          <small class="eyebrow">DOCUMENTATION &amp; PARCOURS</small>
-          <h1>Apprendre une langue en explorant.</h1>
-          <p class="muted">Choisis ton parcours CECRL du A1 au C1, entraîne-toi à l’écrit comme à l’oral et débloque tes récompenses culturelles en 3D.</p>
+          <small class="eyebrow">UNE LANGUE. UN MONDE. UN AVENIR.</small>
+          <h1>Ton aventure commence ici.</h1>
+          <p class="muted">Choisis une langue, développe tes compétences et construis ton monde.</p>
+          <div class="controls hero-actions">
+            <button id="tutorialBtn" type="button" class="ghost-btn">Revoir le tutoriel</button>
+          </div>
         </div>
         <section class="panel">
           <div class="section-head">
@@ -95,12 +98,13 @@
         <div class="panel world-panel">
           <div class="world-header">
             <div>
-              <small class="eyebrow">EXPLORATION 3D</small>
-              <h2 id="sceneTitle">Mon explorateur</h2>
+              <small class="eyebrow">EXPLORATION &amp; ATLAS 3D</small>
+              <h2 id="sceneTitle">Brésil</h2>
             </div>
             <div class="controls">
-              <button id="modeWorldBtn" type="button">Panorama</button>
-              <button id="modeAvatarBtn" class="active" type="button">Personnage</button>
+              <button id="modeWorldBtn" class="active" type="button">Panorama</button>
+              <button id="modeAvatarBtn" type="button">Personnage</button>
+              <button id="recenterBtn" type="button">Recentrer</button>
               <button id="nightBtn" type="button">Jour / Nuit</button>
               <button id="celebrateBtn" type="button">Célébration</button>
             </div>
@@ -109,20 +113,52 @@
           <div class="avatar-colors">
             <label>Teint <input id="skinColor" type="color" value="#b8896d"></label>
             <label>Tenue <input id="shirtColor" type="color" value="#50685c"></label>
+            <label>Cheveux <input id="hairColor" type="color" value="#2c221e"></label>
             <button id="conceptArtBtn" type="button" class="ghost-btn">Voir la maquette artistique</button>
+          </div>
+          <div class="card-box world-explorer-box">
+            <div class="controls">
+              <label class="inline-field">Destination
+                <select id="worldDestSelect"></select>
+              </label>
+              <label id="worldRegionWrap" class="inline-field">Région
+                <select id="worldRegionSelect">
+                  <option value="all">Vue nationale</option>
+                  <option value="norte">Norte · Amazonie</option>
+                  <option value="nordeste">Nordeste</option>
+                  <option value="centro">Centro-Oeste</option>
+                  <option value="sudeste">Sudeste</option>
+                  <option value="sul">Sul</option>
+                </select>
+              </label>
+            </div>
+            <p id="worldBuildLabel" class="muted"></p>
+            <progress id="worldBuildProgress" max="100" value="0"></progress>
+            <div id="worldDiscoveries" class="discoveries-row"></div>
           </div>
         </div>
 
         <div class="panel">
-          <h2>Ma collection et récompenses</h2>
-          <div class="controls">
-            <select id="collectFilterLang">
-              <option value="all">Toutes les langues</option>
-            </select>
-            <input id="collectSearch" placeholder="Rechercher une récompense…">
+          <div class="segmented character-tabs">
+            <button id="tabCosmeticsBtn" class="primary" type="button">Mes cosmétiques</button>
+            <button id="tabAnimationsBtn" type="button">Mes animations</button>
           </div>
-          <p id="collectCount" class="muted"></p>
-          <div id="collectionGrid" class="collection-grid"></div>
+          <div id="cosmeticsPane">
+            <p id="equippedSummary" class="muted"></p>
+            <div class="controls">
+              <select id="collectFilterLang">
+                <option value="all">Toutes les langues</option>
+                <option value="common">Commun</option>
+              </select>
+              <input id="collectSearch" placeholder="Rechercher un cosmétique ou objet…">
+            </div>
+            <p id="collectCount" class="muted"></p>
+            <div id="collectionGrid" class="collection-grid"></div>
+          </div>
+          <div id="animationsPane" class="hidden">
+            <p id="animStatus" class="muted"></p>
+            <div id="animationsGrid" class="collection-grid"></div>
+          </div>
         </div>
       </section>
 

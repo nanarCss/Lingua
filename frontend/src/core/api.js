@@ -7,8 +7,31 @@ export function defaultState() {
     profiles: {},
     immersion: {},
     progress: {},
-    appearance: { skin: '#b8896d', shirt: '#50685c' },
+    appearance: {
+      skin: '#b8896d',
+      shirt: '#50685c',
+      hair: '#2c221e',
+      equipped: { body: 'T-shirt', legs: 'Pantalon', feet: 'Baskets' },
+      celebration: 'Bellingham',
+    },
     voices: {},
+  };
+}
+
+function mergeState(data) {
+  const defaults = defaultState();
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return defaults;
+  return {
+    ...defaults,
+    ...data,
+    appearance: {
+      ...defaults.appearance,
+      ...(data.appearance || {}),
+      equipped: {
+        ...defaults.appearance.equipped,
+        ...(data.appearance?.equipped || {}),
+      },
+    },
   };
 }
 
@@ -198,13 +221,12 @@ export function resolveConceptArtUrl() {
 }
 
 export function loadLocalState() {
-  const defaults = defaultState();
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return defaults;
-    return { ...defaults, ...JSON.parse(raw) };
+    if (!raw) return defaultState();
+    return mergeState(JSON.parse(raw));
   } catch {
-    return defaults;
+    return defaultState();
   }
 }
 
@@ -229,7 +251,7 @@ export async function fetchServerProgress() {
     const res = await fetch('/api/progress', { credentials: 'same-origin' });
     if (!res.ok) return null;
     const data = await res.json();
-    return data && typeof data === 'object' ? { ...defaultState(), ...data } : null;
+    return data && typeof data === 'object' ? mergeState(data) : null;
   } catch {
     return null;
   }

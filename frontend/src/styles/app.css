@@ -995,3 +995,34 @@ body[data-page="course"][data-lang="ja"] textarea:focus {
   outline: 2px solid #cc0000;
   border-color: #cc0000;
 }
+
+.hero-actions { margin-top: 12px; }
+.inline-field { display: inline-flex; flex-direction: column; gap: 4px; margin: 0; font-size: 13px; }
+.world-explorer-box { margin-top: 14px; }
+.world-explorer-box progress { margin-bottom: 10px; }
+.discoveries-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.discovery-pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--ink);
+}
+.discovery-pill.locked { opacity: 0.55; }
+.character-tabs { margin-bottom: 14px; max-width: 420px; }
+.collect-card.equipped {
+  border-color: var(--theme);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme) 22%, transparent);
+}
+.reward-modal-thumb {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  display: block;
+  margin: 8px auto;
+  border-radius: 10px;
+  background: var(--card-box-bg);
+}
+.backup-section { margin-top: 14px; }
