@@ -101,10 +101,16 @@ export async function speak(text, locale, slow = false, preferredVoiceUri = '', 
   const isJapanese = locale.toLowerCase().startsWith('ja');
   const browserVoice = findBrowserVoice(locale, preferredVoiceUri);
 
-  const fallbackServer = async () => {
+  const tryServerThenBrowser = async () => {
     try {
       await playServerTts(text, locale, slow);
     } catch {
+      if (browserVoice && window.speechSynthesis) {
+        speakWithBrowser(text, locale, slow, preferredVoiceUri, () => {
+          onNotice?.('Synthèse vocale japonaise indisponible sur ce navigateur.');
+        });
+        return;
+      }
       onNotice?.(
         isJapanese
           ? 'Aucune voix japonaise disponible sur ce navigateur (active le serveur Docker ou installe le pack vocal japonais).'
@@ -113,19 +119,19 @@ export async function speak(text, locale, slow = false, preferredVoiceUri = '', 
     }
   };
 
-  if (isJapanese && (preferredVoiceUri === 'server' || (!preferredVoiceUri && !browserVoice))) {
-    await fallbackServer();
+  if (isJapanese && (!preferredVoiceUri || preferredVoiceUri === 'server')) {
+    await tryServerThenBrowser();
     return;
   }
 
   if (!window.speechSynthesis || (!browserVoice && isJapanese)) {
-    await fallbackServer();
+    await tryServerThenBrowser();
     return;
   }
 
   speakWithBrowser(text, locale, slow, preferredVoiceUri, () => {
     if (isJapanese) {
-      fallbackServer();
+      tryServerThenBrowser();
     } else {
       onNotice?.(`Synthèse vocale indisponible pour ${locale} sur ce navigateur.`);
     }

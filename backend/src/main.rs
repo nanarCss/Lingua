@@ -20,7 +20,7 @@ use std::{
     path::PathBuf,
     process::Stdio,
     sync::Arc,
-    time::{SystemTime, UNIX_EPOCH},
+    time::{Duration, SystemTime, UNIX_EPOCH},
 };
 use tokio::{io::AsyncWriteExt, process::Command, sync::RwLock};
 use tower_http::{
@@ -44,6 +44,9 @@ const MAX_PENDING_USERS: usize = 100;
 const MAX_ACTIVE_INVITES: usize = 200;
 const MAX_TTS_TEXT_CHARS: usize = 240;
 const MAX_TTS_CACHE_ITEMS: usize = 512;
+const EDGE_TTS_BIN: &str = "/opt/tts-venv/bin/edge-tts";
+const EDGE_TTS_VOICE_JA: &str = "ja-JP-NanamiNeural";
+const EDGE_TTS_TIMEOUT_SECS: u64 = 8;
 const OPEN_JTALK_DIC: &str = "/var/lib/mecab/dic/open-jtalk/naist-jdic";
 const OPEN_JTALK_VOICE: &str = "/usr/share/open-jtalk/tohoku-f01-neutral.htsvoice";
 
@@ -116,7 +119,7 @@ struct AppState {
     login_failures_pair: RwLock<HashMap<String, Vec<u64>>>,
     login_failures_ip: RwLock<HashMap<String, Vec<u64>>>,
     register_attempts_ip: RwLock<HashMap<String, Vec<u64>>>,
-    tts_cache: RwLock<HashMap<String, Vec<u8>>>,
+    tts_cache: RwLock<HashMap<String, (&'static str, Vec<u8>)>>,
 }
 
 #[derive(Deserialize)]
@@ -1103,6 +1106,100 @@ async fn get_rewards(State(st): State<Arc<AppState>>) -> Json<Value> {
     Json(st.rewards.clone())
 }
 
+fn tts_audio_response(content_type: &'static str, bytes: Vec<u8>) -> Response {
+    (
+        [
+            (header::CONTENT_TYPE, content_type),
+            (header::CACHE_CONTROL, "private, max-age=86400"),
+        ],
+        bytes,
+    )
+        .into_response()
+}
+
+async fn synthesize_with_edge_tts(text: &str, slow: bool) -> Option<Vec<u8>> {
+    let rate_arg = if slow { "--rate=-25%" } else { "--rate=+0%" };
+    let mut cmd = Command::new(EDGE_TTS_BIN);
+    cmd.arg("--voice")
+        .arg(EDGE_TTS_VOICE_JA)
+        .arg(rate_arg)
+        .arg("--no-progress")
+        .arg("--file")
+        .arg("-")
+        .arg("--write-media")
+        .arg("-")
+        .env("HOME", "/tmp")
+        .env("TMPDIR", "/tmp")
+        .env("PYTHONDONTWRITEBYTECODE", "1")
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null())
+        .kill_on_drop(true);
+
+    let mut child = cmd.spawn().ok()?;
+    if let Some(mut stdin) = child.stdin.take() {
+        if stdin.write_all(text.as_bytes()).await.is_err() {
+            return None;
+        }
+        let _ = stdin.shutdown().await;
+    }
+
+    let output = tokio::time::timeout(
+        Duration::from_secs(EDGE_TTS_TIMEOUT_SECS),
+        child.wait_with_output(),
+    )
+    .await
+    .ok()?
+    .ok()?;
+
+    if output.status.success() && !output.stdout.is_empty() {
+        Some(output.stdout)
+    } else {
+        None
+    }
+}
+
+async fn synthesize_with_open_jtalk(text: &str, slow: bool) -> Option<Vec<u8>> {
+    let rate = if slow { "0.70" } else { "0.95" };
+    let out_path = PathBuf::from(format!("/tmp/lingua_tts_{}.wav", random_hex(12)));
+    let mut cmd = Command::new("open_jtalk");
+    cmd.arg("-x")
+        .arg(OPEN_JTALK_DIC)
+        .arg("-m")
+        .arg(OPEN_JTALK_VOICE)
+        .arg("-r")
+        .arg(rate)
+        .arg("-g")
+        .arg("-4.0")
+        .arg("-ow")
+        .arg(&out_path)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::null())
+        .stderr(Stdio::piped())
+        .kill_on_drop(true);
+
+    let mut child = cmd.spawn().ok()?;
+    if let Some(mut stdin) = child.stdin.take() {
+        let _ = stdin.write_all(text.as_bytes()).await;
+        let _ = stdin.shutdown().await;
+    }
+
+    let output = match child.wait_with_output().await {
+        Ok(o) => o,
+        Err(_) => {
+            let _ = tokio::fs::remove_file(&out_path).await;
+            return None;
+        }
+    };
+
+    let wav_res = tokio::fs::read(&out_path).await;
+    let _ = tokio::fs::remove_file(&out_path).await;
+
+    wav_res
+        .ok()
+        .filter(|b| output.status.success() && !b.is_empty())
+}
+
 async fn synthesize_tts(
     headers: HeaderMap,
     Query(q): Query<TtsQuery>,
@@ -1125,82 +1222,33 @@ async fn synthesize_tts(
         return api_error(StatusCode::BAD_REQUEST, "Texte TTS invalide ou trop long.");
     }
 
-    let rate = if q.slow { "0.70" } else { "0.95" };
-    let cache_key = format!("{rate}|{clean_text}");
+    let cache_key = format!("{}|{clean_text}", if q.slow { "slow" } else { "norm" });
     {
         let cache = st.tts_cache.read().await;
-        if let Some(wav) = cache.get(&cache_key) {
-            return (
-                [
-                    (header::CONTENT_TYPE, "audio/wav"),
-                    (header::CACHE_CONTROL, "private, max-age=86400"),
-                ],
-                wav.clone(),
-            )
-                .into_response();
+        if let Some((ct, bytes)) = cache.get(&cache_key) {
+            return tts_audio_response(ct, bytes.clone());
         }
     }
 
-    let out_path = PathBuf::from(format!("/tmp/lingua_tts_{}.wav", random_hex(12)));
-    let mut child = match Command::new("open_jtalk")
-        .arg("-x")
-        .arg(OPEN_JTALK_DIC)
-        .arg("-m")
-        .arg(OPEN_JTALK_VOICE)
-        .arg("-r")
-        .arg(rate)
-        .arg("-ow")
-        .arg(&out_path)
-        .stdin(Stdio::piped())
-        .stdout(Stdio::null())
-        .stderr(Stdio::piped())
-        .spawn()
-    {
-        Ok(c) => c,
-        Err(_) => {
-            return api_error(
-                StatusCode::SERVICE_UNAVAILABLE,
-                "Synthèse vocale japonaise indisponible sur ce serveur.",
-            );
+    if let Some(mp3_bytes) = synthesize_with_edge_tts(&clean_text, q.slow).await {
+        {
+            let mut cache = st.tts_cache.write().await;
+            if cache.len() >= MAX_TTS_CACHE_ITEMS {
+                cache.clear();
+            }
+            cache.insert(cache_key, ("audio/mpeg", mp3_bytes.clone()));
         }
-    };
-
-    if let Some(mut stdin) = child.stdin.take() {
-        let _ = stdin.write_all(clean_text.as_bytes()).await;
-        let _ = stdin.shutdown().await;
+        return tts_audio_response("audio/mpeg", mp3_bytes);
     }
 
-    let output = match child.wait_with_output().await {
-        Ok(o) => o,
-        Err(_) => {
-            let _ = tokio::fs::remove_file(&out_path).await;
-            return api_error(StatusCode::INTERNAL_SERVER_ERROR, "Erreur TTS.");
-        }
-    };
-
-    let wav_res = tokio::fs::read(&out_path).await;
-    let _ = tokio::fs::remove_file(&out_path).await;
-
-    let Some(wav_bytes) = wav_res.ok().filter(|b| output.status.success() && !b.is_empty()) else {
-        return api_error(StatusCode::INTERNAL_SERVER_ERROR, "Échec de génération audio.");
-    };
-
-    {
-        let mut cache = st.tts_cache.write().await;
-        if cache.len() >= MAX_TTS_CACHE_ITEMS {
-            cache.clear();
-        }
-        cache.insert(cache_key, wav_bytes.clone());
+    if let Some(wav_bytes) = synthesize_with_open_jtalk(&clean_text, q.slow).await {
+        return tts_audio_response("audio/wav", wav_bytes);
     }
 
-    (
-        [
-            (header::CONTENT_TYPE, "audio/wav"),
-            (header::CACHE_CONTROL, "private, max-age=86400"),
-        ],
-        wav_bytes,
+    api_error(
+        StatusCode::SERVICE_UNAVAILABLE,
+        "Synthèse vocale japonaise indisponible sur ce serveur.",
     )
-        .into_response()
 }
 
 async fn get_progress(headers: HeaderMap, State(st): State<Arc<AppState>>) -> Response {

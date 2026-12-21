@@ -9,16 +9,21 @@ RUN cargo build --release
 FROM debian:bookworm-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3 \
+    python3-venv \
     open-jtalk \
     open-jtalk-mecab-naist-jdic \
     curl \
     ca-certificates \
+  && python3 -m venv /opt/tts-venv \
+  && /opt/tts-venv/bin/pip install --no-cache-dir edge-tts==7.4.2 \
+  && python3 -m compileall -q /opt/tts-venv \
   && mkdir -p /usr/share/open-jtalk \
   && curl -fsSL "https://raw.githubusercontent.com/icn-lab/htsvoice-tohoku-f01/master/tohoku-f01-neutral.htsvoice" \
     -o /usr/share/open-jtalk/tohoku-f01-neutral.htsvoice \
   && apt-get purge -y curl \
   && apt-get autoremove -y \
-  && rm -rf /var/lib/apt/lists/*
+  && rm -rf /var/lib/apt/lists/* /root/.cache
 
 RUN addgroup --system appgroup && adduser --system --ingroup appgroup --no-create-home appuser
 
