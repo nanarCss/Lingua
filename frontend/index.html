@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -9,118 +9,140 @@
 </head>
 <body data-page="home">
   <header class="topbar">
-    <div class="brand"><strong>língua<em>.</em></strong> <small>MODULAR</small></div>
-    <div class="topbar-right">
-      <span id="xpBadge" class="xp-pill">✦ 0 XP</span>
-      <span id="userBadge" class="muted hidden"></span>
-      <button id="authOpenBtn" class="ghost-btn hidden" type="button">Connexion</button>
-      <button id="logoutBtn" class="ghost-btn hidden" type="button">Déconnexion</button>
-      <button id="accountBtn" class="ghost-btn" type="button">Mon compte</button>
+    <div class="topbar-inner">
+      <div class="brand">
+        <strong>língua<em>.</em></strong>
+        <span class="version-pill">Workspace</span>
+      </div>
+      <div class="topbar-right">
+        <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="Basculer thème clair ou sombre" title="Thème clair / sombre">☾ Sombre</button>
+        <span id="xpBadge" class="xp-pill">✦ 0 XP</span>
+        <span id="userBadge" class="user-pill hidden"></span>
+        <button id="authOpenBtn" class="ghost-btn hidden" type="button">Connexion</button>
+        <button id="logoutBtn" class="ghost-btn hidden" type="button">Déconnexion</button>
+        <button id="accountBtn" class="ghost-btn" type="button">Mon compte</button>
+      </div>
     </div>
   </header>
 
-  <main class="shell">
-    <section id="authGate" class="panel auth-gate hidden" aria-label="Authentification">
-      <div class="brand-hero"><b>língua<em>.</em></b><p>Connexion requise pour accéder à ton parcours et sauvegarder ta progression.</p></div>
-      <div class="controls">
-        <button id="tabLoginBtn" class="primary" type="button">Se connecter</button>
-        <button id="tabRegisterBtn" type="button">Créer un compte</button>
+  <div class="app-frame">
+    <aside id="sidebarNav" class="sidebar hidden" aria-label="Navigation principale">
+      <div class="sidebar-group">
+        <small class="sidebar-label">NAVIGATION</small>
+        <nav class="nav">
+          <button data-page="home" class="active" type="button"><span class="nav-ico" aria-hidden="true">⌂</span><span>Accueil</span></button>
+          <button data-page="course" type="button"><span class="nav-ico" aria-hidden="true">▤</span><span>Formation</span></button>
+          <button data-page="character" type="button"><span class="nav-ico" aria-hidden="true">♙</span><span>Personnage</span></button>
+          <button data-page="admin" id="navAdminBtn" class="hidden" type="button"><span class="nav-ico" aria-hidden="true">⚙</span><span>Admin</span></button>
+        </nav>
       </div>
-      <form id="authForm" class="stack">
-        <label>Nom d’utilisateur <input id="authUsername" name="username" autocomplete="username" minlength="3" maxlength="32" required placeholder="ex. louis_jp"></label>
-        <label>Mot de passe <input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required placeholder="8 caractères minimum"></label>
-        <label id="inviteField" class="hidden">Code d’invitation <small class="muted">(laisser vide pour demander une validation admin)</small><input id="authInvite" name="invite_code" autocomplete="off" maxlength="32" placeholder="ex. ABCD-EFGH-JKLM"></label>
-        <p id="authError" class="feedback-err hidden" role="alert"></p>
-        <p id="authSuccess" class="feedback-ok hidden" role="status"></p>
-        <p id="authNotice" class="muted hidden"></p>
-        <button id="authSubmitBtn" class="primary" type="submit">Se connecter</button>
-      </form>
-    </section>
-
-    <nav class="nav hidden" aria-label="Navigation">
-      <button data-page="home" class="active" type="button"><span aria-hidden="true">⌂</span>Accueil</button>
-      <button data-page="course" type="button"><span aria-hidden="true">▤</span>Formation</button>
-      <button data-page="character" type="button"><span aria-hidden="true">♙</span>Personnage</button>
-      <button data-page="admin" id="navAdminBtn" class="hidden" type="button"><span aria-hidden="true">⚙</span>Admin</button>
-    </nav>
-
-    <section id="homeView" class="view hidden">
-      <div class="panel hero-intro">
-        <small>UNE LANGUE. UN MONDE. UN AVENIR.</small>
-        <h1>Ton aventure commence ici.</h1>
-        <p>Choisis une langue, suis ton parcours personnalisé du A1 au C1 et collectionne tes récompenses culturelles en 3D.</p>
+      <div id="sidebarContext" class="sidebar-group sidebar-context hidden">
+        <small class="sidebar-label">PARCOURS ACTIF</small>
+        <div id="sidebarLangSummary" class="sidebar-summary"></div>
       </div>
-      <section class="panel">
-        <div class="brand-hero"><b>língua<em>.</em></b><p>Apprendre en explorant.</p></div>
-        <h2>Choisis ta langue</h2>
-        <div id="languagesGrid" class="lang-grid"></div>
-      </section>
-    </section>
+    </aside>
 
-    <section id="courseView" class="view hidden">
-      <div id="onboardHost" class="panel hidden"></div>
-      <div id="courseHost" class="panel"></div>
-    </section>
-
-    <section id="characterView" class="view hidden">
-      <div class="panel world-panel">
-        <div class="world-header">
-          <div>
-            <small>EXPLORATION 3D</small>
-            <h2 id="sceneTitle">Mon explorateur</h2>
-          </div>
-          <div class="controls">
-            <button id="modeWorldBtn" type="button">Panorama</button>
-            <button id="modeAvatarBtn" class="active" type="button">Personnage</button>
-            <button id="nightBtn" type="button">Jour / Nuit</button>
-            <button id="celebrateBtn" type="button">Célébration</button>
-          </div>
+    <main class="shell">
+      <section id="authGate" class="panel auth-gate hidden" aria-label="Authentification">
+        <div class="brand-hero">
+          <b>língua<em>.</em></b>
+          <p class="muted">Connexion requise pour accéder à ton parcours et sauvegarder ta progression.</p>
         </div>
-        <div id="viewport3d" class="viewport3d"></div>
-        <div class="avatar-colors">
-          <label>Teint <input id="skinColor" type="color" value="#b8896d"></label>
-          <label>Tenue <input id="shirtColor" type="color" value="#50685c"></label>
-          <button id="conceptArtBtn" type="button" class="ghost-btn">Voir la maquette artistique</button>
+        <div class="segmented">
+          <button id="tabLoginBtn" class="primary" type="button">Se connecter</button>
+          <button id="tabRegisterBtn" type="button">Créer un compte</button>
         </div>
-      </div>
-
-      <div class="panel">
-        <h2>Ma collection et récompenses</h2>
-        <div class="controls">
-          <select id="collectFilterLang">
-            <option value="all">Toutes les langues</option>
-          </select>
-          <input id="collectSearch" placeholder="Rechercher une récompense…">
-        </div>
-        <p id="collectCount" class="muted"></p>
-        <div id="collectionGrid" class="collection-grid"></div>
-      </div>
-    </section>
-
-    <section id="adminView" class="view hidden">
-      <div class="panel">
-        <h2>Administration · Utilisateurs et validations</h2>
-        <p class="muted">Approuve les comptes en attente, gère les accès et les rôles.</p>
-        <div id="adminUsersList" class="stack"></div>
-      </div>
-      <div class="panel">
-        <h2>Codes d’invitation (usage unique)</h2>
-        <form id="inviteCreateForm" class="controls">
-          <select id="inviteRoleSelect">
-            <option value="user">Rôle : Utilisateur</option>
-            <option value="admin">Rôle : Administrateur</option>
-          </select>
-          <select id="inviteDaysSelect">
-            <option value="1">Valide 1 jour</option>
-            <option value="7" selected>Valide 7 jours</option>
-            <option value="30">Valide 30 jours</option>
-          </select>
-          <button class="primary" type="submit">Générer un code</button>
+        <form id="authForm" class="stack">
+          <label>Nom d’utilisateur <input id="authUsername" name="username" autocomplete="username" minlength="3" maxlength="32" required placeholder="ex. louis_jp"></label>
+          <label>Mot de passe <input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required placeholder="8 caractères minimum"></label>
+          <label id="inviteField" class="hidden">Code d’invitation <small class="muted">(laisser vide pour demander une validation admin)</small><input id="authInvite" name="invite_code" autocomplete="off" maxlength="32" placeholder="ex. ABCD-EFGH-JKLM"></label>
+          <p id="authError" class="feedback-err hidden" role="alert"></p>
+          <p id="authSuccess" class="feedback-ok hidden" role="status"></p>
+          <p id="authNotice" class="muted hidden"></p>
+          <button id="authSubmitBtn" class="primary" type="submit">Se connecter</button>
         </form>
-        <div id="adminInvitesList" class="stack"></div>
-      </div>
-    </section>
-  </main>
+      </section>
+
+      <section id="homeView" class="view hidden">
+        <div class="doc-hero">
+          <small class="eyebrow">DOCUMENTATION &amp; PARCOURS</small>
+          <h1>Apprendre une langue en explorant.</h1>
+          <p class="muted">Choisis ton parcours CECRL du A1 au C1, entraîne-toi à l’écrit comme à l’oral et débloque tes récompenses culturelles en 3D.</p>
+        </div>
+        <section class="panel">
+          <div class="section-head">
+            <h2>Langues disponibles</h2>
+            <span class="muted">Sélectionne un pack pour démarrer</span>
+          </div>
+          <div id="languagesGrid" class="lang-grid"></div>
+        </section>
+      </section>
+
+      <section id="courseView" class="view hidden">
+        <div id="onboardHost" class="panel hidden"></div>
+        <div id="courseHost" class="panel"></div>
+      </section>
+
+      <section id="characterView" class="view hidden">
+        <div class="panel world-panel">
+          <div class="world-header">
+            <div>
+              <small class="eyebrow">EXPLORATION 3D</small>
+              <h2 id="sceneTitle">Mon explorateur</h2>
+            </div>
+            <div class="controls">
+              <button id="modeWorldBtn" type="button">Panorama</button>
+              <button id="modeAvatarBtn" class="active" type="button">Personnage</button>
+              <button id="nightBtn" type="button">Jour / Nuit</button>
+              <button id="celebrateBtn" type="button">Célébration</button>
+            </div>
+          </div>
+          <div id="viewport3d" class="viewport3d"></div>
+          <div class="avatar-colors">
+            <label>Teint <input id="skinColor" type="color" value="#b8896d"></label>
+            <label>Tenue <input id="shirtColor" type="color" value="#50685c"></label>
+            <button id="conceptArtBtn" type="button" class="ghost-btn">Voir la maquette artistique</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Ma collection et récompenses</h2>
+          <div class="controls">
+            <select id="collectFilterLang">
+              <option value="all">Toutes les langues</option>
+            </select>
+            <input id="collectSearch" placeholder="Rechercher une récompense…">
+          </div>
+          <p id="collectCount" class="muted"></p>
+          <div id="collectionGrid" class="collection-grid"></div>
+        </div>
+      </section>
+
+      <section id="adminView" class="view hidden">
+        <div class="panel">
+          <h2>Administration · Utilisateurs et validations</h2>
+          <p class="muted">Approuve les comptes en attente, gère les accès et les rôles.</p>
+          <div id="adminUsersList" class="stack"></div>
+        </div>
+        <div class="panel">
+          <h2>Codes d’invitation (usage unique)</h2>
+          <form id="inviteCreateForm" class="controls">
+            <select id="inviteRoleSelect">
+              <option value="user">Rôle : Utilisateur</option>
+              <option value="admin">Rôle : Administrateur</option>
+            </select>
+            <select id="inviteDaysSelect">
+              <option value="1">Valide 1 jour</option>
+              <option value="7" selected>Valide 7 jours</option>
+              <option value="30">Valide 30 jours</option>
+            </select>
+            <button class="primary" type="submit">Générer un code</button>
+          </form>
+          <div id="adminInvitesList" class="stack"></div>
+        </div>
+      </section>
+    </main>
+  </div>
 
   <dialog id="artDialog" class="art-dialog">
     <button id="closeArtBtn" type="button">Fermer ×</button>

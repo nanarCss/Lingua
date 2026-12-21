@@ -44,20 +44,78 @@ function showToast(msg) {
   showToast._timer = setTimeout(() => el.classList.add('hidden'), 3200);
 }
 
+const THEME_KEY = 'lingua_color_theme';
+
+function getPreferredTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === 'dark' || saved === 'light') return saved;
+  } catch {
+    // Ignore storage errors
+  }
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function applyColorTheme(theme) {
+  const next = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = next;
+  try {
+    localStorage.setItem(THEME_KEY, next);
+  } catch {
+    // Ignore storage errors
+  }
+  const btn = $('themeToggleBtn');
+  if (btn) {
+    btn.textContent = next === 'dark' ? '☀ Clair' : '☾ Sombre';
+    btn.setAttribute('aria-pressed', String(next === 'dark'));
+  }
+  if (viewer) {
+    viewer.night = next === 'dark';
+    viewer.applyLighting();
+  }
+}
+
 function updateTheme(page) {
   const active = manifest.find((m) => m.code === state.activeLang);
-  document.body.style.setProperty('--theme', page === 'home' ? '#7351e7' : active?.themeColor || '#7351e7');
+  if (page === 'home' || page === 'admin' || !active?.themeColor) {
+    document.body.style.removeProperty('--theme');
+  } else {
+    document.body.style.setProperty('--theme', active.themeColor);
+  }
+}
+
+function updateSidebarSummary() {
+  const ctx = $('sidebarContext');
+  const box = $('sidebarLangSummary');
+  if (!ctx || !box) return;
+  if (!journey?.pack || !journey.pack.enabled) {
+    ctx.classList.add('hidden');
+    box.replaceChildren();
+    return;
+  }
+  const pack = journey.pack;
+  const done = journey.completedChain();
+  const total = pack.modules.length;
+  ctx.classList.remove('hidden');
+  box.replaceChildren();
+  const title = document.createElement('strong');
+  title.textContent = `${pack.flag} ${pack.name}`;
+  const stat = document.createElement('span');
+  stat.className = 'muted';
+  stat.textContent = `${done} / ${total} modules`;
+  box.append(title, stat);
 }
 
 function updateAuthUI() {
   const locked = auth.mode === 'server' && !auth.authenticated;
   $('authGate').classList.toggle('hidden', !locked);
-  document.querySelector('.nav').classList.toggle('hidden', locked);
+  $('sidebarNav').classList.toggle('hidden', locked);
   if (locked) {
     $('homeView').classList.add('hidden');
     $('courseView').classList.add('hidden');
     $('characterView').classList.add('hidden');
     $('adminView').classList.add('hidden');
+    $('sidebarContext').classList.add('hidden');
     $('adminUsersList').replaceChildren();
     $('adminInvitesList').replaceChildren();
   }
@@ -140,6 +198,7 @@ async function selectLanguage(code) {
   }
   viewer.city = pack.city || 'Tokyo';
   journey.setPack(pack);
+  updateSidebarSummary();
   navigate('course');
   journey.render();
 }
@@ -444,6 +503,11 @@ async function boot() {
   }
 
   viewer = new World3DViewer($('viewport3d'));
+  applyColorTheme(getPreferredTheme());
+  $('themeToggleBtn').onclick = () => {
+    const cur = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    applyColorTheme(cur === 'dark' ? 'light' : 'dark');
+  };
   journey = new CourseJourney({
     courseHost: $('courseHost'),
     onboardHost: $('onboardHost'),
@@ -451,6 +515,7 @@ async function boot() {
     rewardsMeta,
     onProgressChange: () => {
       $('xpBadge').textContent = `✦ ${state.xp || 0} XP`;
+      updateSidebarSummary();
       persistState();
     },
     onToast: showToast,

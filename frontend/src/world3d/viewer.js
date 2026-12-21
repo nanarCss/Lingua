@@ -19,7 +19,7 @@ export class World3DViewer {
     if (this.initialized) return;
     this.initialized = true;
     try {
-      this.renderer = new T.WebGLRenderer({ antialias: true });
+      this.renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
     } catch {
       this.container.textContent = 'WebGL indisponible sur ce navigateur.';
       return;
@@ -209,6 +209,8 @@ export class World3DViewer {
     const rt = new T.WebGLRenderTarget(160, 160);
     this.renderer.setRenderTarget(rt);
     this.renderer.setSize(160, 160, false);
+    this.renderer.setClearColor(0x000000, 0);
+    this.renderer.clear();
     this.renderer.render(this.miniScene, this.miniCam);
     const pixels = new Uint8Array(160 * 160 * 4);
     this.renderer.readRenderTargetPixels(rt, 0, 0, 160, 160, pixels);
