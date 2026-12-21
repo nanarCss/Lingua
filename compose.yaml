@@ -15,7 +15,13 @@ services:
     environment:
       - LINGUA_COOKIE_SECURE=${LINGUA_COOKIE_SECURE:-false}
       - LINGUA_TRUST_PROXY=${LINGUA_TRUST_PROXY:-false}
+    networks:
+      - reverse_proxy_default
     restart: unless-stopped
 
 volumes:
   lingua_data:
+
+networks:
+  reverse_proxy_default:
+    external: true
