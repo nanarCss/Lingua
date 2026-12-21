@@ -3,7 +3,7 @@ use argon2::{
     Argon2,
 };
 use axum::{
-    extract::{ConnectInfo, DefaultBodyLimit, Path, State},
+    extract::{ConnectInfo, DefaultBodyLimit, Path, Query, State},
     http::{header, HeaderMap, HeaderValue, Method, Request, StatusCode},
     middleware::{self, Next},
     response::{IntoResponse, Response},
@@ -18,10 +18,11 @@ use std::{
     env,
     net::SocketAddr,
     path::PathBuf,
+    process::Stdio,
     sync::Arc,
     time::{SystemTime, UNIX_EPOCH},
 };
-use tokio::sync::RwLock;
+use tokio::{io::AsyncWriteExt, process::Command, sync::RwLock};
 use tower_http::{
     compression::CompressionLayer,
     services::{ServeDir, ServeFile},
@@ -41,6 +42,10 @@ const MAX_AUTH_BODY_BYTES: usize = 4 * 1024;
 const MAX_ADMIN_BODY_BYTES: usize = 4 * 1024;
 const MAX_PENDING_USERS: usize = 100;
 const MAX_ACTIVE_INVITES: usize = 200;
+const MAX_TTS_TEXT_CHARS: usize = 240;
+const MAX_TTS_CACHE_ITEMS: usize = 512;
+const OPEN_JTALK_DIC: &str = "/var/lib/mecab/dic/open-jtalk/naist-jdic";
+const OPEN_JTALK_VOICE: &str = "/usr/share/open-jtalk/tohoku-f01-neutral.htsvoice";
 
 const ROLE_ADMIN: &str = "admin";
 const ROLE_USER: &str = "user";
@@ -111,6 +116,15 @@ struct AppState {
     login_failures_pair: RwLock<HashMap<String, Vec<u64>>>,
     login_failures_ip: RwLock<HashMap<String, Vec<u64>>>,
     register_attempts_ip: RwLock<HashMap<String, Vec<u64>>>,
+    tts_cache: RwLock<HashMap<String, Vec<u8>>>,
+}
+
+#[derive(Deserialize)]
+struct TtsQuery {
+    lang: String,
+    text: String,
+    #[serde(default)]
+    slow: bool,
 }
 
 #[derive(Deserialize)]
@@ -1089,6 +1103,106 @@ async fn get_rewards(State(st): State<Arc<AppState>>) -> Json<Value> {
     Json(st.rewards.clone())
 }
 
+async fn synthesize_tts(
+    headers: HeaderMap,
+    Query(q): Query<TtsQuery>,
+    State(st): State<Arc<AppState>>,
+) -> Response {
+    if current_user(&headers, &st).await.is_none() {
+        return unauthorized();
+    }
+    if !q.lang.eq_ignore_ascii_case("ja") && !q.lang.eq_ignore_ascii_case("ja-jp") {
+        return api_error(StatusCode::BAD_REQUEST, "Langue TTS non prise en charge.");
+    }
+    let clean_text: String = q
+        .text
+        .chars()
+        .filter(|c| !c.is_control())
+        .collect::<String>()
+        .trim()
+        .to_string();
+    if clean_text.is_empty() || clean_text.chars().count() > MAX_TTS_TEXT_CHARS {
+        return api_error(StatusCode::BAD_REQUEST, "Texte TTS invalide ou trop long.");
+    }
+
+    let rate = if q.slow { "0.70" } else { "0.95" };
+    let cache_key = format!("{rate}|{clean_text}");
+    {
+        let cache = st.tts_cache.read().await;
+        if let Some(wav) = cache.get(&cache_key) {
+            return (
+                [
+                    (header::CONTENT_TYPE, "audio/wav"),
+                    (header::CACHE_CONTROL, "private, max-age=86400"),
+                ],
+                wav.clone(),
+            )
+                .into_response();
+        }
+    }
+
+    let out_path = PathBuf::from(format!("/tmp/lingua_tts_{}.wav", random_hex(12)));
+    let mut child = match Command::new("open_jtalk")
+        .arg("-x")
+        .arg(OPEN_JTALK_DIC)
+        .arg("-m")
+        .arg(OPEN_JTALK_VOICE)
+        .arg("-r")
+        .arg(rate)
+        .arg("-ow")
+        .arg(&out_path)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::null())
+        .stderr(Stdio::piped())
+        .spawn()
+    {
+        Ok(c) => c,
+        Err(_) => {
+            return api_error(
+                StatusCode::SERVICE_UNAVAILABLE,
+                "Synthèse vocale japonaise indisponible sur ce serveur.",
+            );
+        }
+    };
+
+    if let Some(mut stdin) = child.stdin.take() {
+        let _ = stdin.write_all(clean_text.as_bytes()).await;
+        let _ = stdin.shutdown().await;
+    }
+
+    let output = match child.wait_with_output().await {
+        Ok(o) => o,
+        Err(_) => {
+            let _ = tokio::fs::remove_file(&out_path).await;
+            return api_error(StatusCode::INTERNAL_SERVER_ERROR, "Erreur TTS.");
+        }
+    };
+
+    let wav_res = tokio::fs::read(&out_path).await;
+    let _ = tokio::fs::remove_file(&out_path).await;
+
+    let Ok(wav_bytes) = wav_res.filter(|b| output.status.success() && !b.is_empty()) else {
+        return api_error(StatusCode::INTERNAL_SERVER_ERROR, "Échec de génération audio.");
+    };
+
+    {
+        let mut cache = st.tts_cache.write().await;
+        if cache.len() >= MAX_TTS_CACHE_ITEMS {
+            cache.clear();
+        }
+        cache.insert(cache_key, wav_bytes.clone());
+    }
+
+    (
+        [
+            (header::CONTENT_TYPE, "audio/wav"),
+            (header::CACHE_CONTROL, "private, max-age=86400"),
+        ],
+        wav_bytes,
+    )
+        .into_response()
+}
+
 async fn get_progress(headers: HeaderMap, State(st): State<Arc<AppState>>) -> Response {
     let Some(user) = current_user(&headers, &st).await else {
         return unauthorized();
@@ -1205,6 +1319,7 @@ async fn main() {
         login_failures_pair: RwLock::new(HashMap::new()),
         login_failures_ip: RwLock::new(HashMap::new()),
         register_attempts_ip: RwLock::new(HashMap::new()),
+        tts_cache: RwLock::new(HashMap::new()),
     });
 
     // Bootstrap: while no active admin exists, keep a one-time admin invite code
@@ -1283,6 +1398,7 @@ async fn main() {
         .route("/api/languages", get(list_languages))
         .route("/api/languages/:code", get(get_language))
         .route("/api/rewards", get(get_rewards))
+        .route("/api/tts", get(synthesize_tts))
         .merge(auth_routes)
         .merge(admin_routes)
         .merge(progress_routes)

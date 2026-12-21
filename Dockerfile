@@ -8,6 +8,18 @@ RUN cargo build --release
 
 FROM debian:bookworm-slim
 
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    open-jtalk \
+    open-jtalk-mecab-naist-jdic \
+    curl \
+    ca-certificates \
+  && mkdir -p /usr/share/open-jtalk \
+  && curl -fsSL "https://raw.githubusercontent.com/icn-lab/htsvoice-tohoku-f01/master/tohoku-f01-neutral.htsvoice" \
+    -o /usr/share/open-jtalk/tohoku-f01-neutral.htsvoice \
+  && apt-get purge -y curl \
+  && apt-get autoremove -y \
+  && rm -rf /var/lib/apt/lists/*
+
 RUN addgroup --system appgroup && adduser --system --ingroup appgroup --no-create-home appuser
 
 WORKDIR /app

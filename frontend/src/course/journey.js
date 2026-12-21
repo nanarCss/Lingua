@@ -408,8 +408,8 @@ export class CourseJourney {
     const audioControls = (host, text) => {
       const row = this.el(host, 'div', '');
       row.className = 'controls';
-      this.btn(row, L.listen, () => speak(text, pack.locale, false, this.state.voices[pack.locale]));
-      this.btn(row, L.slow, () => speak(text, pack.locale, true, this.state.voices[pack.locale]));
+      this.btn(row, L.listen, () => speak(text, pack.locale, false, this.state.voices[pack.locale], this.onToast));
+      this.btn(row, L.slow, () => speak(text, pack.locale, true, this.state.voices[pack.locale], this.onToast));
     };
 
     const addField = (host, key, label, area = false) => {
@@ -600,8 +600,8 @@ export class CourseJourney {
     } else if (k === 4) {
       const row = this.el(h, 'div', '');
       row.className = 'controls';
-      this.btn(row, L.listen, () => speak(s0.target, pack.locale, false, this.state.voices[pack.locale]));
-      this.btn(row, L.slow, () => speak(s0.target, pack.locale, true, this.state.voices[pack.locale]));
+      this.btn(row, L.listen, () => speak(s0.target, pack.locale, false, this.state.voices[pack.locale], this.onToast));
+      this.btn(row, L.slow, () => speak(s0.target, pack.locale, true, this.state.voices[pack.locale], this.onToast));
       field('x3', advancedExam ? L.dict : 'Traduis la phrase entendue en français.');
     } else if (k === 5) {
       this.el(h, 'p', s1.target);
