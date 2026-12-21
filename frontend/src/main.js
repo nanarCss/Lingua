@@ -117,6 +117,11 @@ function applyColorTheme(theme) {
 
 function updateTheme(page) {
   const active = manifest.find((m) => m.code === state.activeLang);
+  if (active?.code) {
+    document.body.dataset.lang = active.code;
+  } else {
+    delete document.body.dataset.lang;
+  }
   if (page === 'home' || page === 'admin' || !active?.themeColor) {
     document.body.style.removeProperty('--theme');
   } else {
@@ -250,6 +255,7 @@ function renderHomeGrid() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'lang-card';
+    btn.dataset.lang = item.code;
     btn.disabled = !item.enabled;
     const flagEl = document.createElement('span');
     flagEl.className = 'flag';

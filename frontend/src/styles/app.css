@@ -174,13 +174,39 @@ body[data-page="home"]:has(#authGate.hidden) {
   min-height: 100dvh;
   background-image:
     linear-gradient(var(--home-scrim), var(--home-scrim)),
-    url("../../assets/login-fresco.jpg");
+    url("../../assets/home-fresco.jpg");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
 }
+body[data-page="course"]:has(#authGate.hidden) {
+  min-height: 100dvh;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+body[data-page="course"][data-lang="ja"]:has(#authGate.hidden) {
+  background-image: linear-gradient(var(--home-scrim), var(--home-scrim)), url("../../assets/bg-ja.jpg");
+}
+body[data-page="course"][data-lang="pt"]:has(#authGate.hidden) {
+  background-image: linear-gradient(var(--home-scrim), var(--home-scrim)), url("../../assets/bg-pt.jpg");
+}
+body[data-page="course"][data-lang="es"]:has(#authGate.hidden) {
+  background-image: linear-gradient(var(--home-scrim), var(--home-scrim)), url("../../assets/bg-es.jpg");
+}
+body[data-page="course"][data-lang="en"]:has(#authGate.hidden) {
+  background-image: linear-gradient(var(--home-scrim), var(--home-scrim)), url("../../assets/bg-en.jpg");
+}
+body[data-page="course"][data-lang="fr"]:has(#authGate.hidden) {
+  background-image: linear-gradient(var(--home-scrim), var(--home-scrim)), url("../../assets/bg-fr.jpg");
+}
+body[data-page="course"][data-lang="it"]:has(#authGate.hidden) {
+  background-image: linear-gradient(var(--home-scrim), var(--home-scrim)), url("../../assets/bg-it.jpg");
+}
 body[data-page="home"]:has(#authGate.hidden) .sidebar,
-body[data-page="home"]:has(#authGate.hidden) #homeView .panel {
+body[data-page="home"]:has(#authGate.hidden) #homeView .panel,
+body[data-page="course"]:has(#authGate.hidden) .sidebar,
+body[data-page="course"]:has(#authGate.hidden) #courseView .panel {
   background: var(--auth-glass);
   backdrop-filter: blur(14px) saturate(135%);
   -webkit-backdrop-filter: blur(14px) saturate(135%);
@@ -340,7 +366,9 @@ h4 { font-size: 15px; margin-bottom: 8px; }
   gap: 12px;
 }
 .lang-card {
-  background: var(--card-box-bg);
+  background-color: var(--card-box-bg);
+  background-size: cover;
+  background-position: center;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 16px;
@@ -349,10 +377,28 @@ h4 { font-size: 15px; margin-bottom: 8px; }
   transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
   min-width: 0;
 }
+.lang-card[data-lang="pt"] {
+  background-image: linear-gradient(100deg, color-mix(in srgb, var(--card-box-bg) 92%, transparent) 42%, color-mix(in srgb, var(--card-box-bg) 48%, transparent)), url("../../assets/bg-pt.jpg");
+}
+.lang-card[data-lang="es"] {
+  background-image: linear-gradient(100deg, color-mix(in srgb, var(--card-box-bg) 92%, transparent) 42%, color-mix(in srgb, var(--card-box-bg) 48%, transparent)), url("../../assets/bg-es.jpg");
+}
+.lang-card[data-lang="en"] {
+  background-image: linear-gradient(100deg, color-mix(in srgb, var(--card-box-bg) 92%, transparent) 42%, color-mix(in srgb, var(--card-box-bg) 48%, transparent)), url("../../assets/bg-en.jpg");
+}
+.lang-card[data-lang="fr"] {
+  background-image: linear-gradient(100deg, color-mix(in srgb, var(--card-box-bg) 92%, transparent) 42%, color-mix(in srgb, var(--card-box-bg) 48%, transparent)), url("../../assets/bg-fr.jpg");
+}
+.lang-card[data-lang="it"] {
+  background-image: linear-gradient(100deg, color-mix(in srgb, var(--card-box-bg) 92%, transparent) 42%, color-mix(in srgb, var(--card-box-bg) 48%, transparent)), url("../../assets/bg-it.jpg");
+}
+.lang-card[data-lang="ja"] {
+  background-image: linear-gradient(100deg, color-mix(in srgb, var(--card-box-bg) 92%, transparent) 42%, color-mix(in srgb, var(--card-box-bg) 48%, transparent)), url("../../assets/bg-ja.jpg");
+}
 .lang-card:hover:not(:disabled) {
   transform: translateY(-2px);
   border-color: var(--theme);
-  background: var(--panel);
+  background-color: var(--panel);
 }
 .lang-card:disabled { opacity: 0.52; cursor: not-allowed; }
 .lang-card .flag { font-size: 28px; display: block; margin-bottom: 6px; line-height: 1.1; }
@@ -609,7 +655,8 @@ progress { width: 100%; height: 8px; accent-color: var(--theme); margin: 8px 0 1
 
 /* Tablet & Mobile: Collapse Sidebar into App-Style Bottom Bar */
 @media (max-width: 860px) {
-  body[data-page="home"]:has(#authGate.hidden) {
+  body[data-page="home"]:has(#authGate.hidden),
+  body[data-page="course"]:has(#authGate.hidden) {
     background-attachment: scroll;
   }
   .app-frame {
