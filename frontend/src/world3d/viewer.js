@@ -1,6 +1,7 @@
 import * as T from '../../vendor/three/three.module.js';
 import { OrbitControls } from '../../vendor/three/OrbitControls.js';
 import { WORLD_DESTINATIONS, animationAngles, rad } from './animations.js';
+import { EXPLORER_WORLDS, buildCountryDiorama } from './diorama.js';
 
 export class World3DViewer {
   constructor(container) {
@@ -23,6 +24,21 @@ export class World3DViewer {
     this.thumbCache = new Map();
     this.initialized = false;
     this.actors = [];
+    this.flyState = null;
+    this.onProjectPins = null;
+  }
+
+  mountTo(containerEl) {
+    if (!containerEl) return;
+    this.container = containerEl;
+    if (!this.initialized) {
+      this.init();
+      return;
+    }
+    if (this.renderer?.domElement && this.renderer.domElement.parentElement !== containerEl) {
+      containerEl.replaceChildren(this.renderer.domElement);
+    }
+    this.resize();
   }
 
   init() {
@@ -72,11 +88,20 @@ export class World3DViewer {
 
     this.renderer.setAnimationLoop((ms) => {
       const t = ms * 0.001;
+      if (this.flyState) {
+        const elapsed = (ms - this.flyState.startMs) / 700;
+        const k = Math.min(1, Math.max(0, elapsed));
+        const ease = k * k * (3 - 2 * k);
+        this.camera.position.lerpVectors(this.flyState.fromCam, this.flyState.toCam, ease);
+        this.controls.target.lerpVectors(this.flyState.fromTarget, this.flyState.toTarget, ease);
+        if (k >= 1) this.flyState = null;
+      }
       if (this.animated) {
         for (const fn of this.actors) fn(t);
       }
       this.controls.update();
       this.renderer.render(this.scene, this.camera);
+      this.projectPins();
     });
   }
 
@@ -91,29 +116,87 @@ export class World3DViewer {
 
   applyLighting() {
     if (!this.scene) return;
-    const dayBg = this.langCode === 'ja' ? 0xffffff : 0xb4ccd3;
-    this.scene.background = new T.Color(this.night ? 0x172638 : dayBg);
+    const world = EXPLORER_WORLDS[this.langCode] || EXPLORER_WORLDS.pt;
+    const bgHex = this.night ? world.nightSky : world.skyColor;
+    this.scene.background = new T.Color(bgHex);
+    this.scene.fog = this.mode === 'world' ? new T.FogExp2(bgHex, 0.014) : null;
     this.ambient.intensity = this.night ? 0.75 : 2.1;
     this.sun.intensity = this.night ? 0.65 : 3;
   }
 
+  flyTo(camVec, targetVec) {
+    if (!this.camera || !this.controls) return;
+    if (this.camera.position.lengthSq() < 0.1) {
+      this.camera.position.set(...camVec);
+      this.controls.target.set(...targetVec);
+      this.controls.update();
+      return;
+    }
+    this.flyState = {
+      startMs: performance.now(),
+      fromCam: this.camera.position.clone(),
+      toCam: new T.Vector3(...camVec),
+      fromTarget: this.controls.target.clone(),
+      toTarget: new T.Vector3(...targetVec),
+    };
+  }
+
+  zoomBy(factor) {
+    if (!this.camera || !this.controls) return;
+    const offset = this.camera.position.clone().sub(this.controls.target);
+    const nextLen = Math.min(34, Math.max(4, offset.length() * factor));
+    offset.setLength(nextLen);
+    this.camera.position.copy(this.controls.target).add(offset);
+    this.controls.update();
+  }
+
+  projectPins() {
+    if (typeof this.onProjectPins !== 'function' || !this.camera || !this.renderer) return;
+    if (this.mode !== 'world') {
+      this.onProjectPins([]);
+      return;
+    }
+    const world = EXPLORER_WORLDS[this.langCode];
+    if (!world?.regions) {
+      this.onProjectPins([]);
+      return;
+    }
+    const w = this.container.clientWidth || 640;
+    const h = this.container.clientHeight || 360;
+    const v = new T.Vector3();
+    const minX = w < 520 ? 78 : 112;
+    const maxX = w < 520 ? Math.max(minX, w - 128) : Math.max(minX, w - 175);
+    const minY = w < 520 ? 185 : 210;
+    const maxY = w < 520 ? h - 76 : h - 86;
+    const out = world.regions.map((rg) => {
+      v.set(...rg.pos).project(this.camera);
+      const rawX = (v.x * 0.5 + 0.5) * w;
+      const rawY = (-v.y * 0.5 + 0.5) * h;
+      return {
+        id: rg.id,
+        visible: v.z >= -1 && v.z <= 1,
+        x: Math.min(maxX, Math.max(minX, rawX)),
+        y: Math.min(maxY, Math.max(minY, rawY)),
+      };
+    });
+    this.onProjectPins(out);
+  }
+
   recenter() {
     if (!this.camera || !this.controls) return;
+    const w = this.container?.clientWidth || 640;
     if (this.mode === 'world') {
-      const dest = WORLD_DESTINATIONS[this.langCode];
-      if (this.langCode === 'pt' && this.region !== 'all' && dest?.regions?.[this.region]) {
-        const rg = dest.regions[this.region];
-        this.camera.position.set(rg.x + 8, 7.5, rg.z + 10);
-        this.controls.target.set(rg.x, 1, rg.z);
+      const world = EXPLORER_WORLDS[this.langCode];
+      const rg = this.region !== 'all' ? world?.regions?.find((r) => r.id === this.region) : null;
+      if (rg) {
+        this.flyTo(rg.cam, [rg.pos[0], 1.2, rg.pos[2]]);
       } else {
-        this.camera.position.set(16, 13, 20);
-        this.controls.target.set(0, 1.2, 0);
+        const zoomOut = w < 520 ? 1.22 : 1;
+        this.flyTo([0, 17.5 * zoomOut, 29.5 * zoomOut], [0, 2.2, -1.0]);
       }
     } else {
-      this.camera.position.set(3.4, 2.5, 5.8);
-      this.controls.target.set(0, 1.5, 0);
+      this.flyTo([3.2, 2.4, 5.5], [0, 1.4, 0]);
     }
-    this.controls.update();
   }
 
   rebuild(shouldRecenter = false) {
@@ -264,58 +347,7 @@ export class World3DViewer {
   }
 
   buildCityScene() {
-    const isJa = this.langCode === 'ja';
-    this.box(this.group, 0, -0.5, 0, 26, 0.5, 24, isJa ? 0xf3f4f6 : 0x81977c);
-    const dest = WORLD_DESTINATIONS[this.langCode] || WORLD_DESTINATIONS.pt;
-    const count = Math.max(1, this.completedCount + 1); // Show starter landmark immediately!
-
-    if (this.langCode === 'pt' && dest.regions && dest.landmarks) {
-      for (const [key, rg] of Object.entries(dest.regions)) {
-        if (this.region !== 'all' && this.region !== key) continue;
-        this.ell(this.group, rg.x, 0.02, rg.z, 3.6, 0.08, 3.2, 0x90a888);
-        const stageIdx = dest.stages.findIndex((s) => s[2] === key);
-        const prevThreshold = stageIdx > 0 ? dest.stages[stageIdx - 1][1] : 0;
-        const localDone = Math.max(key === 'sudeste' ? 1 : 0, count - prevThreshold);
-        for (const [at, _name, type, dx, dz] of dest.landmarks[key]) {
-          if (localDone < at) continue;
-          const p = new T.Group();
-          p.position.set(rg.x + dx * 1.15, 0.08, rg.z + dz * 1.15);
-          this.group.add(p);
-          this.buildLandmark(p, type);
-        }
-      }
-    } else if (Array.isArray(dest.landmarks)) {
-      const colOverride = isJa ? { cream: 0xffffff, red: 0xcc0000, green: 0xffffff, blue: 0xe5e7eb } : null;
-      if (isJa) {
-        // Hinomaru backdrop sun disc in distance
-        const sunDisc = this.mesh(new T.CylinderGeometry(2.4, 2.4, 0.14, 48), 0xcc0000, 0, 4.6, -9.5, this.group);
-        sunDisc.rotation.x = Math.PI / 2;
-      }
-      const spacing = 3.8;
-      const items = dest.landmarks.filter(([at], idx) => idx === 0 || count >= at);
-      items.forEach(([_at, _name, type], idx) => {
-        const angle = (idx - (items.length - 1) / 2) * 0.72;
-        const p = new T.Group();
-        p.position.set(Math.sin(angle) * spacing * 1.3, 0.04, -Math.cos(angle) * 2.5 + idx * 0.4);
-        this.group.add(p);
-        this.buildLandmark(p, type, colOverride);
-      });
-    }
-
-    // Animated living explorers walking the plaza
-    for (let i = 0; i < Math.min(5, count); i++) {
-      const walker = new T.Group();
-      this.group.add(walker);
-      const shirt = isJa ? (i % 2 ? 0xcc0000 : 0xffffff) : [0x336d9e, 0xe3b44f, 0x00843d][i % 3];
-      this.ell(walker, 0, 0.45, 0, 0.09, 0.09, 0.09, 0xb68b68);
-      this.ell(walker, 0, 0.28, 0, 0.1, 0.14, 0.07, shirt);
-      this.actors.push((t) => {
-        const a = t * 0.35 + i * 1.3;
-        const r = 3.2 + (i % 2) * 1.4;
-        walker.position.set(Math.cos(a) * r, 0.05, Math.sin(a) * r);
-        walker.rotation.y = -a;
-      });
-    }
+    buildCountryDiorama(this.group, this.actors, this.langCode, this.completedCount);
   }
 
   joint(name, parent, x, y, z) {

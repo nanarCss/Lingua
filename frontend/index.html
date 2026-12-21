@@ -32,13 +32,19 @@
         <nav class="nav">
           <button data-page="home" class="active" type="button"><span class="nav-ico" aria-hidden="true">⌂</span><span>Accueil</span></button>
           <button data-page="course" type="button"><span class="nav-ico" aria-hidden="true">▤</span><span>Formation</span></button>
-          <button data-page="character" type="button"><span class="nav-ico" aria-hidden="true">♙</span><span>Monde &amp; Personnage</span></button>
+          <button data-page="explorer" type="button"><span class="nav-ico" aria-hidden="true">🧭</span><span>Explorer</span></button>
+          <button data-page="character" type="button"><span class="nav-ico" aria-hidden="true">♙</span><span>Personnage</span></button>
+          <button data-page="progress" type="button"><span class="nav-ico" aria-hidden="true">▥</span><span>Progression</span></button>
           <button data-page="admin" id="navAdminBtn" class="hidden" type="button"><span class="nav-ico" aria-hidden="true">⚙</span><span>Admin</span></button>
         </nav>
       </div>
       <div id="sidebarContext" class="sidebar-group sidebar-context hidden">
         <small class="sidebar-label">PARCOURS ACTIF</small>
         <div id="sidebarLangSummary" class="sidebar-summary"></div>
+      </div>
+      <div id="sidebarRegions" class="sidebar-group sidebar-regions hidden">
+        <small id="sidebarRegionsTitle" class="sidebar-label">RÉGIONS</small>
+        <div id="sidebarRegionsList" class="regions-list"></div>
       </div>
     </aside>
 
@@ -92,6 +98,55 @@
       <section id="courseView" class="view hidden">
         <div id="onboardHost" class="panel hidden"></div>
         <div id="courseHost" class="panel"></div>
+      </section>
+
+      <section id="explorerView" class="view explorer-stage hidden" aria-label="Exploration interactive 3D">
+        <div id="explorerViewport" class="explorer-viewport"></div>
+        <div id="explorerPins" class="explorer-pins" aria-hidden="false"></div>
+
+        <div class="explorer-hud-top">
+          <div class="explorer-hero-card">
+            <div class="explorer-lang-row">
+              <select id="expLangSelect" class="explorer-lang-pill" aria-label="Langue à explorer"></select>
+              <span id="expZoneBadge" class="explorer-zone-pill">Vue globale</span>
+            </div>
+            <h1 id="expCountryTitle">Brésil</h1>
+            <p id="expCountrySub">Descobre o Brasil em português.</p>
+            <div class="explorer-progress-box">
+              <div class="explorer-progress-meta">
+                <span>Progression du pays</span>
+                <strong id="expCountryPct">0 %</strong>
+              </div>
+              <div class="explorer-meter"><i id="expCountryBar"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="explorer-dock" aria-label="Contrôles caméra 3D">
+          <button id="expMapToggleBtn" type="button" title="Vue globale" aria-label="Vue globale">🗺</button>
+          <button id="expRecenterBtn" type="button" title="Recentrer la caméra" aria-label="Recentrer">⌖</button>
+          <button id="expZoomInBtn" type="button" title="Zoom avant" aria-label="Zoom avant">+</button>
+          <button id="expZoomOutBtn" type="button" title="Zoom arrière" aria-label="Zoom arrière">−</button>
+          <button id="expNightBtn" type="button" title="Jour / Nuit" aria-label="Jour / Nuit">☀</button>
+        </div>
+
+        <div class="explorer-hud-bottom">
+          <button id="expToCharacterBtn" class="explorer-orb-btn" type="button" title="Personnage 3D" aria-label="Personnage 3D">♙</button>
+          <button id="expContinueBtn" class="explorer-cta-btn" type="button">
+            <span class="explorer-cta-title">▶ Continuer la formation</span>
+            <small id="expContinueSub">Module 1 · Premiers pas</small>
+          </button>
+          <button id="expToProgressBtn" class="explorer-orb-btn" type="button" title="Progression &amp; Récompenses" aria-label="Progression">🏆</button>
+        </div>
+      </section>
+
+      <section id="progressView" class="view hidden">
+        <div class="panel">
+          <small class="eyebrow">BILAN &amp; OBJECTIFS</small>
+          <h2>Ma progression</h2>
+          <p class="muted">Suivi détaillé par langue, atelier d’écriture japonais et récompenses culturelles.</p>
+          <div id="progressStatsGrid" class="collection-grid"></div>
+        </div>
       </section>
 
       <section id="characterView" class="view hidden">

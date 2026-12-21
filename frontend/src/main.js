@@ -30,6 +30,8 @@ import {
   equipSlotForName,
   findAnimationIndex,
 } from './world3d/animations.js';
+import { EXPLORER_WORLDS } from './world3d/diorama.js';
+import { getWritingSummary } from './course/writing.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -167,9 +169,12 @@ function updateAuthUI() {
   if (locked) {
     $('homeView').classList.add('hidden');
     $('courseView').classList.add('hidden');
+    $('explorerView').classList.add('hidden');
     $('characterView').classList.add('hidden');
+    $('progressView').classList.add('hidden');
     $('adminView').classList.add('hidden');
     $('sidebarContext').classList.add('hidden');
+    $('sidebarRegions').classList.add('hidden');
     $('adminUsersList').replaceChildren();
     $('adminInvitesList').replaceChildren();
   }
@@ -214,14 +219,28 @@ function navigate(page) {
   });
   $('homeView').classList.toggle('hidden', page !== 'home');
   $('courseView').classList.toggle('hidden', page !== 'course');
+  $('explorerView').classList.toggle('hidden', page !== 'explorer');
   $('characterView').classList.toggle('hidden', page !== 'character');
+  $('progressView').classList.toggle('hidden', page !== 'progress');
   $('adminView').classList.toggle('hidden', page !== 'admin');
+  $('sidebarRegions').classList.toggle('hidden', page !== 'explorer');
   updateTheme(page);
-  if (page === 'character') {
+  if (page === 'explorer') {
+    viewer.mode = 'world';
     syncWorldExplorer();
-    viewer.init();
+    renderExplorerHUD();
+    viewer.mountTo($('explorerViewport'));
+    viewer.rebuild(true);
+  } else if (page === 'character') {
+    viewer.mode = 'avatar';
+    $('modeAvatarBtn')?.classList.add('active');
+    $('modeWorldBtn')?.classList.remove('active');
+    syncWorldExplorer();
+    viewer.mountTo($('viewport3d'));
     viewer.rebuild(true);
     renderCharacterTabs();
+  } else if (page === 'progress') {
+    renderProgressDashboard();
   } else if (page === 'admin') {
     renderAdminPanel();
   }
@@ -311,12 +330,170 @@ function earnedRewardsSet() {
 }
 
 let characterTab = 'cos';
+const explorerPinNodes = new Map();
 
 function countCompletedModules(code) {
   const passed = state.progress?.[code]?.passed || {};
   let n = 0;
   while (passed[String(n + 1)]) n++;
   return n;
+}
+
+function renderExplorerHUD() {
+  const code = state.activeLang && EXPLORER_WORLDS[state.activeLang] ? state.activeLang : 'pt';
+  const world = EXPLORER_WORLDS[code] || EXPLORER_WORLDS.pt;
+  const done = countCompletedModules(code);
+  const packItem = manifest.find((m) => m.code === code);
+  const total = packItem?.counts?.reduce((a, b) => a + b, 0) || world.totalModules || 72;
+  const pct = Math.min(100, Math.round((done / Math.max(1, total)) * 100));
+
+  const expLangSel = $('expLangSelect');
+  if (expLangSel) {
+    if (expLangSel.options.length === 0) {
+      for (const item of manifest) {
+        if (EXPLORER_WORLDS[item.code]) {
+          expLangSel.add(new Option(`${item.flag} ${item.fullName}`, item.code));
+        }
+      }
+    }
+    expLangSel.value = code;
+  }
+
+  if ($('expCountryTitle')) $('expCountryTitle').textContent = world.title;
+  if ($('expCountrySub')) $('expCountrySub').textContent = world.subtitle;
+  if ($('expCountryPct')) $('expCountryPct').textContent = `${pct} %`;
+  if ($('expCountryBar')) $('expCountryBar').style.width = `${pct}%`;
+
+  const activeRegion = world.regions.find((r) => r.id === viewer.region);
+  if ($('expZoneBadge')) $('expZoneBadge').textContent = activeRegion ? activeRegion.name : 'Vue globale';
+  if ($('expNightBtn')) {
+    $('expNightBtn').textContent = viewer.night ? '🌙' : '☀';
+    $('expNightBtn').classList.toggle('active', !viewer.night);
+  }
+
+  if ($('expContinueSub')) {
+    const nextMod = Math.min(total, done + 1);
+    const regionLabel = activeRegion ? activeRegion.name : world.regions[0]?.name || world.title;
+    $('expContinueSub').textContent = packItem?.enabled
+      ? `${regionLabel} · Module ${nextMod}`
+      : `${world.title} · Pack bientôt disponible`;
+  }
+  if ($('expContinueBtn')) $('expContinueBtn').disabled = !packItem?.enabled;
+
+  // Sidebar regions list (concept-art bottom-left card)
+  if ($('sidebarRegionsTitle')) {
+    $('sidebarRegionsTitle').textContent = code === 'pt' ? 'RÉGIONS DU BRÉSIL' : `EXPLORER · ${world.title.toUpperCase()}`;
+  }
+  const sList = $('sidebarRegionsList');
+  if (sList) {
+    sList.replaceChildren();
+    for (const rg of world.regions) {
+      const localDone = Math.max(0, Math.min(rg.total, done - rg.unlockAt));
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = `region-row${viewer.region === rg.id ? ' active' : ''}`;
+      const ico = document.createElement('span');
+      ico.className = 'region-ico';
+      ico.textContent = rg.icon;
+      const nameEl = document.createElement('span');
+      nameEl.className = 'region-name';
+      nameEl.textContent = rg.name;
+      const countEl = document.createElement('small');
+      countEl.textContent = `${localDone}/${rg.total}`;
+      row.append(ico, nameEl, countEl);
+      row.onclick = () => focusExplorerRegion(rg);
+      sList.append(row);
+    }
+  }
+
+  // Projected 3D pin nodes
+  const pinHost = $('explorerPins');
+  if (pinHost) {
+    pinHost.replaceChildren();
+    explorerPinNodes.clear();
+    for (const rg of world.regions) {
+      const localDone = Math.max(0, Math.min(rg.total, done - rg.unlockAt));
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `explorer-pin hidden${viewer.region === rg.id ? ' active' : ''}`;
+      const badge = document.createElement('span');
+      badge.className = 'pin-dot';
+      badge.textContent = rg.icon;
+      const copy = document.createElement('span');
+      copy.className = 'pin-copy';
+      const title = document.createElement('strong');
+      title.textContent = rg.name;
+      const sub = document.createElement('small');
+      sub.textContent = `${localDone} / ${rg.total} modules`;
+      copy.append(title, sub);
+      btn.append(badge, copy);
+      btn.onclick = () => focusExplorerRegion(rg);
+      pinHost.append(btn);
+      explorerPinNodes.set(rg.id, btn);
+    }
+  }
+}
+
+function focusExplorerRegion(rg) {
+  viewer.region = rg ? rg.id : 'all';
+  viewer.mode = 'world';
+  if (rg) {
+    viewer.flyTo(rg.cam, [rg.pos[0], 1.2, rg.pos[2]]);
+  } else {
+    viewer.recenter();
+  }
+  renderExplorerHUD();
+}
+
+async function renderProgressDashboard() {
+  const grid = $('progressStatsGrid');
+  if (!grid) return;
+  grid.replaceChildren();
+  for (const item of manifest.filter((m) => m.enabled)) {
+    if (!packCache.has(item.code)) {
+      try {
+        packCache.set(item.code, await loadLanguagePack(item.code, auth.mode === 'server'));
+      } catch {
+        // Ignore if unauthenticated
+      }
+    }
+    const pack = packCache.get(item.code);
+    const total = item.counts?.reduce((a, b) => a + b, 0) || pack?.modules?.length || 0;
+    const done = countCompletedModules(item.code);
+    const pct = Math.min(100, Math.round((done / Math.max(1, total)) * 100));
+
+    const card = document.createElement('article');
+    card.className = 'collect-card';
+    const meta = document.createElement('small');
+    meta.textContent = `${item.flag} ${item.country}`;
+    const title = document.createElement('strong');
+    title.textContent = `${item.fullName} · ${pct} %`;
+    const bar = document.createElement('progress');
+    bar.max = Math.max(1, total);
+    bar.value = done;
+    const desc = document.createElement('small');
+    desc.textContent = `${done} / ${total} modules validés`;
+    card.append(meta, title, bar, desc);
+
+    if (pack?.writingLessons?.length) {
+      const lp = (state.progress[item.code] ??= { passed: {}, records: {} });
+      const wSum = getWritingSummary(pack, lp);
+      const wNote = document.createElement('small');
+      wNote.textContent = `✍ Écriture : ${wSum.doneLessons}/${wSum.totalLessons} leçons · ${wSum.practicedChars}/${wSum.totalChars} tracés`;
+      card.append(wNote);
+    }
+
+    const goBtn = document.createElement('button');
+    goBtn.type = 'button';
+    goBtn.textContent = 'Explorer en 3D';
+    goBtn.onclick = () => {
+      state.activeLang = item.code;
+      persistState();
+      navigate('explorer');
+    };
+    card.append(goBtn);
+    grid.append(card);
+  }
 }
 
 function isAnimationName(name) {
@@ -847,6 +1024,17 @@ async function boot() {
   }
 
   viewer = new World3DViewer($('viewport3d'));
+  viewer.onProjectPins = (projected) => {
+    for (const [id, node] of explorerPinNodes.entries()) {
+      const hit = projected.find((p) => p.id === id);
+      if (!hit || !hit.visible) {
+        node.classList.add('hidden');
+        continue;
+      }
+      node.classList.remove('hidden');
+      node.style.transform = `translate3d(${Math.round(hit.x)}px, ${Math.round(hit.y)}px, 0) translate(-50%, -100%)`;
+    }
+  };
   applyColorTheme(getPreferredTheme());
   $('themeToggleBtn').onclick = () => {
     const cur = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
@@ -948,6 +1136,31 @@ async function boot() {
   });
 
   $('tutorialBtn').onclick = () => showExplorerTutorial();
+
+  $('expLangSelect').onchange = (e) => {
+    state.activeLang = e.target.value;
+    viewer.region = 'all';
+    syncWorldExplorer();
+    renderExplorerHUD();
+    updateTheme('explorer');
+    viewer.rebuild(true);
+    persistState();
+  };
+  $('expMapToggleBtn').onclick = () => focusExplorerRegion(null);
+  $('expRecenterBtn').onclick = () => viewer.recenter();
+  $('expZoomInBtn').onclick = () => viewer.zoomBy(0.78);
+  $('expZoomOutBtn').onclick = () => viewer.zoomBy(1.28);
+  $('expNightBtn').onclick = () => {
+    viewer.night = !viewer.night;
+    viewer.applyLighting();
+    renderExplorerHUD();
+  };
+  $('expToCharacterBtn').onclick = () => navigate('character');
+  $('expToProgressBtn').onclick = () => navigate('progress');
+  $('expContinueBtn').onclick = async () => {
+    const code = state.activeLang && EXPLORER_WORLDS[state.activeLang] ? state.activeLang : 'pt';
+    await selectLanguage(code);
+  };
 
   $('modeWorldBtn').onclick = () => {
     viewer.mode = 'world';
