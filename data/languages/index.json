@@ -7,7 +7,7 @@
     "country": "Brésil",
     "city": "Brésil",
     "locale": "pt-BR",
-    "themeColor": "#16734b",
+    "themeColor": "#00843D",
     "enabled": true,
     "script": "latin"
   },
@@ -19,7 +19,7 @@
     "country": "Espagne",
     "city": "Madrid",
     "locale": "es-ES",
-    "themeColor": "#c64532",
+    "themeColor": "#AA151B",
     "enabled": true,
     "script": "latin"
   },
@@ -31,7 +31,7 @@
     "country": "Royaume-Uni",
     "city": "Londres",
     "locale": "en-GB",
-    "themeColor": "#3156a3",
+    "themeColor": "#012169",
     "enabled": true,
     "script": "latin"
   },
@@ -43,7 +43,7 @@
     "country": "France",
     "city": "Paris",
     "locale": "fr-FR",
-    "themeColor": "#25478c",
+    "themeColor": "#0055A4",
     "enabled": false,
     "script": "latin"
   },
@@ -55,7 +55,7 @@
     "country": "Italie",
     "city": "Rome",
     "locale": "it-IT",
-    "themeColor": "#39855c",
+    "themeColor": "#008C45",
     "enabled": false,
     "script": "latin"
   },
@@ -67,7 +67,7 @@
     "country": "Japon",
     "city": "Tokyo",
     "locale": "ja-JP",
-    "themeColor": "#bc3656",
+    "themeColor": "#CC0000",
     "enabled": true,
     "script": "cjk"
   }

@@ -96,7 +96,7 @@ body {
 }
 .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 .brand strong { font-size: 22px; font-weight: 800; letter-spacing: -0.8px; color: var(--theme); }
-.brand em { font-style: normal; color: #ec4899; }
+.brand em { font-style: normal; color: var(--flag-accent, #ec4899); }
 .version-pill {
   font-size: 11px;
   font-weight: 600;
@@ -358,7 +358,7 @@ h4 { font-size: 15px; margin-bottom: 8px; }
 
 .brand-hero { text-align: center; padding: 4px 0 14px; }
 .brand-hero b { font-size: 40px; letter-spacing: -2px; color: var(--theme); }
-.brand-hero em { font-style: normal; color: #ec4899; }
+.brand-hero em { font-style: normal; color: var(--flag-accent, #ec4899); }
 
 .lang-grid {
   display: grid;
@@ -393,7 +393,10 @@ h4 { font-size: 15px; margin-bottom: 8px; }
   background-image: linear-gradient(100deg, color-mix(in srgb, var(--card-box-bg) 92%, transparent) 42%, color-mix(in srgb, var(--card-box-bg) 48%, transparent)), url("../../assets/bg-it.jpg");
 }
 .lang-card[data-lang="ja"] {
-  background-image: linear-gradient(100deg, color-mix(in srgb, var(--card-box-bg) 92%, transparent) 42%, color-mix(in srgb, var(--card-box-bg) 48%, transparent)), url("../../assets/bg-ja.jpg");
+  background-image: linear-gradient(100deg, color-mix(in srgb, var(--panel) 94%, transparent) 42%, color-mix(in srgb, var(--panel) 42%, transparent)), url("../../assets/bg-ja.jpg");
+}
+.lang-card[data-lang="ja"]:hover:not(:disabled) {
+  border-color: #cc0000;
 }
 .lang-card:hover:not(:disabled) {
   transform: translateY(-2px);
@@ -903,4 +906,64 @@ progress { width: 100%; height: 8px; accent-color: var(--theme); margin: 8px 0 1
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
+}
+
+/* Charte graphique stricte par drapeau national */
+body[data-page="course"][data-lang="pt"],
+body[data-page="character"][data-lang="pt"] { --flag-accent: #eab308; }
+body[data-page="course"][data-lang="es"],
+body[data-page="character"][data-lang="es"] { --flag-accent: #f1bf00; }
+body[data-page="course"][data-lang="en"],
+body[data-page="character"][data-lang="en"] { --flag-accent: #c8102e; }
+body[data-page="course"][data-lang="fr"],
+body[data-page="character"][data-lang="fr"] { --flag-accent: #ef4135; }
+body[data-page="course"][data-lang="it"],
+body[data-page="character"][data-lang="it"] { --flag-accent: #cd212a; }
+
+/* Japon : exclusivement blanc et rouge pur (#cc0000), sans rose ni teinte intermédiaire */
+body[data-page="course"][data-lang="ja"],
+body[data-page="character"][data-lang="ja"] {
+  --theme: #cc0000;
+  --flag-accent: #cc0000;
+  --done-bg: var(--panel);
+  --done-border: #cc0000;
+  --home-scrim: rgba(255, 255, 255, 0.2);
+}
+html[data-theme="dark"] body[data-page="course"][data-lang="ja"],
+html[data-theme="dark"] body[data-page="character"][data-lang="ja"] {
+  --home-scrim: rgba(11, 17, 32, 0.68);
+}
+body[data-page="course"][data-lang="ja"] .xp-pill,
+body[data-page="character"][data-lang="ja"] .xp-pill,
+body[data-page="course"][data-lang="ja"] .nav button.active,
+body[data-page="character"][data-lang="ja"] .nav button.active,
+body[data-page="course"][data-lang="ja"] .badge-admin,
+body[data-page="character"][data-lang="ja"] .badge-admin {
+  background: #cc0000;
+  color: #ffffff;
+  border-color: #cc0000;
+}
+body[data-page="course"][data-lang="ja"] .writing-char-tile.active {
+  border-color: #cc0000;
+  box-shadow: 0 0 0 2px #cc0000;
+}
+body[data-page="course"][data-lang="ja"] .writing-char-tile.done,
+body[data-page="course"][data-lang="ja"] .writing-lesson-card.done,
+body[data-page="course"][data-lang="ja"] .tab-btn.done {
+  background: var(--panel);
+  border-width: 2px;
+  border-color: #cc0000;
+}
+body[data-page="course"][data-lang="ja"] .writing-banner-card {
+  border-color: #cc0000;
+}
+body[data-page="course"][data-lang="ja"] .writing-char-tick,
+body[data-page="course"][data-lang="ja"] .feedback-ok {
+  color: #cc0000;
+}
+body[data-page="course"][data-lang="ja"] input:focus,
+body[data-page="course"][data-lang="ja"] select:focus,
+body[data-page="course"][data-lang="ja"] textarea:focus {
+  outline: 2px solid #cc0000;
+  border-color: #cc0000;
 }

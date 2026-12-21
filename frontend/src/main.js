@@ -122,10 +122,13 @@ function updateTheme(page) {
   } else {
     delete document.body.dataset.lang;
   }
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (page === 'home' || page === 'admin' || !active?.themeColor) {
     document.body.style.removeProperty('--theme');
+    if (metaTheme) metaTheme.setAttribute('content', '#7351e7');
   } else {
     document.body.style.setProperty('--theme', active.themeColor);
+    if (metaTheme) metaTheme.setAttribute('content', active.themeColor);
   }
 }
 

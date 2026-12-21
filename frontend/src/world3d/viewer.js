@@ -141,8 +141,8 @@ export class World3DViewer {
     this.box(this.group, 0, -0.5, 0, 20, 0.5, 16, 0x81977c);
     if (this.city === 'Tokyo') {
       for (let i = 0; i < 5; i++) {
-        this.box(this.group, 0, i * 0.8, -1, 2.8 - i * 0.45, 0.68, 2.8 - i * 0.45, 0xe0cdb0);
-        this.box(this.group, 0, i * 0.8 + 0.68, -1, 3.3 - i * 0.45, 0.16, 3.3 - i * 0.45, 0x91423c);
+        this.box(this.group, 0, i * 0.8, -1, 2.8 - i * 0.45, 0.68, 2.8 - i * 0.45, 0xffffff);
+        this.box(this.group, 0, i * 0.8 + 0.68, -1, 3.3 - i * 0.45, 0.16, 3.3 - i * 0.45, 0xcc0000);
       }
     } else if (this.city === 'Londres') {
       this.box(this.group, -2, 0, -2, 1.4, 5.2, 1.4, 0xd4c0a3);
@@ -182,19 +182,19 @@ export class World3DViewer {
     this.miniRoot.clear();
     const p = new T.Group();
     const n = name.toLowerCase();
-    const col = 0xbc3656;
+    const col = 0xcc0000;
     this.box(p, 0, 0, 0, 1.4, 0.1, 1.4, 0xd8cfc0);
     if (/daruma/.test(n)) {
-      this.ell(p, 0, 0.55, 0, 0.45, 0.52, 0.4, 0xb93632);
-      this.ell(p, 0, 0.68, 0.32, 0.3, 0.24, 0.1, 0xf0dfc2);
+      this.ell(p, 0, 0.55, 0, 0.45, 0.52, 0.4, 0xcc0000);
+      this.ell(p, 0, 0.68, 0.32, 0.3, 0.24, 0.1, 0xffffff);
     } else if (/maneki/.test(n)) {
-      this.ell(p, 0, 0.5, 0, 0.38, 0.45, 0.34, 0xf5f2ea);
-      this.ell(p, 0, 0.92, 0, 0.3, 0.27, 0.27, 0xf5f2ea);
-      this.box(p, 0, 0.45, 0.32, 0.22, 0.28, 0.06, 0xe2b84a);
+      this.ell(p, 0, 0.5, 0, 0.38, 0.45, 0.34, 0xffffff);
+      this.ell(p, 0, 0.92, 0, 0.3, 0.27, 0.27, 0xffffff);
+      this.box(p, 0, 0.45, 0.32, 0.22, 0.28, 0.06, 0xcc0000);
     } else if (/origami/.test(n)) {
-      this.box(p, 0, 0.35, 0, 0.45, 0.35, 0.35, 0xe8dfd0);
-      this.box(p, -0.45, 0.5, 0, 0.45, 0.05, 0.35, 0xd66872);
-      this.box(p, 0.45, 0.5, 0, 0.45, 0.05, 0.35, 0xd66872);
+      this.box(p, 0, 0.35, 0, 0.45, 0.35, 0.35, 0xffffff);
+      this.box(p, -0.45, 0.5, 0, 0.45, 0.05, 0.35, 0xcc0000);
+      this.box(p, 0.45, 0.5, 0, 0.45, 0.05, 0.35, 0xcc0000);
     } else if (/kimono|sweat|veste|t-shirt/.test(n)) {
       this.box(p, 0, 0.2, 0, 0.68, 0.8, 0.26, col);
       this.box(p, -0.46, 0.55, 0, 0.26, 0.35, 0.22, col);

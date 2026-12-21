@@ -6,7 +6,7 @@
   "country": "Japon",
   "city": "Tokyo",
   "locale": "ja-JP",
-  "themeColor": "#bc3656",
+  "themeColor": "#CC0000",
   "enabled": true,
   "script": "cjk",
   "grammarMode": "register_tense",
