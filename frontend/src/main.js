@@ -56,6 +56,42 @@ function getPreferredTheme() {
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
+function buildThemeIcon(isDark) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  if (isDark) {
+    const circle = document.createElementNS(ns, 'circle');
+    circle.setAttribute('cx', '12');
+    circle.setAttribute('cy', '12');
+    circle.setAttribute('r', '4');
+    svg.append(circle);
+    for (const [x1, y1, x2, y2] of [
+      [12, 2, 12, 4], [12, 20, 12, 22], [4.93, 4.93, 6.34, 6.34],
+      [17.66, 17.66, 19.07, 19.07], [2, 12, 4, 12], [20, 12, 22, 12],
+      [6.34, 17.66, 4.93, 19.07], [19.07, 4.93, 17.66, 6.34],
+    ]) {
+      const line = document.createElementNS(ns, 'line');
+      line.setAttribute('x1', String(x1));
+      line.setAttribute('y1', String(y1));
+      line.setAttribute('x2', String(x2));
+      line.setAttribute('y2', String(y2));
+      svg.append(line);
+    }
+  } else {
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z');
+    svg.append(path);
+  }
+  return svg;
+}
+
 function applyColorTheme(theme) {
   const next = theme === 'dark' ? 'dark' : 'light';
   document.documentElement.dataset.theme = next;
@@ -66,8 +102,12 @@ function applyColorTheme(theme) {
   }
   const btn = $('themeToggleBtn');
   if (btn) {
-    btn.textContent = next === 'dark' ? '☀ Clair' : '☾ Sombre';
-    btn.setAttribute('aria-pressed', String(next === 'dark'));
+    const isDark = next === 'dark';
+    btn.replaceChildren(buildThemeIcon(isDark));
+    const label = isDark ? 'Passer en thème clair' : 'Passer en thème sombre';
+    btn.title = label;
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('aria-pressed', String(isDark));
   }
   if (viewer) {
     viewer.night = next === 'dark';

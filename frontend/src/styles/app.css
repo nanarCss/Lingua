@@ -354,12 +354,29 @@ button.primary {
 button.primary:hover:not(:disabled) {
   background: color-mix(in srgb, var(--theme) 88%, black);
 }
-button.ghost-btn, button.icon-btn {
+button.ghost-btn {
   background: transparent;
   border-color: var(--border);
   font-size: 13px;
   min-height: 34px;
   padding: 5px 10px;
+}
+button.icon-btn {
+  background: transparent;
+  border-color: var(--border);
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+button.icon-btn svg {
+  width: 17px;
+  height: 17px;
+  display: block;
 }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
 
@@ -622,8 +639,7 @@ progress { width: 100%; height: 8px; accent-color: var(--theme); margin: 8px 0 1
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .topbar-right .ghost-btn,
-  .topbar-right .icon-btn {
+  .topbar-right .ghost-btn {
     padding: 5px 9px;
     min-height: 34px;
     font-size: 12px;
