@@ -128,6 +128,12 @@ struct RegisterPayload {
 }
 
 #[derive(Deserialize)]
+struct ChangePasswordPayload {
+    current_password: String,
+    new_password: String,
+}
+
+#[derive(Deserialize)]
 struct StatusPayload {
     status: String,
 }
@@ -740,6 +746,115 @@ async fn auth_me(headers: HeaderMap, State(st): State<Arc<AppState>>) -> Respons
     }
 }
 
+async fn change_password(
+    ConnectInfo(addr): ConnectInfo<SocketAddr>,
+    headers: HeaderMap,
+    State(st): State<Arc<AppState>>,
+    Json(payload): Json<ChangePasswordPayload>,
+) -> Response {
+    let Some(user) = current_user(&headers, &st).await else {
+        return unauthorized();
+    };
+    if payload.new_password.len() < 8 || payload.new_password.len() > 128 {
+        return api_error(
+            StatusCode::BAD_REQUEST,
+            "Le nouveau mot de passe doit contenir entre 8 et 128 caractères.",
+        );
+    }
+    if payload.new_password == payload.current_password {
+        return api_error(
+            StatusCode::BAD_REQUEST,
+            "Le nouveau mot de passe doit être différent de l’actuel.",
+        );
+    }
+
+    let ip = client_ip(&headers, addr, st.trust_proxy);
+    let user_key = user.username.to_lowercase();
+    let pair_key = format!("{ip}|{user_key}");
+    let now = now_secs();
+
+    {
+        let mut pair_map = st.login_failures_pair.write().await;
+        if is_rate_limited(
+            &mut pair_map,
+            &pair_key,
+            now,
+            LOGIN_RATE_WINDOW_SECS,
+            LOGIN_MAX_FAILS_IP_USER,
+        ) {
+            return api_error(
+                StatusCode::TOO_MANY_REQUESTS,
+                "Trop de tentatives. Réessaie dans quelques minutes.",
+            );
+        }
+    }
+
+    let current_plain = payload.current_password;
+    let existing_hash = user.password_hash.clone();
+    let valid = tokio::task::spawn_blocking(move || {
+        verify_password_blocking(current_plain, existing_hash)
+    })
+    .await
+    .unwrap_or(false);
+
+    if !valid {
+        let mut pair_map = st.login_failures_pair.write().await;
+        record_rate_hit(&mut pair_map, &pair_key, now, LOGIN_RATE_WINDOW_SECS);
+        return api_error(StatusCode::UNAUTHORIZED, "Mot de passe actuel incorrect.");
+    }
+
+    {
+        let mut pair_map = st.login_failures_pair.write().await;
+        pair_map.remove(&pair_key);
+    }
+
+    let new_plain = payload.new_password;
+    let new_hash =
+        match tokio::task::spawn_blocking(move || hash_password_blocking(new_plain)).await {
+            Ok(Ok(h)) => h,
+            _ => {
+                return api_error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "Erreur interne lors du hachage.",
+                )
+            }
+        };
+
+    let new_token = random_hex(32);
+    {
+        let mut store = st.store.write().await;
+        let Some(rec) = store.users.get_mut(&user_key) else {
+            return unauthorized();
+        };
+        rec.password_hash = new_hash;
+        store.sessions.retain(|_, s| s.user_id != user.id);
+        store.sessions.insert(
+            new_token.clone(),
+            SessionRecord {
+                user_id: user.id.clone(),
+                expires_at: now + SESSION_TTL_SECS,
+            },
+        );
+        if persist_store(&st, &store).await.is_err() {
+            return api_error(
+                StatusCode::INTERNAL_SERVER_ERROR,
+                "Impossible d’enregistrer le nouveau mot de passe.",
+            );
+        }
+    }
+
+    let out_headers = session_cookie_headers(&st, &new_token, SESSION_TTL_SECS);
+    (
+        StatusCode::OK,
+        out_headers,
+        Json(json!({
+            "ok": true,
+            "message": "Mot de passe mis à jour. Les autres sessions ont été déconnectées."
+        })),
+    )
+        .into_response()
+}
+
 // ---------------------------------------------------------------------------
 // Admin endpoints
 // ---------------------------------------------------------------------------
@@ -1144,6 +1259,7 @@ async fn main() {
         .route("/api/auth/login", post(login))
         .route("/api/auth/logout", post(logout))
         .route("/api/auth/me", get(auth_me))
+        .route("/api/auth/change-password", post(change_password))
         .layer(DefaultBodyLimit::max(MAX_AUTH_BODY_BYTES));
 
     let admin_routes = Router::new()

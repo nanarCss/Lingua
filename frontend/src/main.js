@@ -4,6 +4,7 @@ import {
   loginUser,
   registerUser,
   logoutUser,
+  changePassword,
   adminListUsers,
   adminSetUserStatus,
   adminSetUserRole,
@@ -583,6 +584,77 @@ async function boot() {
     h2.textContent = auth.authenticated ? `Compte · ${auth.user.username}` : 'Mon compte (mode local)';
     const info = document.createElement('p');
     info.textContent = `XP total : ${state.xp || 0} · Langue active : ${state.activeLang}`;
+    sheet.append(h2, info);
+
+    if (auth.authenticated) {
+      const pwSection = document.createElement('section');
+      pwSection.className = 'card-box';
+      const pwTitle = document.createElement('h3');
+      pwTitle.textContent = 'Changer mon mot de passe';
+      const form = document.createElement('form');
+      form.className = 'stack';
+
+      const makePwInput = (labelText, autocomplete, minLen = 8) => {
+        const lbl = document.createElement('label');
+        lbl.textContent = labelText;
+        const inp = document.createElement('input');
+        inp.type = 'password';
+        inp.autocomplete = autocomplete;
+        inp.required = true;
+        if (minLen) inp.minLength = minLen;
+        inp.maxLength = 128;
+        lbl.append(inp);
+        form.append(lbl);
+        return inp;
+      };
+
+      const curInp = makePwInput('Mot de passe actuel', 'current-password', 1);
+      const newInp = makePwInput('Nouveau mot de passe (8 car. min.)', 'new-password', 8);
+      const confInp = makePwInput('Confirmer le nouveau mot de passe', 'new-password', 8);
+
+      const errMsg = document.createElement('p');
+      errMsg.className = 'feedback-err hidden';
+      errMsg.setAttribute('role', 'alert');
+      const okMsg = document.createElement('p');
+      okMsg.className = 'feedback-ok hidden';
+      okMsg.setAttribute('role', 'status');
+
+      const submitBtn = document.createElement('button');
+      submitBtn.type = 'submit';
+      submitBtn.className = 'primary';
+      submitBtn.textContent = 'Mettre à jour le mot de passe';
+
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        errMsg.classList.add('hidden');
+        okMsg.classList.add('hidden');
+        if (newInp.value !== confInp.value) {
+          errMsg.textContent = 'Les nouveaux mots de passe ne correspondent pas.';
+          errMsg.classList.remove('hidden');
+          return;
+        }
+        submitBtn.disabled = true;
+        try {
+          const res = await changePassword(curInp.value, newInp.value);
+          curInp.value = '';
+          newInp.value = '';
+          confInp.value = '';
+          okMsg.textContent = res.message || 'Mot de passe mis à jour.';
+          okMsg.classList.remove('hidden');
+          showToast('Mot de passe mis à jour.');
+        } catch (err) {
+          errMsg.textContent = err.message;
+          errMsg.classList.remove('hidden');
+        } finally {
+          submitBtn.disabled = false;
+        }
+      };
+
+      form.append(errMsg, okMsg, submitBtn);
+      pwSection.append(pwTitle, form);
+      sheet.append(pwSection);
+    }
+
     const reset = document.createElement('button');
     reset.type = 'button';
     reset.textContent = 'Réinitialiser la progression';
@@ -602,7 +674,7 @@ async function boot() {
     const row = document.createElement('div');
     row.className = 'controls';
     row.append(reset, close);
-    sheet.append(h2, info, row);
+    sheet.append(row);
   };
 
   setAuthTab('login');
