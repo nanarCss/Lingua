@@ -29,7 +29,9 @@
       <form id="authForm" class="stack">
         <label>Nom d’utilisateur <input id="authUsername" name="username" autocomplete="username" minlength="3" maxlength="32" required placeholder="ex. louis_jp"></label>
         <label>Mot de passe <input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required placeholder="8 caractères minimum"></label>
+        <label id="inviteField" class="hidden">Code d’invitation <small class="muted">(laisser vide pour demander une validation admin)</small><input id="authInvite" name="invite_code" autocomplete="off" maxlength="32" placeholder="ex. ABCD-EFGH-JKLM"></label>
         <p id="authError" class="feedback-err hidden" role="alert"></p>
+        <p id="authSuccess" class="feedback-ok hidden" role="status"></p>
         <p id="authNotice" class="muted hidden"></p>
         <button id="authSubmitBtn" class="primary" type="submit">Se connecter</button>
       </form>
@@ -39,6 +41,7 @@
       <button data-page="home" class="active" type="button"><span aria-hidden="true">⌂</span>Accueil</button>
       <button data-page="course" type="button"><span aria-hidden="true">▤</span>Formation</button>
       <button data-page="character" type="button"><span aria-hidden="true">♙</span>Personnage</button>
+      <button data-page="admin" id="navAdminBtn" class="hidden" type="button"><span aria-hidden="true">⚙</span>Admin</button>
     </nav>
 
     <section id="homeView" class="view hidden">
@@ -91,6 +94,30 @@
         </div>
         <p id="collectCount" class="muted"></p>
         <div id="collectionGrid" class="collection-grid"></div>
+      </div>
+    </section>
+
+    <section id="adminView" class="view hidden">
+      <div class="panel">
+        <h2>Administration · Utilisateurs et validations</h2>
+        <p class="muted">Approuve les comptes en attente, gère les accès et les rôles.</p>
+        <div id="adminUsersList" class="stack"></div>
+      </div>
+      <div class="panel">
+        <h2>Codes d’invitation (usage unique)</h2>
+        <form id="inviteCreateForm" class="controls">
+          <select id="inviteRoleSelect">
+            <option value="user">Rôle : Utilisateur</option>
+            <option value="admin">Rôle : Administrateur</option>
+          </select>
+          <select id="inviteDaysSelect">
+            <option value="1">Valide 1 jour</option>
+            <option value="7" selected>Valide 7 jours</option>
+            <option value="30">Valide 30 jours</option>
+          </select>
+          <button class="primary" type="submit">Générer un code</button>
+        </form>
+        <div id="adminInvitesList" class="stack"></div>
       </div>
     </section>
   </main>

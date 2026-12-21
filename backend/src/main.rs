@@ -7,7 +7,7 @@ use axum::{
     http::{header, HeaderMap, HeaderValue, Method, Request, StatusCode},
     middleware::{self, Next},
     response::{IntoResponse, Response},
-    routing::{get, post},
+    routing::{delete, get, post},
     Json, Router,
 };
 use rand::RngCore;
@@ -38,6 +38,26 @@ const REGISTER_MAX_PER_IP: usize = 5;
 const MAX_RATE_BUCKETS: usize = 10_000;
 const MAX_PROGRESS_BYTES: usize = 128 * 1024;
 const MAX_AUTH_BODY_BYTES: usize = 4 * 1024;
+const MAX_ADMIN_BODY_BYTES: usize = 4 * 1024;
+const MAX_PENDING_USERS: usize = 100;
+const MAX_ACTIVE_INVITES: usize = 200;
+
+const ROLE_ADMIN: &str = "admin";
+const ROLE_USER: &str = "user";
+const STATUS_ACTIVE: &str = "active";
+const STATUS_PENDING: &str = "pending";
+const STATUS_DISABLED: &str = "disabled";
+
+// 32 unambiguous characters (no I, O, 0, 1): 256 % 32 == 0, so no modulo bias.
+const INVITE_ALPHABET: &[u8] = b"ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+fn default_role() -> String {
+    ROLE_USER.to_string()
+}
+
+fn default_status() -> String {
+    STATUS_ACTIVE.to_string()
+}
 
 #[derive(Clone, Serialize, Deserialize)]
 struct UserRecord {
@@ -45,6 +65,10 @@ struct UserRecord {
     username: String,
     password_hash: String,
     created_at: u64,
+    #[serde(default = "default_role")]
+    role: String,
+    #[serde(default = "default_status")]
+    status: String,
 }
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -53,11 +77,24 @@ struct SessionRecord {
     expires_at: u64,
 }
 
+#[derive(Clone, Serialize, Deserialize)]
+struct InviteRecord {
+    code: String,
+    role: String,
+    created_by: Option<String>, // None = bootstrap admin code
+    created_at: u64,
+    expires_at: Option<u64>,
+    used_by: Option<String>,
+    used_at: Option<u64>,
+}
+
 #[derive(Default, Serialize, Deserialize)]
+#[serde(default)]
 struct PersistentStore {
     users: HashMap<String, UserRecord>,       // key: lowercase username
     sessions: HashMap<String, SessionRecord>, // key: session token
     progress: HashMap<String, Value>,         // key: user_id
+    invites: HashMap<String, InviteRecord>,   // key: normalized invite code
 }
 
 struct AppState {
@@ -67,6 +104,7 @@ struct AppState {
     store_file: PathBuf,
     cookie_secure: bool,
     trust_proxy: bool,
+    pending_signups: bool,
     allowed_origin: Option<String>,
     dummy_hash: String,
     store: RwLock<PersistentStore>,
@@ -76,9 +114,35 @@ struct AppState {
 }
 
 #[derive(Deserialize)]
-struct AuthPayload {
+struct LoginPayload {
     username: String,
     password: String,
+}
+
+#[derive(Deserialize)]
+struct RegisterPayload {
+    username: String,
+    password: String,
+    #[serde(default)]
+    invite_code: Option<String>,
+}
+
+#[derive(Deserialize)]
+struct StatusPayload {
+    status: String,
+}
+
+#[derive(Deserialize)]
+struct RolePayload {
+    role: String,
+}
+
+#[derive(Deserialize)]
+struct InviteCreatePayload {
+    #[serde(default)]
+    expires_in_days: Option<u32>,
+    #[serde(default)]
+    role: Option<String>,
 }
 
 fn now_secs() -> u64 {
@@ -94,12 +158,68 @@ fn random_hex(bytes_len: usize) -> String {
     buf.iter().map(|b| format!("{b:02x}")).collect()
 }
 
+fn generate_invite_code() -> String {
+    let mut buf = [0u8; 12];
+    rand::thread_rng().fill_bytes(&mut buf);
+    let raw: String = buf
+        .iter()
+        .map(|b| INVITE_ALPHABET[(*b as usize) % INVITE_ALPHABET.len()] as char)
+        .collect();
+    format!("{}-{}-{}", &raw[0..4], &raw[4..8], &raw[8..12])
+}
+
+fn normalize_invite(code: &str) -> String {
+    code.chars()
+        .filter(|c| c.is_ascii_alphanumeric())
+        .map(|c| c.to_ascii_uppercase())
+        .collect()
+}
+
+fn invite_is_usable(inv: &InviteRecord, now: u64) -> bool {
+    inv.used_by.is_none() && inv.expires_at.map(|e| e > now).unwrap_or(true)
+}
+
 fn valid_username(name: &str) -> bool {
     let len = name.len();
     (3..=32).contains(&len)
         && name
             .chars()
             .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
+}
+
+fn api_error(status: StatusCode, msg: &str) -> Response {
+    (status, Json(json!({ "error": msg }))).into_response()
+}
+
+fn unauthorized() -> Response {
+    api_error(StatusCode::UNAUTHORIZED, "Authentification requise.")
+}
+
+fn user_json(u: &UserRecord) -> Value {
+    json!({
+        "id": u.id,
+        "username": u.username,
+        "role": u.role,
+        "status": u.status,
+    })
+}
+
+fn invite_json(inv: &InviteRecord, store: &PersistentStore, now: u64) -> Value {
+    let used_by_username = inv
+        .used_by
+        .as_ref()
+        .and_then(|uid| store.users.values().find(|u| &u.id == uid))
+        .map(|u| u.username.clone());
+    json!({
+        "code": inv.code,
+        "role": inv.role,
+        "created_at": inv.created_at,
+        "expires_at": inv.expires_at,
+        "used": inv.used_by.is_some(),
+        "used_by": used_by_username,
+        "used_at": inv.used_at,
+        "expired": inv.used_by.is_none() && inv.expires_at.map(|e| e <= now).unwrap_or(false),
+    })
 }
 
 fn client_ip(headers: &HeaderMap, addr: SocketAddr, trust_proxy: bool) -> String {
@@ -161,6 +281,15 @@ fn build_session_cookie(token: &str, max_age: u64, secure: bool) -> String {
     format!("{SESSION_COOKIE}={token}; HttpOnly; SameSite=Lax; Path=/; Max-Age={max_age}{sec}")
 }
 
+fn session_cookie_headers(st: &AppState, token: &str, max_age: u64) -> HeaderMap {
+    let mut out = HeaderMap::new();
+    out.insert(
+        header::SET_COOKIE,
+        HeaderValue::from_str(&build_session_cookie(token, max_age, st.cookie_secure)).unwrap(),
+    );
+    out
+}
+
 fn hash_password_blocking(password: String) -> Result<String, ()> {
     let mut salt_bytes = [0u8; 16];
     rand::thread_rng().fill_bytes(&mut salt_bytes);
@@ -216,6 +345,7 @@ async fn persist_store(st: &AppState, store: &PersistentStore) -> Result<(), ()>
     Ok(())
 }
 
+/// Returns the logged-in user only if the session is valid AND the account is active.
 async fn current_user(headers: &HeaderMap, st: &AppState) -> Option<UserRecord> {
     let token = extract_cookie(headers, SESSION_COOKIE)?;
     let now = now_secs();
@@ -227,8 +357,19 @@ async fn current_user(headers: &HeaderMap, st: &AppState) -> Option<UserRecord> 
     store
         .users
         .values()
-        .find(|u| u.id == sess.user_id)
+        .find(|u| u.id == sess.user_id && u.status == STATUS_ACTIVE)
         .cloned()
+}
+
+async fn require_admin(headers: &HeaderMap, st: &AppState) -> Result<UserRecord, Response> {
+    match current_user(headers, st).await {
+        Some(u) if u.role == ROLE_ADMIN => Ok(u),
+        Some(_) => Err(api_error(
+            StatusCode::FORBIDDEN,
+            "Accès réservé aux administrateurs.",
+        )),
+        None => Err(unauthorized()),
+    }
 }
 
 async fn csrf_guard(
@@ -243,11 +384,7 @@ async fn csrf_guard(
         let headers = req.headers();
         if let Some(sfs) = headers.get("sec-fetch-site").and_then(|v| v.to_str().ok()) {
             if sfs.eq_ignore_ascii_case("cross-site") {
-                return (
-                    StatusCode::FORBIDDEN,
-                    Json(json!({ "error": "Requête cross-site refusée." })),
-                )
-                    .into_response();
+                return api_error(StatusCode::FORBIDDEN, "Requête cross-site refusée.");
             }
         }
         if let Some(origin) = headers.get(header::ORIGIN).and_then(|v| v.to_str().ok()) {
@@ -264,11 +401,7 @@ async fn csrf_guard(
                     })
                     .unwrap_or(false);
             if !allowed {
-                return (
-                    StatusCode::FORBIDDEN,
-                    Json(json!({ "error": "Origine de requête non autorisée." })),
-                )
-                    .into_response();
+                return api_error(StatusCode::FORBIDDEN, "Origine de requête non autorisée.");
             }
         }
     }
@@ -297,10 +430,7 @@ async fn security_headers(req: Request<axum::body::Body>, next: Next) -> Respons
         HeaderNameExt::PERMISSIONS_POLICY,
         HeaderValue::from_static("camera=(), geolocation=(), microphone=(self)"),
     );
-    h.insert(
-        HeaderNameExt::COOP,
-        HeaderValue::from_static("same-origin"),
-    );
+    h.insert(HeaderNameExt::COOP, HeaderValue::from_static("same-origin"));
     res
 }
 
@@ -323,81 +453,136 @@ async fn register(
     ConnectInfo(addr): ConnectInfo<SocketAddr>,
     headers: HeaderMap,
     State(st): State<Arc<AppState>>,
-    Json(payload): Json<AuthPayload>,
-) -> impl IntoResponse {
+    Json(payload): Json<RegisterPayload>,
+) -> Response {
     let ip = client_ip(&headers, addr, st.trust_proxy);
     let now = now_secs();
     {
         let mut regs = st.register_attempts_ip.write().await;
         if is_rate_limited(&mut regs, &ip, now, REGISTER_RATE_WINDOW_SECS, REGISTER_MAX_PER_IP) {
-            return (
+            return api_error(
                 StatusCode::TOO_MANY_REQUESTS,
-                Json(json!({ "error": "Trop de créations de compte depuis cette adresse. Réessaie plus tard." })),
-            )
-                .into_response();
+                "Trop de tentatives d’inscription depuis cette adresse. Réessaie plus tard.",
+            );
         }
         record_rate_hit(&mut regs, &ip, now, REGISTER_RATE_WINDOW_SECS);
     }
 
     let username = payload.username.trim().to_string();
     if !valid_username(&username) {
-        return (
+        return api_error(
             StatusCode::BAD_REQUEST,
-            Json(json!({ "error": "Nom d’utilisateur invalide (3–32 caractères alphanumériques, _ ou -)." })),
-        )
-            .into_response();
+            "Nom d’utilisateur invalide (3–32 caractères alphanumériques, _ ou -).",
+        );
     }
     if payload.password.len() < 8 || payload.password.len() > 128 {
-        return (
+        return api_error(
             StatusCode::BAD_REQUEST,
-            Json(json!({ "error": "Le mot de passe doit contenir entre 8 et 128 caractères." })),
-        )
-            .into_response();
+            "Le mot de passe doit contenir entre 8 et 128 caractères.",
+        );
     }
 
+    let invite_key = payload
+        .invite_code
+        .as_deref()
+        .map(normalize_invite)
+        .filter(|k| !k.is_empty());
     let key = username.to_lowercase();
+
+    // Cheap pre-checks before running the expensive Argon2id hash.
     {
         let store = st.store.read().await;
         if store.users.contains_key(&key) {
-            return (
-                StatusCode::CONFLICT,
-                Json(json!({ "error": "Ce nom d’utilisateur est déjà pris." })),
-            )
-                .into_response();
+            return api_error(StatusCode::CONFLICT, "Ce nom d’utilisateur est déjà pris.");
+        }
+        match &invite_key {
+            Some(k) => {
+                let usable = store
+                    .invites
+                    .get(k)
+                    .map(|inv| invite_is_usable(inv, now))
+                    .unwrap_or(false);
+                if !usable {
+                    return api_error(
+                        StatusCode::BAD_REQUEST,
+                        "Code d’invitation invalide, expiré ou déjà utilisé.",
+                    );
+                }
+            }
+            None => {
+                if !st.pending_signups {
+                    return api_error(
+                        StatusCode::FORBIDDEN,
+                        "Un code d’invitation est requis pour créer un compte.",
+                    );
+                }
+                let pending = store
+                    .users
+                    .values()
+                    .filter(|u| u.status == STATUS_PENDING)
+                    .count();
+                if pending >= MAX_PENDING_USERS {
+                    return api_error(
+                        StatusCode::SERVICE_UNAVAILABLE,
+                        "Trop de demandes en attente. Réessaie plus tard.",
+                    );
+                }
+            }
         }
     }
 
     let password_plain = payload.password;
-    let password_hash = match tokio::task::spawn_blocking(move || hash_password_blocking(password_plain)).await {
-        Ok(Ok(h)) => h,
-        _ => {
-            return (
-                StatusCode::INTERNAL_SERVER_ERROR,
-                Json(json!({ "error": "Erreur interne lors du hachage." })),
-            )
-                .into_response();
-        }
-    };
+    let password_hash =
+        match tokio::task::spawn_blocking(move || hash_password_blocking(password_plain)).await {
+            Ok(Ok(h)) => h,
+            _ => {
+                return api_error(
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "Erreur interne lors du hachage.",
+                )
+            }
+        };
 
-    let user = UserRecord {
+    let mut user = UserRecord {
         id: random_hex(16),
         username: username.clone(),
         password_hash,
         created_at: now,
+        role: ROLE_USER.to_string(),
+        status: STATUS_PENDING.to_string(),
     };
-    let token = random_hex(32);
 
-    {
-        let mut store = st.store.write().await;
-        if store.users.contains_key(&key) {
-            return (
-                StatusCode::CONFLICT,
-                Json(json!({ "error": "Ce nom d’utilisateur est déjà pris." })),
-            )
-                .into_response();
+    let mut store = st.store.write().await;
+    if store.users.contains_key(&key) {
+        return api_error(StatusCode::CONFLICT, "Ce nom d’utilisateur est déjà pris.");
+    }
+    if let Some(k) = &invite_key {
+        let Some(inv) = store.invites.get_mut(k) else {
+            return api_error(
+                StatusCode::BAD_REQUEST,
+                "Code d’invitation invalide, expiré ou déjà utilisé.",
+            );
+        };
+        if !invite_is_usable(inv, now) {
+            return api_error(
+                StatusCode::BAD_REQUEST,
+                "Code d’invitation invalide, expiré ou déjà utilisé.",
+            );
         }
+        inv.used_by = Some(user.id.clone());
+        inv.used_at = Some(now);
+        user.role = if inv.role == ROLE_ADMIN {
+            ROLE_ADMIN.to_string()
+        } else {
+            ROLE_USER.to_string()
+        };
+        user.status = STATUS_ACTIVE.to_string();
+    }
+    store.users.insert(key, user.clone());
+
+    if user.status == STATUS_ACTIVE {
+        let token = random_hex(32);
         prune_sessions(&mut store, &user.id, now);
-        store.users.insert(key, user.clone());
         store.sessions.insert(
             token.clone(),
             SessionRecord {
@@ -406,24 +591,28 @@ async fn register(
             },
         );
         if persist_store(&st, &store).await.is_err() {
-            return (
+            return api_error(
                 StatusCode::INTERNAL_SERVER_ERROR,
-                Json(json!({ "error": "Sauvegarde utilisateur impossible." })),
-            )
-                .into_response();
+                "Sauvegarde utilisateur impossible.",
+            );
         }
+        drop(store);
+        let out_headers = session_cookie_headers(&st, &token, SESSION_TTL_SECS);
+        return (StatusCode::CREATED, out_headers, Json(user_json(&user))).into_response();
     }
 
-    let mut out_headers = HeaderMap::new();
-    out_headers.insert(
-        header::SET_COOKIE,
-        HeaderValue::from_str(&build_session_cookie(&token, SESSION_TTL_SECS, st.cookie_secure))
-            .unwrap(),
-    );
+    if persist_store(&st, &store).await.is_err() {
+        return api_error(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            "Sauvegarde utilisateur impossible.",
+        );
+    }
     (
-        StatusCode::CREATED,
-        out_headers,
-        Json(json!({ "id": user.id, "username": user.username })),
+        StatusCode::ACCEPTED,
+        Json(json!({
+            "status": STATUS_PENDING,
+            "message": "Demande envoyée. Un administrateur doit valider ton compte avant ta première connexion.",
+        })),
     )
         .into_response()
 }
@@ -432,8 +621,8 @@ async fn login(
     ConnectInfo(addr): ConnectInfo<SocketAddr>,
     headers: HeaderMap,
     State(st): State<Arc<AppState>>,
-    Json(payload): Json<AuthPayload>,
-) -> impl IntoResponse {
+    Json(payload): Json<LoginPayload>,
+) -> Response {
     let key = payload.username.trim().to_lowercase();
     let ip = client_ip(&headers, addr, st.trust_proxy);
     let pair_key = format!("{ip}|{key}");
@@ -442,21 +631,25 @@ async fn login(
     {
         let mut ip_map = st.login_failures_ip.write().await;
         if is_rate_limited(&mut ip_map, &ip, now, LOGIN_RATE_WINDOW_SECS, LOGIN_MAX_FAILS_IP) {
-            return (
+            return api_error(
                 StatusCode::TOO_MANY_REQUESTS,
-                Json(json!({ "error": "Trop de tentatives. Réessaie dans quelques minutes." })),
-            )
-                .into_response();
+                "Trop de tentatives. Réessaie dans quelques minutes.",
+            );
         }
     }
     {
         let mut pair_map = st.login_failures_pair.write().await;
-        if is_rate_limited(&mut pair_map, &pair_key, now, LOGIN_RATE_WINDOW_SECS, LOGIN_MAX_FAILS_IP_USER) {
-            return (
+        if is_rate_limited(
+            &mut pair_map,
+            &pair_key,
+            now,
+            LOGIN_RATE_WINDOW_SECS,
+            LOGIN_MAX_FAILS_IP_USER,
+        ) {
+            return api_error(
                 StatusCode::TOO_MANY_REQUESTS,
-                Json(json!({ "error": "Trop de tentatives. Réessaie dans quelques minutes." })),
-            )
-                .into_response();
+                "Trop de tentatives. Réessaie dans quelques minutes.",
+            );
         }
     }
 
@@ -465,17 +658,20 @@ async fn login(
         store.users.get(&key).cloned()
     };
 
+    // Always run Argon2id (against a dummy hash if the user is unknown) to avoid
+    // revealing which usernames exist through response timing.
     let candidate_hash = maybe_user
         .as_ref()
         .map(|u| u.password_hash.clone())
         .unwrap_or_else(|| st.dummy_hash.clone());
     let password_plain = payload.password;
-    let hash_matches = tokio::task::spawn_blocking(move || verify_password_blocking(password_plain, candidate_hash))
-        .await
-        .unwrap_or(false);
+    let hash_matches = tokio::task::spawn_blocking(move || {
+        verify_password_blocking(password_plain, candidate_hash)
+    })
+    .await
+    .unwrap_or(false);
 
-    let valid = maybe_user.is_some() && hash_matches;
-    if !valid {
+    let Some(user) = maybe_user.filter(|_| hash_matches) else {
         {
             let mut ip_map = st.login_failures_ip.write().await;
             record_rate_hit(&mut ip_map, &ip, now, LOGIN_RATE_WINDOW_SECS);
@@ -484,17 +680,29 @@ async fn login(
             let mut pair_map = st.login_failures_pair.write().await;
             record_rate_hit(&mut pair_map, &pair_key, now, LOGIN_RATE_WINDOW_SECS);
         }
-        return (
+        return api_error(
             StatusCode::UNAUTHORIZED,
-            Json(json!({ "error": "Identifiant ou mot de passe incorrect." })),
-        )
-            .into_response();
-    }
+            "Identifiant ou mot de passe incorrect.",
+        );
+    };
 
-    let user = maybe_user.unwrap();
     {
         let mut pair_map = st.login_failures_pair.write().await;
         pair_map.remove(&pair_key);
+    }
+
+    // Account state is only revealed once the password has been verified.
+    if user.status == STATUS_PENDING {
+        return api_error(
+            StatusCode::FORBIDDEN,
+            "Ton compte est en attente de validation par un administrateur.",
+        );
+    }
+    if user.status != STATUS_ACTIVE {
+        return api_error(
+            StatusCode::FORBIDDEN,
+            "Ce compte a été désactivé par un administrateur.",
+        );
     }
 
     let token = random_hex(32);
@@ -511,48 +719,238 @@ async fn login(
         let _ = persist_store(&st, &store).await;
     }
 
-    let mut out_headers = HeaderMap::new();
-    out_headers.insert(
-        header::SET_COOKIE,
-        HeaderValue::from_str(&build_session_cookie(&token, SESSION_TTL_SECS, st.cookie_secure))
-            .unwrap(),
-    );
-    (
-        StatusCode::OK,
-        out_headers,
-        Json(json!({ "id": user.id, "username": user.username })),
-    )
-        .into_response()
+    let out_headers = session_cookie_headers(&st, &token, SESSION_TTL_SECS);
+    (StatusCode::OK, out_headers, Json(user_json(&user))).into_response()
 }
 
-async fn logout(headers: HeaderMap, State(st): State<Arc<AppState>>) -> impl IntoResponse {
+async fn logout(headers: HeaderMap, State(st): State<Arc<AppState>>) -> Response {
     if let Some(token) = extract_cookie(&headers, SESSION_COOKIE) {
         let mut store = st.store.write().await;
         store.sessions.remove(&token);
         let _ = persist_store(&st, &store).await;
     }
-    let mut out_headers = HeaderMap::new();
-    out_headers.insert(
-        header::SET_COOKIE,
-        HeaderValue::from_str(&build_session_cookie("", 0, st.cookie_secure)).unwrap(),
-    );
-    (StatusCode::OK, out_headers, Json(json!({ "ok": true })))
+    let out_headers = session_cookie_headers(&st, "", 0);
+    (StatusCode::OK, out_headers, Json(json!({ "ok": true }))).into_response()
 }
 
-async fn auth_me(headers: HeaderMap, State(st): State<Arc<AppState>>) -> impl IntoResponse {
+async fn auth_me(headers: HeaderMap, State(st): State<Arc<AppState>>) -> Response {
     match current_user(&headers, &st).await {
-        Some(user) => (
-            StatusCode::OK,
-            Json(json!({ "id": user.id, "username": user.username })),
-        )
-            .into_response(),
-        None => (
-            StatusCode::UNAUTHORIZED,
-            Json(json!({ "error": "Authentification requise." })),
-        )
-            .into_response(),
+        Some(user) => (StatusCode::OK, Json(user_json(&user))).into_response(),
+        None => unauthorized(),
     }
 }
+
+// ---------------------------------------------------------------------------
+// Admin endpoints
+// ---------------------------------------------------------------------------
+
+async fn admin_list_users(headers: HeaderMap, State(st): State<Arc<AppState>>) -> Response {
+    if let Err(r) = require_admin(&headers, &st).await {
+        return r;
+    }
+    let store = st.store.read().await;
+    let mut users: Vec<&UserRecord> = store.users.values().collect();
+    users.sort_by_key(|u| u.created_at);
+    let list: Vec<Value> = users
+        .iter()
+        .map(|u| {
+            json!({
+                "id": u.id,
+                "username": u.username,
+                "role": u.role,
+                "status": u.status,
+                "created_at": u.created_at,
+            })
+        })
+        .collect();
+    Json(json!(list)).into_response()
+}
+
+async fn admin_set_user_status(
+    headers: HeaderMap,
+    Path(id): Path<String>,
+    State(st): State<Arc<AppState>>,
+    Json(payload): Json<StatusPayload>,
+) -> Response {
+    let admin = match require_admin(&headers, &st).await {
+        Ok(a) => a,
+        Err(r) => return r,
+    };
+    if payload.status != STATUS_ACTIVE && payload.status != STATUS_DISABLED {
+        return api_error(StatusCode::BAD_REQUEST, "Statut invalide.");
+    }
+    if admin.id == id {
+        return api_error(
+            StatusCode::BAD_REQUEST,
+            "Tu ne peux pas modifier ton propre compte administrateur.",
+        );
+    }
+    let mut store = st.store.write().await;
+    let Some(user) = store.users.values_mut().find(|u| u.id == id) else {
+        return api_error(StatusCode::NOT_FOUND, "Utilisateur introuvable.");
+    };
+    user.status = payload.status.clone();
+    let out = user_json(user);
+    if payload.status == STATUS_DISABLED {
+        store.sessions.retain(|_, s| s.user_id != id);
+    }
+    if persist_store(&st, &store).await.is_err() {
+        return api_error(StatusCode::INTERNAL_SERVER_ERROR, "Sauvegarde impossible.");
+    }
+    Json(out).into_response()
+}
+
+async fn admin_set_user_role(
+    headers: HeaderMap,
+    Path(id): Path<String>,
+    State(st): State<Arc<AppState>>,
+    Json(payload): Json<RolePayload>,
+) -> Response {
+    let admin = match require_admin(&headers, &st).await {
+        Ok(a) => a,
+        Err(r) => return r,
+    };
+    if payload.role != ROLE_ADMIN && payload.role != ROLE_USER {
+        return api_error(StatusCode::BAD_REQUEST, "Rôle invalide.");
+    }
+    if admin.id == id {
+        return api_error(
+            StatusCode::BAD_REQUEST,
+            "Tu ne peux pas modifier ton propre rôle.",
+        );
+    }
+    let mut store = st.store.write().await;
+    let Some(user) = store.users.values_mut().find(|u| u.id == id) else {
+        return api_error(StatusCode::NOT_FOUND, "Utilisateur introuvable.");
+    };
+    user.role = payload.role.clone();
+    let out = user_json(user);
+    if persist_store(&st, &store).await.is_err() {
+        return api_error(StatusCode::INTERNAL_SERVER_ERROR, "Sauvegarde impossible.");
+    }
+    Json(out).into_response()
+}
+
+async fn admin_delete_user(
+    headers: HeaderMap,
+    Path(id): Path<String>,
+    State(st): State<Arc<AppState>>,
+) -> Response {
+    let admin = match require_admin(&headers, &st).await {
+        Ok(a) => a,
+        Err(r) => return r,
+    };
+    if admin.id == id {
+        return api_error(
+            StatusCode::BAD_REQUEST,
+            "Tu ne peux pas supprimer ton propre compte administrateur.",
+        );
+    }
+    let mut store = st.store.write().await;
+    let Some(key) = store
+        .users
+        .iter()
+        .find(|(_, u)| u.id == id)
+        .map(|(k, _)| k.clone())
+    else {
+        return api_error(StatusCode::NOT_FOUND, "Utilisateur introuvable.");
+    };
+    store.users.remove(&key);
+    store.sessions.retain(|_, s| s.user_id != id);
+    store.progress.remove(&id);
+    if persist_store(&st, &store).await.is_err() {
+        return api_error(StatusCode::INTERNAL_SERVER_ERROR, "Sauvegarde impossible.");
+    }
+    Json(json!({ "deleted": true })).into_response()
+}
+
+async fn admin_list_invites(headers: HeaderMap, State(st): State<Arc<AppState>>) -> Response {
+    if let Err(r) = require_admin(&headers, &st).await {
+        return r;
+    }
+    let now = now_secs();
+    let store = st.store.read().await;
+    let mut invites: Vec<&InviteRecord> = store.invites.values().collect();
+    invites.sort_by(|a, b| b.created_at.cmp(&a.created_at));
+    let list: Vec<Value> = invites
+        .iter()
+        .map(|inv| invite_json(inv, &store, now))
+        .collect();
+    Json(json!(list)).into_response()
+}
+
+async fn admin_create_invite(
+    headers: HeaderMap,
+    State(st): State<Arc<AppState>>,
+    Json(payload): Json<InviteCreatePayload>,
+) -> Response {
+    let admin = match require_admin(&headers, &st).await {
+        Ok(a) => a,
+        Err(r) => return r,
+    };
+    let days = payload.expires_in_days.unwrap_or(7).clamp(1, 90) as u64;
+    let role = match payload.role.as_deref() {
+        None | Some("user") => ROLE_USER,
+        Some("admin") => ROLE_ADMIN,
+        Some(_) => return api_error(StatusCode::BAD_REQUEST, "Rôle invalide."),
+    };
+    let now = now_secs();
+    let mut store = st.store.write().await;
+    // Drop expired, unused codes so the list stays clean.
+    store
+        .invites
+        .retain(|_, inv| inv.used_by.is_some() || inv.expires_at.map(|e| e > now).unwrap_or(true));
+    let active = store
+        .invites
+        .values()
+        .filter(|inv| invite_is_usable(inv, now))
+        .count();
+    if active >= MAX_ACTIVE_INVITES {
+        return api_error(
+            StatusCode::TOO_MANY_REQUESTS,
+            "Trop d’invitations actives. Révoque-en avant d’en créer d’autres.",
+        );
+    }
+    let code = generate_invite_code();
+    let inv = InviteRecord {
+        code: code.clone(),
+        role: role.to_string(),
+        created_by: Some(admin.id.clone()),
+        created_at: now,
+        expires_at: Some(now + days * 86_400),
+        used_by: None,
+        used_at: None,
+    };
+    store.invites.insert(normalize_invite(&code), inv.clone());
+    if persist_store(&st, &store).await.is_err() {
+        return api_error(StatusCode::INTERNAL_SERVER_ERROR, "Sauvegarde impossible.");
+    }
+    let out = invite_json(&inv, &store, now);
+    (StatusCode::CREATED, Json(out)).into_response()
+}
+
+async fn admin_delete_invite(
+    headers: HeaderMap,
+    Path(code): Path<String>,
+    State(st): State<Arc<AppState>>,
+) -> Response {
+    if let Err(r) = require_admin(&headers, &st).await {
+        return r;
+    }
+    let key = normalize_invite(&code);
+    let mut store = st.store.write().await;
+    if store.invites.remove(&key).is_none() {
+        return api_error(StatusCode::NOT_FOUND, "Code introuvable.");
+    }
+    if persist_store(&st, &store).await.is_err() {
+        return api_error(StatusCode::INTERNAL_SERVER_ERROR, "Sauvegarde impossible.");
+    }
+    Json(json!({ "deleted": true })).into_response()
+}
+
+// ---------------------------------------------------------------------------
+// Content & progress
+// ---------------------------------------------------------------------------
 
 async fn list_languages(State(st): State<Arc<AppState>>) -> Json<Value> {
     Json(st.manifest.clone())
@@ -562,21 +960,13 @@ async fn get_language(
     headers: HeaderMap,
     Path(code): Path<String>,
     State(st): State<Arc<AppState>>,
-) -> impl IntoResponse {
+) -> Response {
     if current_user(&headers, &st).await.is_none() {
-        return (
-            StatusCode::UNAUTHORIZED,
-            Json(json!({ "error": "Authentification requise." })),
-        )
-            .into_response();
+        return unauthorized();
     }
     match st.packs.get(&code) {
         Some(pack) => (StatusCode::OK, Json(pack.clone())).into_response(),
-        None => (
-            StatusCode::NOT_FOUND,
-            Json(json!({ "error": "Language pack not found" })),
-        )
-            .into_response(),
+        None => api_error(StatusCode::NOT_FOUND, "Language pack not found"),
     }
 }
 
@@ -584,13 +974,9 @@ async fn get_rewards(State(st): State<Arc<AppState>>) -> Json<Value> {
     Json(st.rewards.clone())
 }
 
-async fn get_progress(headers: HeaderMap, State(st): State<Arc<AppState>>) -> impl IntoResponse {
+async fn get_progress(headers: HeaderMap, State(st): State<Arc<AppState>>) -> Response {
     let Some(user) = current_user(&headers, &st).await else {
-        return (
-            StatusCode::UNAUTHORIZED,
-            Json(json!({ "error": "Authentification requise." })),
-        )
-            .into_response();
+        return unauthorized();
     };
     let store = st.store.read().await;
     let data = store
@@ -605,34 +991,18 @@ async fn save_progress(
     headers: HeaderMap,
     State(st): State<Arc<AppState>>,
     Json(payload): Json<Value>,
-) -> impl IntoResponse {
+) -> Response {
     let Some(user) = current_user(&headers, &st).await else {
-        return (
-            StatusCode::UNAUTHORIZED,
-            Json(json!({ "error": "Authentification requise." })),
-        )
-            .into_response();
+        return unauthorized();
     };
     if !payload.is_object() {
-        return (
-            StatusCode::BAD_REQUEST,
-            Json(json!({ "error": "Format de progression invalide." })),
-        )
-            .into_response();
+        return api_error(StatusCode::BAD_REQUEST, "Format de progression invalide.");
     }
     let Ok(serialized) = serde_json::to_vec(&payload) else {
-        return (
-            StatusCode::BAD_REQUEST,
-            Json(json!({ "error": "Progression illisible." })),
-        )
-            .into_response();
+        return api_error(StatusCode::BAD_REQUEST, "Progression illisible.");
     };
     if serialized.len() > MAX_PROGRESS_BYTES {
-        return (
-            StatusCode::PAYLOAD_TOO_LARGE,
-            Json(json!({ "error": "Progression trop volumineuse." })),
-        )
-            .into_response();
+        return api_error(StatusCode::PAYLOAD_TOO_LARGE, "Progression trop volumineuse.");
     }
 
     let mut store = st.store.write().await;
@@ -654,6 +1024,12 @@ fn load_json(path: &PathBuf) -> Value {
         .unwrap_or_else(|e| panic!("Invalid JSON in {}: {}", path.display(), e))
 }
 
+fn env_flag(name: &str, default: bool) -> bool {
+    env::var(name)
+        .map(|v| v == "1" || v.eq_ignore_ascii_case("true"))
+        .unwrap_or(default)
+}
+
 #[tokio::main]
 async fn main() {
     let data_dir = PathBuf::from(env::var("LINGUA_DATA_DIR").unwrap_or_else(|_| "data".into()));
@@ -662,12 +1038,9 @@ async fn main() {
     let store_file = PathBuf::from(
         env::var("LINGUA_STATE_FILE").unwrap_or_else(|_| "/var/lib/lingua/store.json".into()),
     );
-    let cookie_secure = env::var("LINGUA_COOKIE_SECURE")
-        .map(|v| v == "1" || v.eq_ignore_ascii_case("true"))
-        .unwrap_or(false);
-    let trust_proxy = env::var("LINGUA_TRUST_PROXY")
-        .map(|v| v == "1" || v.eq_ignore_ascii_case("true"))
-        .unwrap_or(false);
+    let cookie_secure = env_flag("LINGUA_COOKIE_SECURE", false);
+    let trust_proxy = env_flag("LINGUA_TRUST_PROXY", false);
+    let pending_signups = env_flag("LINGUA_PENDING_SIGNUPS", true);
     let allowed_origin = env::var("LINGUA_ALLOWED_ORIGIN")
         .ok()
         .map(|s| s.trim().to_string())
@@ -690,7 +1063,12 @@ async fn main() {
 
     let initial_store: PersistentStore = if store_file.exists() {
         let raw = std::fs::read_to_string(&store_file).unwrap_or_default();
-        serde_json::from_str(&raw).unwrap_or_default()
+        serde_json::from_str(&raw).unwrap_or_else(|e| {
+            panic!(
+                "Store file {} is corrupted ({e}); refusing to start to avoid data loss.",
+                store_file.display()
+            )
+        })
     } else {
         PersistentStore::default()
     };
@@ -705,6 +1083,7 @@ async fn main() {
         store_file,
         cookie_secure,
         trust_proxy,
+        pending_signups,
         allowed_origin,
         dummy_hash,
         store: RwLock::new(initial_store),
@@ -712,6 +1091,50 @@ async fn main() {
         login_failures_ip: RwLock::new(HashMap::new()),
         register_attempts_ip: RwLock::new(HashMap::new()),
     });
+
+    // Bootstrap: while no active admin exists, keep a one-time admin invite code
+    // available and print it to the container logs.
+    {
+        let mut store = state.store.write().await;
+        let has_admin = store
+            .users
+            .values()
+            .any(|u| u.role == ROLE_ADMIN && u.status == STATUS_ACTIVE);
+        if !has_admin {
+            let existing = store
+                .invites
+                .values()
+                .find(|i| i.role == ROLE_ADMIN && i.created_by.is_none() && i.used_by.is_none())
+                .map(|i| i.code.clone());
+            let code = match existing {
+                Some(c) => c,
+                None => {
+                    let c = generate_invite_code();
+                    store.invites.insert(
+                        normalize_invite(&c),
+                        InviteRecord {
+                            code: c.clone(),
+                            role: ROLE_ADMIN.to_string(),
+                            created_by: None,
+                            created_at: now_secs(),
+                            expires_at: None,
+                            used_by: None,
+                            used_at: None,
+                        },
+                    );
+                    c
+                }
+            };
+            if persist_store(&state, &store).await.is_err() {
+                eprintln!("WARNING: could not persist bootstrap admin invite code.");
+            }
+            println!("============================================================");
+            println!(" Lingua : aucun administrateur n'existe encore.");
+            println!(" Code d'invitation ADMIN (usage unique) : {code}");
+            println!(" Crée ton compte via « Créer un compte » avec ce code.");
+            println!("============================================================");
+        }
+    }
 
     let index_file = frontend_dir.join("index.html");
     let static_service = ServeDir::new(&frontend_dir).not_found_service(ServeFile::new(index_file));
@@ -723,6 +1146,18 @@ async fn main() {
         .route("/api/auth/me", get(auth_me))
         .layer(DefaultBodyLimit::max(MAX_AUTH_BODY_BYTES));
 
+    let admin_routes = Router::new()
+        .route("/api/admin/users", get(admin_list_users))
+        .route("/api/admin/users/:id", delete(admin_delete_user))
+        .route("/api/admin/users/:id/status", post(admin_set_user_status))
+        .route("/api/admin/users/:id/role", post(admin_set_user_role))
+        .route(
+            "/api/admin/invites",
+            get(admin_list_invites).post(admin_create_invite),
+        )
+        .route("/api/admin/invites/:code", delete(admin_delete_invite))
+        .layer(DefaultBodyLimit::max(MAX_ADMIN_BODY_BYTES));
+
     let progress_routes = Router::new()
         .route("/api/progress", get(get_progress).post(save_progress))
         .layer(DefaultBodyLimit::max(MAX_PROGRESS_BYTES));
@@ -733,6 +1168,7 @@ async fn main() {
         .route("/api/languages/:code", get(get_language))
         .route("/api/rewards", get(get_rewards))
         .merge(auth_routes)
+        .merge(admin_routes)
         .merge(progress_routes)
         .fallback_service(static_service)
         .layer(middleware::from_fn_with_state(state.clone(), csrf_guard))

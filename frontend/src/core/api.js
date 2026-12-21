@@ -45,12 +45,12 @@ export async function getAuthStatus() {
   return { mode: 'static', authenticated: false, user: null };
 }
 
-async function postAuth(url, username, password) {
+async function postAuth(url, payload) {
   const res = await fetch(url, {
     method: 'POST',
     credentials: 'same-origin',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username, password }),
+    body: JSON.stringify(payload),
   });
   let body = {};
   try {
@@ -61,15 +61,86 @@ async function postAuth(url, username, password) {
   if (!res.ok) {
     throw new Error(body.error || `Erreur serveur (${res.status})`);
   }
+  return { status: res.status, body };
+}
+
+export async function loginUser(username, password) {
+  const { body } = await postAuth('/api/auth/login', { username, password });
   return body;
 }
 
-export function loginUser(username, password) {
-  return postAuth('/api/auth/login', username, password);
+export async function registerUser(username, password, inviteCode = '') {
+  const payload = { username, password };
+  if (inviteCode && inviteCode.trim()) {
+    payload.invite_code = inviteCode.trim();
+  }
+  const { status, body } = await postAuth('/api/auth/register', payload);
+  if (status === 202 || body.status === 'pending') {
+    return { pending: true, message: body.message || 'Compte en attente de validation.' };
+  }
+  return body;
 }
 
-export function registerUser(username, password) {
-  return postAuth('/api/auth/register', username, password);
+async function apiRequest(url, options = {}) {
+  const res = await fetch(url, {
+    credentials: 'same-origin',
+    ...options,
+    headers: {
+      ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+      ...(options.headers || {}),
+    },
+  });
+  let body = null;
+  try {
+    body = await res.json();
+  } catch {
+    body = null;
+  }
+  if (!res.ok) {
+    throw new Error(body?.error || `Erreur serveur (${res.status})`);
+  }
+  return body;
+}
+
+export function adminListUsers() {
+  return apiRequest('/api/admin/users');
+}
+
+export function adminSetUserStatus(id, status) {
+  return apiRequest(`/api/admin/users/${encodeURIComponent(id)}/status`, {
+    method: 'POST',
+    body: JSON.stringify({ status }),
+  });
+}
+
+export function adminSetUserRole(id, role) {
+  return apiRequest(`/api/admin/users/${encodeURIComponent(id)}/role`, {
+    method: 'POST',
+    body: JSON.stringify({ role }),
+  });
+}
+
+export function adminDeleteUser(id) {
+  return apiRequest(`/api/admin/users/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+  });
+}
+
+export function adminListInvites() {
+  return apiRequest('/api/admin/invites');
+}
+
+export function adminCreateInvite(expiresInDays = 7, role = 'user') {
+  return apiRequest('/api/admin/invites', {
+    method: 'POST',
+    body: JSON.stringify({ expires_in_days: Number(expiresInDays) || 7, role }),
+  });
+}
+
+export function adminDeleteInvite(code) {
+  return apiRequest(`/api/admin/invites/${encodeURIComponent(code)}`, {
+    method: 'DELETE',
+  });
 }
 
 export async function logoutUser() {

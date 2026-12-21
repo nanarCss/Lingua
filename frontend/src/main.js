@@ -4,6 +4,13 @@ import {
   loginUser,
   registerUser,
   logoutUser,
+  adminListUsers,
+  adminSetUserStatus,
+  adminSetUserRole,
+  adminDeleteUser,
+  adminListInvites,
+  adminCreateInvite,
+  adminDeleteInvite,
   loadManifest,
   loadLanguagePack,
   loadRewardsMeta,
@@ -49,12 +56,18 @@ function updateAuthUI() {
     $('homeView').classList.add('hidden');
     $('courseView').classList.add('hidden');
     $('characterView').classList.add('hidden');
+    $('adminView').classList.add('hidden');
+    $('adminUsersList').replaceChildren();
+    $('adminInvitesList').replaceChildren();
   }
   $('userBadge').classList.toggle('hidden', !auth.authenticated);
-  $('userBadge').textContent = auth.authenticated ? `👤 ${auth.user.username}` : '';
+  $('userBadge').textContent = auth.authenticated
+    ? `👤 ${auth.user.username}${auth.user.role === 'admin' ? ' (admin)' : ''}`
+    : '';
   $('logoutBtn').classList.toggle('hidden', !auth.authenticated);
   $('authOpenBtn').classList.toggle('hidden', auth.authenticated || auth.mode === 'server');
   $('accountBtn').classList.toggle('hidden', locked);
+  $('navAdminBtn').classList.toggle('hidden', !(auth.authenticated && auth.user?.role === 'admin'));
 }
 
 function setAuthTab(mode) {
@@ -63,7 +76,9 @@ function setAuthTab(mode) {
   $('tabRegisterBtn').classList.toggle('primary', mode === 'register');
   $('authSubmitBtn').textContent = mode === 'login' ? 'Se connecter' : 'Créer un compte';
   $('authPassword').setAttribute('autocomplete', mode === 'login' ? 'current-password' : 'new-password');
+  $('inviteField').classList.toggle('hidden', mode !== 'register');
   $('authError').classList.add('hidden');
+  $('authSuccess').classList.add('hidden');
   if (auth.mode === 'static') {
     $('authNotice').textContent = 'Aperçu statique : démarre le serveur Rust / Docker pour activer l’authentification réelle.';
     $('authNotice').classList.remove('hidden');
@@ -77,6 +92,9 @@ function navigate(page) {
     updateAuthUI();
     return;
   }
+  if (page === 'admin' && auth.user?.role !== 'admin') {
+    page = 'home';
+  }
   document.body.dataset.page = page;
   document.querySelectorAll('.nav button').forEach((b) => {
     b.classList.toggle('active', b.dataset.page === page);
@@ -84,10 +102,13 @@ function navigate(page) {
   $('homeView').classList.toggle('hidden', page !== 'home');
   $('courseView').classList.toggle('hidden', page !== 'course');
   $('characterView').classList.toggle('hidden', page !== 'character');
+  $('adminView').classList.toggle('hidden', page !== 'admin');
   updateTheme(page);
   if (page === 'character') {
     viewer.init();
     renderCollection();
+  } else if (page === 'admin') {
+    renderAdminPanel();
   }
 }
 
@@ -233,6 +254,151 @@ async function renderCollection() {
   }
 }
 
+async function renderAdminPanel() {
+  if (auth.user?.role !== 'admin') return;
+  const usersHost = $('adminUsersList');
+  const invitesHost = $('adminInvitesList');
+  usersHost.replaceChildren();
+  invitesHost.replaceChildren();
+  try {
+    const [users, invites] = await Promise.all([adminListUsers(), adminListInvites()]);
+
+    for (const u of users) {
+      const row = document.createElement('div');
+      row.className = 'admin-row';
+
+      const meta = document.createElement('div');
+      meta.className = 'admin-meta';
+      const titleLine = document.createElement('div');
+      const strong = document.createElement('strong');
+      strong.textContent = u.username;
+      titleLine.append(strong);
+
+      const stBadge = document.createElement('span');
+      stBadge.className = `badge badge-${u.status === 'active' ? 'active' : u.status === 'pending' ? 'pending' : 'disabled'}`;
+      stBadge.textContent = u.status === 'active' ? 'Actif' : u.status === 'pending' ? 'En attente' : 'Désactivé';
+      titleLine.append(stBadge);
+
+      if (u.role === 'admin') {
+        const rBadge = document.createElement('span');
+        rBadge.className = 'badge badge-admin';
+        rBadge.textContent = 'Admin';
+        titleLine.append(rBadge);
+      }
+
+      const sub = document.createElement('small');
+      sub.className = 'muted';
+      sub.textContent = u.id === auth.user.id ? 'Ton compte' : `Créé le ${new Date(u.created_at * 1000).toLocaleDateString('fr-FR')}`;
+      meta.append(titleLine, sub);
+      row.append(meta);
+
+      if (u.id !== auth.user.id) {
+        const actions = document.createElement('div');
+        actions.className = 'controls';
+        if (u.status !== 'active') {
+          const approve = document.createElement('button');
+          approve.type = 'button';
+          approve.className = 'primary';
+          approve.textContent = u.status === 'pending' ? 'Valider' : 'Réactiver';
+          approve.onclick = async () => {
+            await adminSetUserStatus(u.id, 'active');
+            showToast(`${u.username} activé.`);
+            renderAdminPanel();
+          };
+          actions.append(approve);
+        } else {
+          const disable = document.createElement('button');
+          disable.type = 'button';
+          disable.textContent = 'Désactiver';
+          disable.onclick = async () => {
+            await adminSetUserStatus(u.id, 'disabled');
+            showToast(`${u.username} désactivé.`);
+            renderAdminPanel();
+          };
+          actions.append(disable);
+        }
+
+        const toggleRole = document.createElement('button');
+        toggleRole.type = 'button';
+        toggleRole.textContent = u.role === 'admin' ? 'Passer utilisateur' : 'Passer admin';
+        toggleRole.onclick = async () => {
+          await adminSetUserRole(u.id, u.role === 'admin' ? 'user' : 'admin');
+          renderAdminPanel();
+        };
+        actions.append(toggleRole);
+
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.textContent = 'Supprimer';
+        del.onclick = async () => {
+          if (!confirm(`Supprimer le compte ${u.username} et sa progression ?`)) return;
+          await adminDeleteUser(u.id);
+          showToast(`${u.username} supprimé.`);
+          renderAdminPanel();
+        };
+        actions.append(del);
+        row.append(actions);
+      }
+      usersHost.append(row);
+    }
+
+    if (!invites.length) {
+      const empty = document.createElement('p');
+      empty.className = 'muted';
+      empty.textContent = 'Aucun code d’invitation généré.';
+      invitesHost.append(empty);
+    } else {
+      for (const inv of invites) {
+        const row = document.createElement('div');
+        row.className = 'admin-row';
+        const meta = document.createElement('div');
+        meta.className = 'admin-meta';
+        const codeEl = document.createElement('span');
+        codeEl.className = 'code-pill';
+        codeEl.textContent = inv.code;
+        const info = document.createElement('small');
+        info.className = 'muted';
+        const stateText = inv.used
+          ? `Utilisé par ${inv.used_by || 'un utilisateur'}`
+          : inv.expired
+            ? 'Expiré'
+            : `Disponible · rôle ${inv.role}`;
+        info.textContent = stateText;
+        meta.append(codeEl, info);
+
+        const actions = document.createElement('div');
+        actions.className = 'controls';
+        if (!inv.used && !inv.expired) {
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.textContent = 'Copier';
+          copyBtn.onclick = async () => {
+            try {
+              await navigator.clipboard.writeText(inv.code);
+              showToast('Code copié.');
+            } catch {
+              showToast(inv.code);
+            }
+          };
+          actions.append(copyBtn);
+        }
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.textContent = 'Supprimer';
+        delBtn.onclick = async () => {
+          await adminDeleteInvite(inv.code);
+          renderAdminPanel();
+        };
+        actions.append(delBtn);
+        row.append(meta, actions);
+        invitesHost.append(row);
+      }
+    }
+  } catch (err) {
+    showToast(err.message);
+  }
+}
+
 function applyLoadedState() {
   $('xpBadge').textContent = `✦ ${state.xp || 0} XP`;
   viewer.skinColor = state.appearance.skin;
@@ -295,7 +461,9 @@ async function boot() {
   $('authForm').onsubmit = async (e) => {
     e.preventDefault();
     const errEl = $('authError');
+    const okEl = $('authSuccess');
     errEl.classList.add('hidden');
+    okEl.classList.add('hidden');
     if (auth.mode === 'static') {
       errEl.textContent = 'Connexion impossible en mode fichier statique : lance le serveur Rust (docker compose up).';
       errEl.classList.remove('hidden');
@@ -303,18 +471,40 @@ async function boot() {
     }
     const username = $('authUsername').value.trim();
     const password = $('authPassword').value;
+    const inviteCode = $('authInvite').value.trim();
     $('authSubmitBtn').disabled = true;
     try {
-      const user = authMode === 'login'
-        ? await loginUser(username, password)
-        : await registerUser(username, password);
-      $('authPassword').value = '';
-      await onAuthenticated(user);
+      if (authMode === 'login') {
+        const user = await loginUser(username, password);
+        $('authPassword').value = '';
+        await onAuthenticated(user);
+      } else {
+        const res = await registerUser(username, password, inviteCode);
+        $('authPassword').value = '';
+        $('authInvite').value = '';
+        if (res.pending) {
+          okEl.textContent = res.message;
+          okEl.classList.remove('hidden');
+        } else {
+          await onAuthenticated(res);
+        }
+      }
     } catch (err) {
       errEl.textContent = err.message;
       errEl.classList.remove('hidden');
     } finally {
       $('authSubmitBtn').disabled = false;
+    }
+  };
+
+  $('inviteCreateForm').onsubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const inv = await adminCreateInvite($('inviteDaysSelect').value, $('inviteRoleSelect').value);
+      showToast(`Code généré : ${inv.code}`);
+      renderAdminPanel();
+    } catch (err) {
+      showToast(err.message);
     }
   };
 
