@@ -3,8 +3,8 @@ use argon2::{
     Argon2,
 };
 use axum::{
-    extract::{Path, State},
-    http::{header, HeaderMap, HeaderValue, Request, StatusCode},
+    extract::{ConnectInfo, DefaultBodyLimit, Path, State},
+    http::{header, HeaderMap, HeaderValue, Method, Request, StatusCode},
     middleware::{self, Next},
     response::{IntoResponse, Response},
     routing::{get, post},
@@ -29,8 +29,15 @@ use tower_http::{
 
 const SESSION_COOKIE: &str = "lingua_session";
 const SESSION_TTL_SECS: u64 = 7 * 24 * 3600;
-const RATE_WINDOW_SECS: u64 = 300;
-const RATE_MAX_FAILS: usize = 10;
+const MAX_SESSIONS_PER_USER: usize = 10;
+const LOGIN_RATE_WINDOW_SECS: u64 = 300;
+const LOGIN_MAX_FAILS_IP_USER: usize = 8;
+const LOGIN_MAX_FAILS_IP: usize = 20;
+const REGISTER_RATE_WINDOW_SECS: u64 = 600;
+const REGISTER_MAX_PER_IP: usize = 5;
+const MAX_RATE_BUCKETS: usize = 10_000;
+const MAX_PROGRESS_BYTES: usize = 128 * 1024;
+const MAX_AUTH_BODY_BYTES: usize = 4 * 1024;
 
 #[derive(Clone, Serialize, Deserialize)]
 struct UserRecord {
@@ -59,8 +66,13 @@ struct AppState {
     packs: HashMap<String, Value>,
     store_file: PathBuf,
     cookie_secure: bool,
+    trust_proxy: bool,
+    allowed_origin: Option<String>,
+    dummy_hash: String,
     store: RwLock<PersistentStore>,
-    login_failures: RwLock<HashMap<String, Vec<u64>>>,
+    login_failures_pair: RwLock<HashMap<String, Vec<u64>>>,
+    login_failures_ip: RwLock<HashMap<String, Vec<u64>>>,
+    register_attempts_ip: RwLock<HashMap<String, Vec<u64>>>,
 }
 
 #[derive(Deserialize)]
@@ -90,6 +102,47 @@ fn valid_username(name: &str) -> bool {
             .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
 }
 
+fn client_ip(headers: &HeaderMap, addr: SocketAddr, trust_proxy: bool) -> String {
+    if trust_proxy {
+        if let Some(xff) = headers.get("x-forwarded-for").and_then(|v| v.to_str().ok()) {
+            if let Some(first) = xff.split(',').next().map(str::trim).filter(|s| !s.is_empty()) {
+                return first.to_string();
+            }
+        }
+    }
+    addr.ip().to_string()
+}
+
+fn is_rate_limited(
+    map: &mut HashMap<String, Vec<u64>>,
+    key: &str,
+    now: u64,
+    window: u64,
+    max_hits: usize,
+) -> bool {
+    if map.len() > MAX_RATE_BUCKETS {
+        map.retain(|_, list| {
+            list.retain(|&ts| now.saturating_sub(ts) < window);
+            !list.is_empty()
+        });
+    }
+    let list = map.entry(key.to_string()).or_default();
+    list.retain(|&ts| now.saturating_sub(ts) < window);
+    list.len() >= max_hits
+}
+
+fn record_rate_hit(map: &mut HashMap<String, Vec<u64>>, key: &str, now: u64, window: u64) {
+    if map.len() > MAX_RATE_BUCKETS {
+        map.retain(|_, list| {
+            list.retain(|&ts| now.saturating_sub(ts) < window);
+            !list.is_empty()
+        });
+    }
+    let list = map.entry(key.to_string()).or_default();
+    list.retain(|&ts| now.saturating_sub(ts) < window);
+    list.push(now);
+}
+
 fn extract_cookie(headers: &HeaderMap, cookie_name: &str) -> Option<String> {
     let raw = headers.get(header::COOKIE)?.to_str().ok()?;
     for part in raw.split(';') {
@@ -108,13 +161,55 @@ fn build_session_cookie(token: &str, max_age: u64, secure: bool) -> String {
     format!("{SESSION_COOKIE}={token}; HttpOnly; SameSite=Lax; Path=/; Max-Age={max_age}{sec}")
 }
 
+fn hash_password_blocking(password: String) -> Result<String, ()> {
+    let mut salt_bytes = [0u8; 16];
+    rand::thread_rng().fill_bytes(&mut salt_bytes);
+    let salt = SaltString::encode_b64(&salt_bytes).map_err(|_| ())?;
+    Argon2::default()
+        .hash_password(password.as_bytes(), &salt)
+        .map(|h| h.to_string())
+        .map_err(|_| ())
+}
+
+fn verify_password_blocking(password: String, hash: String) -> bool {
+    PasswordHash::new(&hash)
+        .map(|parsed| {
+            Argon2::default()
+                .verify_password(password.as_bytes(), &parsed)
+                .is_ok()
+        })
+        .unwrap_or(false)
+}
+
+fn prune_sessions(store: &mut PersistentStore, user_id: &str, now: u64) {
+    store.sessions.retain(|_, s| s.expires_at > now);
+    let mut user_tokens: Vec<(String, u64)> = store
+        .sessions
+        .iter()
+        .filter(|(_, s)| s.user_id == user_id)
+        .map(|(tok, s)| (tok.clone(), s.expires_at))
+        .collect();
+    if user_tokens.len() >= MAX_SESSIONS_PER_USER {
+        user_tokens.sort_by_key(|(_, exp)| *exp);
+        let to_remove = user_tokens.len() + 1 - MAX_SESSIONS_PER_USER;
+        for (tok, _) in user_tokens.into_iter().take(to_remove) {
+            store.sessions.remove(&tok);
+        }
+    }
+}
+
 async fn persist_store(st: &AppState, store: &PersistentStore) -> Result<(), ()> {
     if let Some(parent) = st.store_file.parent() {
         tokio::fs::create_dir_all(parent).await.map_err(|_| ())?;
     }
     let tmp = st.store_file.with_extension("json.tmp");
-    let bytes = serde_json::to_vec_pretty(store).map_err(|_| ())?;
+    let bytes = serde_json::to_vec(store).map_err(|_| ())?;
     tokio::fs::write(&tmp, bytes).await.map_err(|_| ())?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let _ = tokio::fs::set_permissions(&tmp, std::fs::Permissions::from_mode(0o600)).await;
+    }
     tokio::fs::rename(&tmp, &st.store_file)
         .await
         .map_err(|_| ())?;
@@ -136,9 +231,59 @@ async fn current_user(headers: &HeaderMap, st: &AppState) -> Option<UserRecord> 
         .cloned()
 }
 
+async fn csrf_guard(
+    State(st): State<Arc<AppState>>,
+    req: Request<axum::body::Body>,
+    next: Next,
+) -> Response {
+    if matches!(
+        *req.method(),
+        Method::POST | Method::PUT | Method::PATCH | Method::DELETE
+    ) {
+        let headers = req.headers();
+        if let Some(sfs) = headers.get("sec-fetch-site").and_then(|v| v.to_str().ok()) {
+            if sfs.eq_ignore_ascii_case("cross-site") {
+                return (
+                    StatusCode::FORBIDDEN,
+                    Json(json!({ "error": "Requête cross-site refusée." })),
+                )
+                    .into_response();
+            }
+        }
+        if let Some(origin) = headers.get(header::ORIGIN).and_then(|v| v.to_str().ok()) {
+            let allowed = st.allowed_origin.as_deref() == Some(origin)
+                || headers
+                    .get(header::HOST)
+                    .and_then(|h| h.to_str().ok())
+                    .map(|host| {
+                        let origin_host = origin
+                            .strip_prefix("https://")
+                            .or_else(|| origin.strip_prefix("http://"))
+                            .unwrap_or("");
+                        origin_host.eq_ignore_ascii_case(host)
+                    })
+                    .unwrap_or(false);
+            if !allowed {
+                return (
+                    StatusCode::FORBIDDEN,
+                    Json(json!({ "error": "Origine de requête non autorisée." })),
+                )
+                    .into_response();
+            }
+        }
+    }
+    next.run(req).await
+}
+
 async fn security_headers(req: Request<axum::body::Body>, next: Next) -> Response {
     let mut res = next.run(req).await;
     let h = res.headers_mut();
+    h.insert(
+        header::CONTENT_SECURITY_POLICY,
+        HeaderValue::from_static(
+            "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+        ),
+    );
     h.insert(
         header::X_CONTENT_TYPE_OPTIONS,
         HeaderValue::from_static("nosniff"),
@@ -148,7 +293,23 @@ async fn security_headers(req: Request<axum::body::Body>, next: Next) -> Respons
         header::REFERRER_POLICY,
         HeaderValue::from_static("strict-origin-when-cross-origin"),
     );
+    h.insert(
+        HeaderNameExt::PERMISSIONS_POLICY,
+        HeaderValue::from_static("camera=(), geolocation=(), microphone=(self)"),
+    );
+    h.insert(
+        HeaderNameExt::COOP,
+        HeaderValue::from_static("same-origin"),
+    );
     res
+}
+
+struct HeaderNameExt;
+impl HeaderNameExt {
+    const PERMISSIONS_POLICY: header::HeaderName =
+        header::HeaderName::from_static("permissions-policy");
+    const COOP: header::HeaderName =
+        header::HeaderName::from_static("cross-origin-opener-policy");
 }
 
 async fn health(State(st): State<Arc<AppState>>) -> Json<Value> {
@@ -159,9 +320,25 @@ async fn health(State(st): State<Arc<AppState>>) -> Json<Value> {
 }
 
 async fn register(
+    ConnectInfo(addr): ConnectInfo<SocketAddr>,
+    headers: HeaderMap,
     State(st): State<Arc<AppState>>,
     Json(payload): Json<AuthPayload>,
 ) -> impl IntoResponse {
+    let ip = client_ip(&headers, addr, st.trust_proxy);
+    let now = now_secs();
+    {
+        let mut regs = st.register_attempts_ip.write().await;
+        if is_rate_limited(&mut regs, &ip, now, REGISTER_RATE_WINDOW_SECS, REGISTER_MAX_PER_IP) {
+            return (
+                StatusCode::TOO_MANY_REQUESTS,
+                Json(json!({ "error": "Trop de créations de compte depuis cette adresse. Réessaie plus tard." })),
+            )
+                .into_response();
+        }
+        record_rate_hit(&mut regs, &ip, now, REGISTER_RATE_WINDOW_SECS);
+    }
+
     let username = payload.username.trim().to_string();
     if !valid_username(&username) {
         return (
@@ -190,21 +367,10 @@ async fn register(
         }
     }
 
-    let mut salt_bytes = [0u8; 16];
-    rand::thread_rng().fill_bytes(&mut salt_bytes);
-    let salt = match SaltString::encode_b64(&salt_bytes) {
-        Ok(s) => s,
-        Err(_) => {
-            return (
-                StatusCode::INTERNAL_SERVER_ERROR,
-                Json(json!({ "error": "Erreur interne lors de la génération du sel." })),
-            )
-                .into_response();
-        }
-    };
-    let password_hash = match Argon2::default().hash_password(payload.password.as_bytes(), &salt) {
-        Ok(h) => h.to_string(),
-        Err(_) => {
+    let password_plain = payload.password;
+    let password_hash = match tokio::task::spawn_blocking(move || hash_password_blocking(password_plain)).await {
+        Ok(Ok(h)) => h,
+        _ => {
             return (
                 StatusCode::INTERNAL_SERVER_ERROR,
                 Json(json!({ "error": "Erreur interne lors du hachage." })),
@@ -213,7 +379,6 @@ async fn register(
         }
     };
 
-    let now = now_secs();
     let user = UserRecord {
         id: random_hex(16),
         username: username.clone(),
@@ -231,6 +396,7 @@ async fn register(
             )
                 .into_response();
         }
+        prune_sessions(&mut store, &user.id, now);
         store.users.insert(key, user.clone());
         store.sessions.insert(
             token.clone(),
@@ -248,32 +414,44 @@ async fn register(
         }
     }
 
-    let mut headers = HeaderMap::new();
-    headers.insert(
+    let mut out_headers = HeaderMap::new();
+    out_headers.insert(
         header::SET_COOKIE,
         HeaderValue::from_str(&build_session_cookie(&token, SESSION_TTL_SECS, st.cookie_secure))
             .unwrap(),
     );
     (
         StatusCode::CREATED,
-        headers,
+        out_headers,
         Json(json!({ "id": user.id, "username": user.username })),
     )
         .into_response()
 }
 
 async fn login(
+    ConnectInfo(addr): ConnectInfo<SocketAddr>,
+    headers: HeaderMap,
     State(st): State<Arc<AppState>>,
     Json(payload): Json<AuthPayload>,
 ) -> impl IntoResponse {
     let key = payload.username.trim().to_lowercase();
+    let ip = client_ip(&headers, addr, st.trust_proxy);
+    let pair_key = format!("{ip}|{key}");
     let now = now_secs();
 
     {
-        let mut fails = st.login_failures.write().await;
-        let list = fails.entry(key.clone()).or_default();
-        list.retain(|&ts| now.saturating_sub(ts) < RATE_WINDOW_SECS);
-        if list.len() >= RATE_MAX_FAILS {
+        let mut ip_map = st.login_failures_ip.write().await;
+        if is_rate_limited(&mut ip_map, &ip, now, LOGIN_RATE_WINDOW_SECS, LOGIN_MAX_FAILS_IP) {
+            return (
+                StatusCode::TOO_MANY_REQUESTS,
+                Json(json!({ "error": "Trop de tentatives. Réessaie dans quelques minutes." })),
+            )
+                .into_response();
+        }
+    }
+    {
+        let mut pair_map = st.login_failures_pair.write().await;
+        if is_rate_limited(&mut pair_map, &pair_key, now, LOGIN_RATE_WINDOW_SECS, LOGIN_MAX_FAILS_IP_USER) {
             return (
                 StatusCode::TOO_MANY_REQUESTS,
                 Json(json!({ "error": "Trop de tentatives. Réessaie dans quelques minutes." })),
@@ -287,20 +465,25 @@ async fn login(
         store.users.get(&key).cloned()
     };
 
-    let valid = match &maybe_user {
-        Some(user) => PasswordHash::new(&user.password_hash)
-            .map(|parsed| {
-                Argon2::default()
-                    .verify_password(payload.password.as_bytes(), &parsed)
-                    .is_ok()
-            })
-            .unwrap_or(false),
-        None => false,
-    };
+    let candidate_hash = maybe_user
+        .as_ref()
+        .map(|u| u.password_hash.clone())
+        .unwrap_or_else(|| st.dummy_hash.clone());
+    let password_plain = payload.password;
+    let hash_matches = tokio::task::spawn_blocking(move || verify_password_blocking(password_plain, candidate_hash))
+        .await
+        .unwrap_or(false);
 
+    let valid = maybe_user.is_some() && hash_matches;
     if !valid {
-        let mut fails = st.login_failures.write().await;
-        fails.entry(key).or_default().push(now);
+        {
+            let mut ip_map = st.login_failures_ip.write().await;
+            record_rate_hit(&mut ip_map, &ip, now, LOGIN_RATE_WINDOW_SECS);
+        }
+        {
+            let mut pair_map = st.login_failures_pair.write().await;
+            record_rate_hit(&mut pair_map, &pair_key, now, LOGIN_RATE_WINDOW_SECS);
+        }
         return (
             StatusCode::UNAUTHORIZED,
             Json(json!({ "error": "Identifiant ou mot de passe incorrect." })),
@@ -310,14 +493,14 @@ async fn login(
 
     let user = maybe_user.unwrap();
     {
-        let mut fails = st.login_failures.write().await;
-        fails.remove(&key);
+        let mut pair_map = st.login_failures_pair.write().await;
+        pair_map.remove(&pair_key);
     }
 
     let token = random_hex(32);
     {
         let mut store = st.store.write().await;
-        store.sessions.retain(|_, s| s.expires_at > now);
+        prune_sessions(&mut store, &user.id, now);
         store.sessions.insert(
             token.clone(),
             SessionRecord {
@@ -328,15 +511,15 @@ async fn login(
         let _ = persist_store(&st, &store).await;
     }
 
-    let mut headers = HeaderMap::new();
-    headers.insert(
+    let mut out_headers = HeaderMap::new();
+    out_headers.insert(
         header::SET_COOKIE,
         HeaderValue::from_str(&build_session_cookie(&token, SESSION_TTL_SECS, st.cookie_secure))
             .unwrap(),
     );
     (
         StatusCode::OK,
-        headers,
+        out_headers,
         Json(json!({ "id": user.id, "username": user.username })),
     )
         .into_response()
@@ -430,6 +613,28 @@ async fn save_progress(
         )
             .into_response();
     };
+    if !payload.is_object() {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({ "error": "Format de progression invalide." })),
+        )
+            .into_response();
+    }
+    let Ok(serialized) = serde_json::to_vec(&payload) else {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(json!({ "error": "Progression illisible." })),
+        )
+            .into_response();
+    };
+    if serialized.len() > MAX_PROGRESS_BYTES {
+        return (
+            StatusCode::PAYLOAD_TOO_LARGE,
+            Json(json!({ "error": "Progression trop volumineuse." })),
+        )
+            .into_response();
+    }
+
     let mut store = st.store.write().await;
     store.progress.insert(user.id, payload);
     match persist_store(&st, &store).await {
@@ -460,6 +665,13 @@ async fn main() {
     let cookie_secure = env::var("LINGUA_COOKIE_SECURE")
         .map(|v| v == "1" || v.eq_ignore_ascii_case("true"))
         .unwrap_or(false);
+    let trust_proxy = env::var("LINGUA_TRUST_PROXY")
+        .map(|v| v == "1" || v.eq_ignore_ascii_case("true"))
+        .unwrap_or(false);
+    let allowed_origin = env::var("LINGUA_ALLOWED_ORIGIN")
+        .ok()
+        .map(|s| s.trim().to_string())
+        .filter(|s| !s.is_empty());
 
     let manifest = load_json(&data_dir.join("languages").join("index.json"));
     let rewards = load_json(&data_dir.join("rewards.json"));
@@ -483,30 +695,47 @@ async fn main() {
         PersistentStore::default()
     };
 
+    let dummy_hash = hash_password_blocking(random_hex(32))
+        .expect("Failed to generate startup dummy Argon2id hash");
+
     let state = Arc::new(AppState {
         manifest,
         rewards,
         packs,
         store_file,
         cookie_secure,
+        trust_proxy,
+        allowed_origin,
+        dummy_hash,
         store: RwLock::new(initial_store),
-        login_failures: RwLock::new(HashMap::new()),
+        login_failures_pair: RwLock::new(HashMap::new()),
+        login_failures_ip: RwLock::new(HashMap::new()),
+        register_attempts_ip: RwLock::new(HashMap::new()),
     });
 
     let index_file = frontend_dir.join("index.html");
     let static_service = ServeDir::new(&frontend_dir).not_found_service(ServeFile::new(index_file));
 
-    let app = Router::new()
-        .route("/api/health", get(health))
+    let auth_routes = Router::new()
         .route("/api/auth/register", post(register))
         .route("/api/auth/login", post(login))
         .route("/api/auth/logout", post(logout))
         .route("/api/auth/me", get(auth_me))
+        .layer(DefaultBodyLimit::max(MAX_AUTH_BODY_BYTES));
+
+    let progress_routes = Router::new()
+        .route("/api/progress", get(get_progress).post(save_progress))
+        .layer(DefaultBodyLimit::max(MAX_PROGRESS_BYTES));
+
+    let app = Router::new()
+        .route("/api/health", get(health))
         .route("/api/languages", get(list_languages))
         .route("/api/languages/:code", get(get_language))
         .route("/api/rewards", get(get_rewards))
-        .route("/api/progress", get(get_progress).post(save_progress))
+        .merge(auth_routes)
+        .merge(progress_routes)
         .fallback_service(static_service)
+        .layer(middleware::from_fn_with_state(state.clone(), csrf_guard))
         .layer(middleware::from_fn(security_headers))
         .layer(CompressionLayer::new())
         .with_state(state);
@@ -518,5 +747,10 @@ async fn main() {
     let addr = SocketAddr::from(([0, 0, 0, 0], port));
     println!("Lingua Rust server listening on http://{addr}");
     let listener = tokio::net::TcpListener::bind(addr).await.unwrap();
-    axum::serve(listener, app).await.unwrap();
+    axum::serve(
+        listener,
+        app.into_make_service_with_connect_info::<SocketAddr>(),
+    )
+    .await
+    .unwrap();
 }

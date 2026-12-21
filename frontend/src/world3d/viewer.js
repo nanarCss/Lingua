@@ -1,5 +1,5 @@
-import * as T from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import * as T from '../../vendor/three/three.module.js';
+import { OrbitControls } from '../../vendor/three/OrbitControls.js';
 
 export class World3DViewer {
   constructor(container) {

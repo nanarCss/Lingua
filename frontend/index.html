@@ -6,14 +6,6 @@
   <title>Língua · Apprendre en explorant</title>
   <meta name="theme-color" content="#7351e7">
   <link rel="stylesheet" href="./src/styles/app.css">
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-    }
-  }
-  </script>
 </head>
 <body data-page="home">
   <header class="topbar">
@@ -43,13 +35,13 @@
       </form>
     </section>
 
-    <nav class="nav" aria-label="Navigation">
+    <nav class="nav hidden" aria-label="Navigation">
       <button data-page="home" class="active" type="button"><span aria-hidden="true">⌂</span>Accueil</button>
       <button data-page="course" type="button"><span aria-hidden="true">▤</span>Formation</button>
       <button data-page="character" type="button"><span aria-hidden="true">♙</span>Personnage</button>
     </nav>
 
-    <section id="homeView" class="view">
+    <section id="homeView" class="view hidden">
       <div class="panel hero-intro">
         <small>UNE LANGUE. UN MONDE. UN AVENIR.</small>
         <h1>Ton aventure commence ici.</h1>

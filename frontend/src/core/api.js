@@ -137,6 +137,14 @@ export function saveLocalState(state) {
   }
 }
 
+export function clearLocalState() {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Ignore storage quota issues
+  }
+}
+
 export async function fetchServerProgress() {
   try {
     const res = await fetch('/api/progress', { credentials: 'same-origin' });

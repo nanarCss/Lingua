@@ -9,6 +9,7 @@ import {
   loadRewardsMeta,
   loadLocalState,
   saveLocalState,
+  clearLocalState,
   fetchServerProgress,
   syncProgressServer,
   resolveConceptArtUrl,
@@ -18,7 +19,7 @@ import { World3DViewer } from './world3d/viewer.js';
 
 const $ = (id) => document.getElementById(id);
 
-let state = loadLocalState();
+let state = defaultState();
 let auth = { mode: 'static', authenticated: false, user: null };
 let authMode = 'login'; // 'login' | 'register'
 const packCache = new Map();
@@ -90,10 +91,17 @@ function navigate(page) {
   }
 }
 
+function persistState() {
+  if (auth.mode === 'server') {
+    if (auth.authenticated) syncProgressServer(state, true);
+  } else {
+    saveLocalState(state);
+  }
+}
+
 async function selectLanguage(code) {
   state.activeLang = code;
-  saveLocalState(state);
-  syncProgressServer(state, auth.authenticated);
+  persistState();
   let pack = packCache.get(code);
   if (!pack) {
     try {
@@ -122,7 +130,14 @@ function renderHomeGrid() {
     btn.type = 'button';
     btn.className = 'lang-card';
     btn.disabled = !item.enabled;
-    btn.innerHTML = `<span class="flag">${item.flag}</span><strong>${item.name}</strong><small>${item.enabled ? item.country : 'Coming soon'}</small>`;
+    const flagEl = document.createElement('span');
+    flagEl.className = 'flag';
+    flagEl.textContent = item.flag;
+    const titleEl = document.createElement('strong');
+    titleEl.textContent = item.name;
+    const subEl = document.createElement('small');
+    subEl.textContent = item.enabled ? item.country : 'Coming soon';
+    btn.append(flagEl, titleEl, subEl);
     if (item.enabled) {
       btn.onclick = () => selectLanguage(item.code);
     }
@@ -229,9 +244,9 @@ function applyLoadedState() {
 
 async function onAuthenticated(user) {
   auth = { mode: 'server', authenticated: true, user };
+  clearLocalState();
   const serverState = await fetchServerProgress();
   state = serverState || defaultState();
-  saveLocalState(state);
   applyLoadedState();
   updateAuthUI();
   renderHomeGrid();
@@ -251,9 +266,14 @@ async function boot() {
     return;
   }
 
-  if (auth.authenticated) {
-    const serverState = await fetchServerProgress();
-    if (serverState) state = serverState;
+  if (auth.mode === 'server') {
+    clearLocalState();
+    if (auth.authenticated) {
+      const serverState = await fetchServerProgress();
+      state = serverState || defaultState();
+    }
+  } else {
+    state = loadLocalState();
   }
 
   viewer = new World3DViewer($('viewport3d'));
@@ -264,8 +284,7 @@ async function boot() {
     rewardsMeta,
     onProgressChange: () => {
       $('xpBadge').textContent = `✦ ${state.xp || 0} XP`;
-      saveLocalState(state);
-      syncProgressServer(state, auth.authenticated);
+      persistState();
     },
     onToast: showToast,
   });
@@ -307,6 +326,7 @@ async function boot() {
   $('logoutBtn').onclick = async () => {
     await logoutUser();
     auth = { mode: 'server', authenticated: false, user: null };
+    clearLocalState();
     state = defaultState();
     packCache.clear();
     applyLoadedState();
@@ -351,15 +371,13 @@ async function boot() {
     state.appearance.skin = e.target.value;
     viewer.skinColor = e.target.value;
     viewer.rebuild();
-    saveLocalState(state);
-    syncProgressServer(state, auth.authenticated);
+    persistState();
   };
   $('shirtColor').oninput = (e) => {
     state.appearance.shirt = e.target.value;
     viewer.shirtColor = e.target.value;
     viewer.rebuild();
-    saveLocalState(state);
-    syncProgressServer(state, auth.authenticated);
+    persistState();
   };
   $('conceptArtBtn').onclick = () => {
     $('artImage').src = resolveConceptArtUrl();
@@ -381,8 +399,8 @@ async function boot() {
     reset.onclick = () => {
       if (confirm('Effacer toute la progression ?')) {
         state = defaultState();
-        saveLocalState(state);
-        syncProgressServer(state, auth.authenticated);
+        clearLocalState();
+        persistState();
         location.reload();
       }
     };
