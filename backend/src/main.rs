@@ -4,7 +4,7 @@ use argon2::{
 };
 use axum::{
     extract::{ConnectInfo, DefaultBodyLimit, Path, Query, State},
-    http::{header, HeaderMap, HeaderValue, Method, Request, StatusCode},
+    http::{header, HeaderMap, HeaderName, HeaderValue, Method, Request, StatusCode},
     middleware::{self, Next},
     response::{IntoResponse, Response},
     routing::{delete, get, post},
@@ -46,7 +46,7 @@ const MAX_TTS_TEXT_CHARS: usize = 240;
 const MAX_TTS_CACHE_ITEMS: usize = 512;
 const EDGE_TTS_BIN: &str = "/opt/tts-venv/bin/edge-tts";
 const EDGE_TTS_VOICE_JA: &str = "ja-JP-NanamiNeural";
-const EDGE_TTS_TIMEOUT_SECS: u64 = 8;
+const EDGE_TTS_TIMEOUT_SECS: u64 = 10;
 const OPEN_JTALK_DIC: &str = "/var/lib/mecab/dic/open-jtalk/naist-jdic";
 const OPEN_JTALK_VOICE: &str = "/usr/share/open-jtalk/tohoku-f01-neutral.htsvoice";
 
@@ -1106,11 +1106,17 @@ async fn get_rewards(State(st): State<Arc<AppState>>) -> Json<Value> {
     Json(st.rewards.clone())
 }
 
-fn tts_audio_response(content_type: &'static str, bytes: Vec<u8>) -> Response {
+fn tts_audio_response(
+    content_type: &'static str,
+    cache_control: &'static str,
+    engine: &'static str,
+    bytes: Vec<u8>,
+) -> Response {
     (
         [
             (header::CONTENT_TYPE, content_type),
-            (header::CACHE_CONTROL, "private, max-age=86400"),
+            (header::CACHE_CONTROL, cache_control),
+            (HeaderName::from_static("x-tts-engine"), engine),
         ],
         bytes,
     )
@@ -1130,13 +1136,23 @@ async fn synthesize_with_edge_tts(text: &str, slow: bool) -> Option<Vec<u8>> {
         .arg("-")
         .env("HOME", "/tmp")
         .env("TMPDIR", "/tmp")
+        .env("LANG", "C.UTF-8")
+        .env("LC_ALL", "C.UTF-8")
+        .env("PYTHONUTF8", "1")
+        .env("PYTHONIOENCODING", "utf-8")
         .env("PYTHONDONTWRITEBYTECODE", "1")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
-        .stderr(Stdio::null())
+        .stderr(Stdio::piped())
         .kill_on_drop(true);
 
-    let mut child = cmd.spawn().ok()?;
+    let mut child = match cmd.spawn() {
+        Ok(c) => c,
+        Err(e) => {
+            eprintln!("edge-tts spawn failed: {e}");
+            return None;
+        }
+    };
     if let Some(mut stdin) = child.stdin.take() {
         if stdin.write_all(text.as_bytes()).await.is_err() {
             return None;
@@ -1144,17 +1160,32 @@ async fn synthesize_with_edge_tts(text: &str, slow: bool) -> Option<Vec<u8>> {
         let _ = stdin.shutdown().await;
     }
 
-    let output = tokio::time::timeout(
+    let output = match tokio::time::timeout(
         Duration::from_secs(EDGE_TTS_TIMEOUT_SECS),
         child.wait_with_output(),
     )
     .await
-    .ok()?
-    .ok()?;
+    {
+        Ok(Ok(o)) => o,
+        Ok(Err(e)) => {
+            eprintln!("edge-tts wait failed: {e}");
+            return None;
+        }
+        Err(_) => {
+            eprintln!("edge-tts timed out after {EDGE_TTS_TIMEOUT_SECS}s");
+            return None;
+        }
+    };
 
     if output.status.success() && !output.stdout.is_empty() {
         Some(output.stdout)
     } else {
+        let err = String::from_utf8_lossy(&output.stderr);
+        eprintln!(
+            "edge-tts failed (status={}): {}",
+            output.status,
+            err.trim()
+        );
         None
     }
 }
@@ -1226,7 +1257,7 @@ async fn synthesize_tts(
     {
         let cache = st.tts_cache.read().await;
         if let Some((ct, bytes)) = cache.get(&cache_key) {
-            return tts_audio_response(ct, bytes.clone());
+            return tts_audio_response(ct, "private, max-age=86400", "edge-tts", bytes.clone());
         }
     }
 
@@ -1238,11 +1269,11 @@ async fn synthesize_tts(
             }
             cache.insert(cache_key, ("audio/mpeg", mp3_bytes.clone()));
         }
-        return tts_audio_response("audio/mpeg", mp3_bytes);
+        return tts_audio_response("audio/mpeg", "private, max-age=86400", "edge-tts", mp3_bytes);
     }
 
     if let Some(wav_bytes) = synthesize_with_open_jtalk(&clean_text, q.slow).await {
-        return tts_audio_response("audio/wav", wav_bytes);
+        return tts_audio_response("audio/wav", "no-store", "open-jtalk", wav_bytes);
     }
 
     api_error(

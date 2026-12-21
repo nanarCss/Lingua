@@ -30,7 +30,7 @@ function stopPlayback() {
 
 async function playServerTts(text, locale, slow) {
   const lang = locale.slice(0, 2).toLowerCase();
-  const url = `/api/tts?lang=${encodeURIComponent(lang)}&text=${encodeURIComponent(text)}&slow=${slow ? 'true' : 'false'}`;
+  const url = `/api/tts?lang=${encodeURIComponent(lang)}&text=${encodeURIComponent(text)}&slow=${slow ? 'true' : 'false'}&v=2`;
   const res = await fetch(url, { credentials: 'same-origin' });
   if (!res.ok) {
     throw new Error(`TTS serveur indisponible (${res.status})`);

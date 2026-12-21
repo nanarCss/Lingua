@@ -37,6 +37,9 @@ RUN mkdir -p /var/lib/lingua && chown -R appuser:appgroup /var/lib/lingua && chm
 USER appuser
 
 ENV PORT=8080
+ENV LANG=C.UTF-8
+ENV LC_ALL=C.UTF-8
+ENV PYTHONUTF8=1
 ENV LINGUA_DATA_DIR=/app/data
 ENV LINGUA_FRONTEND_DIR=/app/frontend
 ENV LINGUA_STATE_FILE=/var/lib/lingua/store.json
