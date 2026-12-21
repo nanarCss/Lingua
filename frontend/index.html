@@ -20,11 +20,29 @@
     <div class="brand"><strong>língua<em>.</em></strong> <small>MODULAR</small></div>
     <div class="topbar-right">
       <span id="xpBadge" class="xp-pill">✦ 0 XP</span>
+      <span id="userBadge" class="muted hidden"></span>
+      <button id="authOpenBtn" class="ghost-btn hidden" type="button">Connexion</button>
+      <button id="logoutBtn" class="ghost-btn hidden" type="button">Déconnexion</button>
       <button id="accountBtn" class="ghost-btn" type="button">Mon compte</button>
     </div>
   </header>
 
   <main class="shell">
+    <section id="authGate" class="panel auth-gate hidden" aria-label="Authentification">
+      <div class="brand-hero"><b>língua<em>.</em></b><p>Connexion requise pour accéder à ton parcours et sauvegarder ta progression.</p></div>
+      <div class="controls">
+        <button id="tabLoginBtn" class="primary" type="button">Se connecter</button>
+        <button id="tabRegisterBtn" type="button">Créer un compte</button>
+      </div>
+      <form id="authForm" class="stack">
+        <label>Nom d’utilisateur <input id="authUsername" name="username" autocomplete="username" minlength="3" maxlength="32" required placeholder="ex. louis_jp"></label>
+        <label>Mot de passe <input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required placeholder="8 caractères minimum"></label>
+        <p id="authError" class="feedback-err hidden" role="alert"></p>
+        <p id="authNotice" class="muted hidden"></p>
+        <button id="authSubmitBtn" class="primary" type="submit">Se connecter</button>
+      </form>
+    </section>
+
     <nav class="nav" aria-label="Navigation">
       <button data-page="home" class="active" type="button"><span aria-hidden="true">⌂</span>Accueil</button>
       <button data-page="course" type="button"><span aria-hidden="true">▤</span>Formation</button>

@@ -1,9 +1,15 @@
 import {
+  defaultState,
+  getAuthStatus,
+  loginUser,
+  registerUser,
+  logoutUser,
   loadManifest,
   loadLanguagePack,
   loadRewardsMeta,
   loadLocalState,
   saveLocalState,
+  fetchServerProgress,
   syncProgressServer,
   resolveConceptArtUrl,
 } from './core/api.js';
@@ -12,7 +18,9 @@ import { World3DViewer } from './world3d/viewer.js';
 
 const $ = (id) => document.getElementById(id);
 
-const state = loadLocalState();
+let state = loadLocalState();
+let auth = { mode: 'static', authenticated: false, user: null };
+let authMode = 'login'; // 'login' | 'register'
 const packCache = new Map();
 let manifest = [];
 let rewardsMeta = null;
@@ -32,7 +40,42 @@ function updateTheme(page) {
   document.body.style.setProperty('--theme', page === 'home' ? '#7351e7' : active?.themeColor || '#7351e7');
 }
 
+function updateAuthUI() {
+  const locked = auth.mode === 'server' && !auth.authenticated;
+  $('authGate').classList.toggle('hidden', !locked);
+  document.querySelector('.nav').classList.toggle('hidden', locked);
+  if (locked) {
+    $('homeView').classList.add('hidden');
+    $('courseView').classList.add('hidden');
+    $('characterView').classList.add('hidden');
+  }
+  $('userBadge').classList.toggle('hidden', !auth.authenticated);
+  $('userBadge').textContent = auth.authenticated ? `👤 ${auth.user.username}` : '';
+  $('logoutBtn').classList.toggle('hidden', !auth.authenticated);
+  $('authOpenBtn').classList.toggle('hidden', auth.authenticated || auth.mode === 'server');
+  $('accountBtn').classList.toggle('hidden', locked);
+}
+
+function setAuthTab(mode) {
+  authMode = mode;
+  $('tabLoginBtn').classList.toggle('primary', mode === 'login');
+  $('tabRegisterBtn').classList.toggle('primary', mode === 'register');
+  $('authSubmitBtn').textContent = mode === 'login' ? 'Se connecter' : 'Créer un compte';
+  $('authPassword').setAttribute('autocomplete', mode === 'login' ? 'current-password' : 'new-password');
+  $('authError').classList.add('hidden');
+  if (auth.mode === 'static') {
+    $('authNotice').textContent = 'Aperçu statique : démarre le serveur Rust / Docker pour activer l’authentification réelle.';
+    $('authNotice').classList.remove('hidden');
+  } else {
+    $('authNotice').classList.add('hidden');
+  }
+}
+
 function navigate(page) {
+  if (auth.mode === 'server' && !auth.authenticated) {
+    updateAuthUI();
+    return;
+  }
   document.body.dataset.page = page;
   document.querySelectorAll('.nav button').forEach((b) => {
     b.classList.toggle('active', b.dataset.page === page);
@@ -50,10 +93,20 @@ function navigate(page) {
 async function selectLanguage(code) {
   state.activeLang = code;
   saveLocalState(state);
+  syncProgressServer(state, auth.authenticated);
   let pack = packCache.get(code);
   if (!pack) {
-    pack = await loadLanguagePack(code);
-    packCache.set(code, pack);
+    try {
+      pack = await loadLanguagePack(code, auth.mode === 'server');
+      packCache.set(code, pack);
+    } catch (err) {
+      showToast(err.message);
+      if (auth.mode === 'server') {
+        auth = await getAuthStatus();
+        updateAuthUI();
+      }
+      return;
+    }
   }
   viewer.city = pack.city || 'Tokyo';
   journey.setPack(pack);
@@ -103,7 +156,11 @@ function earnedRewardsSet() {
 
 async function renderCollection() {
   for (const item of manifest.filter((m) => m.enabled && !packCache.has(m.code))) {
-    packCache.set(item.code, await loadLanguagePack(item.code));
+    try {
+      packCache.set(item.code, await loadLanguagePack(item.code, auth.mode === 'server'));
+    } catch {
+      // Skip if unauthenticated
+    }
   }
   const filterSelect = $('collectFilterLang');
   if (filterSelect.options.length === 1) {
@@ -161,21 +218,45 @@ async function renderCollection() {
   }
 }
 
+function applyLoadedState() {
+  $('xpBadge').textContent = `✦ ${state.xp || 0} XP`;
+  viewer.skinColor = state.appearance.skin;
+  viewer.shirtColor = state.appearance.shirt;
+  $('skinColor').value = state.appearance.skin;
+  $('shirtColor').value = state.appearance.shirt;
+  journey.state = state;
+}
+
+async function onAuthenticated(user) {
+  auth = { mode: 'server', authenticated: true, user };
+  const serverState = await fetchServerProgress();
+  state = serverState || defaultState();
+  saveLocalState(state);
+  applyLoadedState();
+  updateAuthUI();
+  renderHomeGrid();
+  navigate('home');
+  showToast(`Connecté en tant que ${user.username}`);
+}
+
 async function boot() {
   try {
-    [manifest, rewardsMeta] = await Promise.all([loadManifest(), loadRewardsMeta()]);
+    [auth, manifest, rewardsMeta] = await Promise.all([
+      getAuthStatus(),
+      loadManifest(),
+      loadRewardsMeta(),
+    ]);
   } catch (err) {
     showToast(err.message);
     return;
   }
 
-  $('xpBadge').textContent = `✦ ${state.xp || 0} XP`;
-  viewer = new World3DViewer($('viewport3d'));
-  viewer.skinColor = state.appearance.skin;
-  viewer.shirtColor = state.appearance.shirt;
-  $('skinColor').value = state.appearance.skin;
-  $('shirtColor').value = state.appearance.shirt;
+  if (auth.authenticated) {
+    const serverState = await fetchServerProgress();
+    if (serverState) state = serverState;
+  }
 
+  viewer = new World3DViewer($('viewport3d'));
   journey = new CourseJourney({
     courseHost: $('courseHost'),
     onboardHost: $('onboardHost'),
@@ -184,10 +265,55 @@ async function boot() {
     onProgressChange: () => {
       $('xpBadge').textContent = `✦ ${state.xp || 0} XP`;
       saveLocalState(state);
-      syncProgressServer(state);
+      syncProgressServer(state, auth.authenticated);
     },
     onToast: showToast,
   });
+  applyLoadedState();
+
+  $('tabLoginBtn').onclick = () => setAuthTab('login');
+  $('tabRegisterBtn').onclick = () => setAuthTab('register');
+  $('authForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const errEl = $('authError');
+    errEl.classList.add('hidden');
+    if (auth.mode === 'static') {
+      errEl.textContent = 'Connexion impossible en mode fichier statique : lance le serveur Rust (docker compose up).';
+      errEl.classList.remove('hidden');
+      return;
+    }
+    const username = $('authUsername').value.trim();
+    const password = $('authPassword').value;
+    $('authSubmitBtn').disabled = true;
+    try {
+      const user = authMode === 'login'
+        ? await loginUser(username, password)
+        : await registerUser(username, password);
+      $('authPassword').value = '';
+      await onAuthenticated(user);
+    } catch (err) {
+      errEl.textContent = err.message;
+      errEl.classList.remove('hidden');
+    } finally {
+      $('authSubmitBtn').disabled = false;
+    }
+  };
+
+  $('authOpenBtn').onclick = () => {
+    setAuthTab('login');
+    $('authGate').classList.toggle('hidden');
+  };
+
+  $('logoutBtn').onclick = async () => {
+    await logoutUser();
+    auth = { mode: 'server', authenticated: false, user: null };
+    state = defaultState();
+    packCache.clear();
+    applyLoadedState();
+    setAuthTab('login');
+    updateAuthUI();
+    showToast('Déconnecté.');
+  };
 
   document.querySelectorAll('.nav button').forEach((btn) => {
     btn.onclick = async () => {
@@ -226,12 +352,14 @@ async function boot() {
     viewer.skinColor = e.target.value;
     viewer.rebuild();
     saveLocalState(state);
+    syncProgressServer(state, auth.authenticated);
   };
   $('shirtColor').oninput = (e) => {
     state.appearance.shirt = e.target.value;
     viewer.shirtColor = e.target.value;
     viewer.rebuild();
     saveLocalState(state);
+    syncProgressServer(state, auth.authenticated);
   };
   $('conceptArtBtn').onclick = () => {
     $('artImage').src = resolveConceptArtUrl();
@@ -244,15 +372,17 @@ async function boot() {
   $('accountBtn').onclick = () => {
     const [backdrop, sheet] = journey.createModal();
     const h2 = document.createElement('h2');
-    h2.textContent = 'Mon compte et sauvegarde';
+    h2.textContent = auth.authenticated ? `Compte · ${auth.user.username}` : 'Mon compte (mode local)';
     const info = document.createElement('p');
     info.textContent = `XP total : ${state.xp || 0} · Langue active : ${state.activeLang}`;
     const reset = document.createElement('button');
     reset.type = 'button';
     reset.textContent = 'Réinitialiser la progression';
     reset.onclick = () => {
-      if (confirm('Effacer toute la progression locale ?')) {
-        localStorage.removeItem('lingua_modular_state_v1');
+      if (confirm('Effacer toute la progression ?')) {
+        state = defaultState();
+        saveLocalState(state);
+        syncProgressServer(state, auth.authenticated);
         location.reload();
       }
     };
@@ -267,8 +397,12 @@ async function boot() {
     sheet.append(h2, info, row);
   };
 
+  setAuthTab('login');
   renderHomeGrid();
-  navigate('home');
+  updateAuthUI();
+  if (!(auth.mode === 'server' && !auth.authenticated)) {
+    navigate('home');
+  }
 }
 
 boot();
