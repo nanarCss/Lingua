@@ -72,7 +72,6 @@ body {
   color: var(--ink);
   line-height: 1.55;
   font-size: 15.5px;
-  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 /* Topbar (Docker Docs style) */
@@ -419,7 +418,7 @@ button, .btn {
   cursor: pointer;
   max-width: 100%;
   touch-action: manipulation;
-  transition: background-color 0.12s ease, border-color 0.12s ease;
+  transition: border-color 0.12s ease;
 }
 button:hover:not(:disabled) { background: var(--hover-bg); }
 button.primary {
@@ -909,16 +908,45 @@ progress { width: 100%; height: 8px; accent-color: var(--theme); margin: 8px 0 1
 }
 
 /* Charte graphique stricte par drapeau national */
+body[data-page="course"] #courseView > .panel {
+  border-top: 3px solid var(--flag-accent, var(--theme));
+}
 body[data-page="course"][data-lang="pt"],
-body[data-page="character"][data-lang="pt"] { --flag-accent: #eab308; }
+body[data-page="character"][data-lang="pt"] {
+  --flag-accent: #eab308;
+  --done-border: #00843d;
+}
 body[data-page="course"][data-lang="es"],
-body[data-page="character"][data-lang="es"] { --flag-accent: #f1bf00; }
+body[data-page="character"][data-lang="es"] {
+  --flag-accent: #f1bf00;
+  --done-border: #aa151b;
+  --done-bg: color-mix(in srgb, #f1bf00 14%, var(--panel));
+  --home-scrim: rgba(254, 249, 235, 0.32);
+}
 body[data-page="course"][data-lang="en"],
-body[data-page="character"][data-lang="en"] { --flag-accent: #c8102e; }
+body[data-page="character"][data-lang="en"] {
+  --flag-accent: #c8102e;
+  --done-border: #012169;
+  --done-bg: color-mix(in srgb, #012169 8%, var(--panel));
+  --home-scrim: rgba(239, 244, 255, 0.34);
+}
 body[data-page="course"][data-lang="fr"],
-body[data-page="character"][data-lang="fr"] { --flag-accent: #ef4135; }
+body[data-page="character"][data-lang="fr"] {
+  --flag-accent: #ef4135;
+  --done-border: #0055a4;
+  --done-bg: color-mix(in srgb, #0055a4 8%, var(--panel));
+  --home-scrim: rgba(239, 245, 255, 0.34);
+}
 body[data-page="course"][data-lang="it"],
-body[data-page="character"][data-lang="it"] { --flag-accent: #cd212a; }
+body[data-page="character"][data-lang="it"] {
+  --flag-accent: #cd212a;
+  --done-border: #008c45;
+}
+html[data-theme="dark"] body[data-page="course"][data-lang="es"],
+html[data-theme="dark"] body[data-page="course"][data-lang="en"],
+html[data-theme="dark"] body[data-page="course"][data-lang="fr"] {
+  --home-scrim: rgba(11, 17, 32, 0.66);
+}
 
 /* Japon : exclusivement blanc et rouge pur (#cc0000), sans rose ni teinte intermédiaire */
 body[data-page="course"][data-lang="ja"],
