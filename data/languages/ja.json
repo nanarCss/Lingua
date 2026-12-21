@@ -4785,5 +4785,978 @@
       "Maneki-neko",
       "Origami"
     ]
-  }
+  },
+  "writingLessons": [
+    {
+      "id": "hira-vowels",
+      "script": "Hiragana",
+      "title": "Leçon 1 · Hiragana — Les 5 voyelles",
+      "subtitle": "あ い う え お",
+      "rule": "Les hiragana viennent de la calligraphie cursive. Trace toujours de haut en bas et de gauche à droite avec des courbes souples.",
+      "chars": [
+        {
+          "char": "あ",
+          "romaji": "a",
+          "strokes": 3,
+          "tip": "Barre horizontale, verticale légèrement courbe qui traverse, puis grande boucle fluide qui croise vers la gauche.",
+          "word": "あさ",
+          "wordRomaji": "asa",
+          "wordFr": "matin"
+        },
+        {
+          "char": "い",
+          "romaji": "i",
+          "strokes": 2,
+          "tip": "Trait gauche courbé terminé par un léger crochet remontant (hane), suivi d’un trait droit plus court.",
+          "word": "いぬ",
+          "wordRomaji": "inu",
+          "wordFr": "chien"
+        },
+        {
+          "char": "う",
+          "romaji": "u",
+          "strokes": 2,
+          "tip": "Petit trait incliné en haut, puis grande arche ample qui redescend vers le bas à gauche.",
+          "word": "うみ",
+          "wordRomaji": "umi",
+          "wordFr": "mer"
+        },
+        {
+          "char": "え",
+          "romaji": "e",
+          "strokes": 2,
+          "tip": "Petit trait supérieur, puis trait continu en Z arrondi qui descend et glisse vers la droite.",
+          "word": "えき",
+          "wordRomaji": "eki",
+          "wordFr": "gare"
+        },
+        {
+          "char": "お",
+          "romaji": "o",
+          "strokes": 3,
+          "tip": "Barre horizontale, verticale en boucle continue, et petit point séparé en haut à droite (piège avec あ !).",
+          "word": "おちゃ",
+          "wordRomaji": "ocha",
+          "wordFr": "thé"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Quel hiragana se prononce « a » (avec une croix en haut sans point séparé) ?",
+          "options": [
+            "あ",
+            "お",
+            "え",
+            "い"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Comment se lit いぬ ?",
+          "options": [
+            "umi",
+            "eki",
+            "inu",
+            "asa"
+          ],
+          "answer": 2
+        },
+        {
+          "prompt": "Combien de traits compte お ?",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "hira-ks",
+      "script": "Hiragana",
+      "title": "Leçon 2 · Hiragana — Lignes K & S",
+      "subtitle": "か き く け こ · さ し す せ そ",
+      "rule": "À la main, き et さ ont souvent le bas ouvert (un espace entre la tige et l’arc inférieur), contrairement à certaines polices imprimées.",
+      "chars": [
+        {
+          "char": "か",
+          "romaji": "ka",
+          "strokes": 3,
+          "tip": "Courbe avec crochet à gauche, trait traversant vers le bas, puis petit trait détaché à droite.",
+          "word": "かさ",
+          "wordRomaji": "kasa",
+          "wordFr": "parapluie"
+        },
+        {
+          "char": "き",
+          "romaji": "ki",
+          "strokes": 4,
+          "tip": "Deux barres parallèles montantes, tige oblique et arc en bas (ouvert à la main).",
+          "word": "きって",
+          "wordRomaji": "kitte",
+          "wordFr": "timbre"
+        },
+        {
+          "char": "く",
+          "romaji": "ku",
+          "strokes": 1,
+          "tip": "Un seul trait fluide formant un angle doux vers la gauche puis vers la droite.",
+          "word": "くに",
+          "wordRomaji": "kuni",
+          "wordFr": "pays"
+        },
+        {
+          "char": "け",
+          "romaji": "ke",
+          "strokes": 3,
+          "tip": "Verticale gauche avec léger crochet, puis barre horizontale droite et courbe descendante.",
+          "word": "けさ",
+          "wordRomaji": "kesa",
+          "wordFr": "ce matin"
+        },
+        {
+          "char": "こ",
+          "romaji": "ko",
+          "strokes": 2,
+          "tip": "Deux courbes horizontales parallèles : petite pointe sur celle du haut, arc doux en bas.",
+          "word": "こども",
+          "wordRomaji": "kodomo",
+          "wordFr": "enfant"
+        },
+        {
+          "char": "さ",
+          "romaji": "sa",
+          "strokes": 3,
+          "tip": "Une seule barre montante (contrairement à き), tige oblique et arc inférieur.",
+          "word": "さかな",
+          "wordRomaji": "sakana",
+          "wordFr": "poisson"
+        },
+        {
+          "char": "し",
+          "romaji": "shi",
+          "strokes": 1,
+          "tip": "Grand hameçon droit qui descend puis remonte souplement vers la droite.",
+          "word": "しろ",
+          "wordRomaji": "shiro",
+          "wordFr": "blanc"
+        },
+        {
+          "char": "す",
+          "romaji": "su",
+          "strokes": 2,
+          "tip": "Barre horizontale, verticale descendante qui forme une boucle centrale et file à gauche.",
+          "word": "すし",
+          "wordRomaji": "sushi",
+          "wordFr": "sushi"
+        },
+        {
+          "char": "せ",
+          "romaji": "se",
+          "strokes": 3,
+          "tip": "Barre horizontale, verticale droite avec crochet, puis grande courbe fermant le bas.",
+          "word": "せかい",
+          "wordRomaji": "sekai",
+          "wordFr": "monde"
+        },
+        {
+          "char": "そ",
+          "romaji": "so",
+          "strokes": 1,
+          "tip": "Un trait continu : Z serré en haut qui s’ouvre en grand arc de cercle vers le bas.",
+          "word": "そら",
+          "wordRomaji": "sora",
+          "wordFr": "ciel"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Lequel se prononce « shi » ?",
+          "options": [
+            "つ",
+            "し",
+            "そ",
+            "く"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Quelle différence distingue さ (sa) de き (ki) ?",
+          "options": [
+            "さ a une seule barre transversale",
+            "さ a trois barres",
+            "き n’a qu’un seul trait",
+            "Aucune"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Comment se lit すし ?",
+          "options": [
+            "sake",
+            "sora",
+            "sushi",
+            "sekai"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "hira-tnh",
+      "script": "Hiragana",
+      "title": "Leçon 3 · Hiragana — Lignes T, N & H",
+      "subtitle": "た ち つ て と · な に ぬ ね の · は ひ ふ へ ほ",
+      "rule": "Attention aux miroirs : ち (chi) tourne vers la droite, さ (sa) vers la gauche. Et は s’écrit ha mais se lit « wa » quand il marque le thème (私は).",
+      "chars": [
+        {
+          "char": "た",
+          "romaji": "ta",
+          "strokes": 4,
+          "tip": "Barre horizontale, grande oblique gauche, puis deux courbes superposées (comme こ) à droite.",
+          "word": "たべる",
+          "wordRomaji": "taberu",
+          "wordFr": "manger"
+        },
+        {
+          "char": "ち",
+          "romaji": "chi",
+          "strokes": 2,
+          "tip": "Barre horizontale, puis trait descendant qui forme une grande boucle vers la droite.",
+          "word": "ちず",
+          "wordRomaji": "chizu",
+          "wordFr": "carte"
+        },
+        {
+          "char": "つ",
+          "romaji": "tsu",
+          "strokes": 1,
+          "tip": "Un seul trait arrondi partant à droite et descendant vers la gauche.",
+          "word": "つき",
+          "wordRomaji": "tsuki",
+          "wordFr": "lune"
+        },
+        {
+          "char": "て",
+          "romaji": "te",
+          "strokes": 1,
+          "tip": "Ligne horizontale qui recule en C arrondi en un seul geste continu.",
+          "word": "てがみ",
+          "wordRomaji": "tegami",
+          "wordFr": "lettre"
+        },
+        {
+          "char": "と",
+          "romaji": "to",
+          "strokes": 2,
+          "tip": "Petit trait oblique descendant, puis grande courbe en C ouvert à droite.",
+          "word": "ともだち",
+          "wordRomaji": "tomodachi",
+          "wordFr": "ami"
+        },
+        {
+          "char": "な",
+          "romaji": "na",
+          "strokes": 4,
+          "tip": "Croix en haut à gauche, petit point à droite, puis tige verticale bouclée en bas.",
+          "word": "なまえ",
+          "wordRomaji": "namae",
+          "wordFr": "prénom"
+        },
+        {
+          "char": "に",
+          "romaji": "ni",
+          "strokes": 3,
+          "tip": "Verticale gauche avec léger crochet, suivie de deux petites barres (comme こ) à droite.",
+          "word": "にほん",
+          "wordRomaji": "nihon",
+          "wordFr": "Japon"
+        },
+        {
+          "char": "ぬ",
+          "romaji": "nu",
+          "strokes": 2,
+          "tip": "Courbe descendante puis grand trait croisé se terminant par une boucle fermée.",
+          "word": "いぬ",
+          "wordRomaji": "inu",
+          "wordFr": "chien"
+        },
+        {
+          "char": "ね",
+          "romaji": "ne",
+          "strokes": 2,
+          "tip": "Verticale bien droite d’abord, puis zigzag et boucle en bas à droite.",
+          "word": "ねこ",
+          "wordRomaji": "neko",
+          "wordFr": "chat"
+        },
+        {
+          "char": "の",
+          "romaji": "no",
+          "strokes": 1,
+          "tip": "Spirale élégante d’un seul trait partant du centre vers la gauche puis l’arc extérieur.",
+          "word": "のみもの",
+          "wordRomaji": "nomimono",
+          "wordFr": "boisson"
+        },
+        {
+          "char": "は",
+          "romaji": "ha (particule wa)",
+          "strokes": 3,
+          "tip": "Verticale gauche, barre horizontale, puis tige droite terminée par une boucle basse.",
+          "word": "はな",
+          "wordRomaji": "hana",
+          "wordFr": "fleur"
+        },
+        {
+          "char": "ひ",
+          "romaji": "hi",
+          "strokes": 1,
+          "tip": "Un seul geste : montée légère, grand U profond, puis redescente à droite.",
+          "word": "ひと",
+          "wordRomaji": "hito",
+          "wordFr": "personne"
+        },
+        {
+          "char": "ふ",
+          "romaji": "fu",
+          "strokes": 4,
+          "tip": "Point en haut, courbe centrale avec crochet, puis un point à gauche et un point à droite.",
+          "word": "ふゆ",
+          "wordRomaji": "fuyu",
+          "wordFr": "hiver"
+        },
+        {
+          "char": "へ",
+          "romaji": "he (particule e)",
+          "strokes": 1,
+          "tip": "Chevron simple : montée courte à gauche, longue descente douce à droite.",
+          "word": "へや",
+          "wordRomaji": "heya",
+          "wordFr": "chambre"
+        },
+        {
+          "char": "ほ",
+          "romaji": "ho",
+          "strokes": 4,
+          "tip": "Comme は mais avec 2 barres horizontales à droite (attention : le haut ne dépasse pas !).",
+          "word": "ほん",
+          "wordRomaji": "hon",
+          "wordFr": "livre"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Comment distinguer ほ (ho) de は (ha) ?",
+          "options": [
+            "ほ a deux barres horizontales à droite",
+            "は a deux points",
+            "ほ s’écrit en un trait",
+            "Aucune différence"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Dans 私は学生です, comment se lit は ?",
+          "options": [
+            "ha",
+            "wa",
+            "ho",
+            "he"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Quel mot signifie « chat » ?",
+          "options": [
+            "いぬ",
+            "ねこ",
+            "はな",
+            "ほん"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "hira-myrwn",
+      "script": "Hiragana",
+      "title": "Leçon 4 · Hiragana — Lignes M, Y, R, W & N",
+      "subtitle": "ま み む め も · や ゆ よ · ら り る れ ろ · わ を ん",
+      "rule": "Compare bien les paires proches : め (sans boucle finale) vs ぬ (avec boucle), れ (remonte à droite) vs わ (s’arrondit à droite) vs ね (fait une boucle), et る vs ろ.",
+      "chars": [
+        {
+          "char": "ま",
+          "romaji": "ma",
+          "strokes": 3,
+          "tip": "Deux barres horizontales (celle du haut plus longue), puis tige verticale qui boucle à droite.",
+          "word": "まち",
+          "wordRomaji": "machi",
+          "wordFr": "ville"
+        },
+        {
+          "char": "み",
+          "romaji": "mi",
+          "strokes": 2,
+          "tip": "Horizontal + descente + boucle horizontale vers la gauche, puis petit trait coupant à droite.",
+          "word": "みず",
+          "wordRomaji": "mizu",
+          "wordFr": "eau"
+        },
+        {
+          "char": "む",
+          "romaji": "mu",
+          "strokes": 3,
+          "tip": "Barre horizontale, boucle centrale filant vers la droite avec crochet, et point en haut à droite.",
+          "word": "むし",
+          "wordRomaji": "mushi",
+          "wordFr": "insecte"
+        },
+        {
+          "char": "め",
+          "romaji": "me",
+          "strokes": 2,
+          "tip": "Comme ぬ mais le grand arc final s’arrête simplement sans faire de petite boucle.",
+          "word": "めがね",
+          "wordRomaji": "megane",
+          "wordFr": "lunettes"
+        },
+        {
+          "char": "も",
+          "romaji": "mo",
+          "strokes": 3,
+          "tip": "Grand J vertical en premier (important !), puis deux barres horizontales qui le traversent.",
+          "word": "もり",
+          "wordRomaji": "mori",
+          "wordFr": "forêt"
+        },
+        {
+          "char": "や",
+          "romaji": "ya",
+          "strokes": 3,
+          "tip": "Grande courbe arrondie, petit trait au-dessus, puis longue tige oblique vers le bas.",
+          "word": "やま",
+          "wordRomaji": "yama",
+          "wordFr": "montagne"
+        },
+        {
+          "char": "ゆ",
+          "romaji": "yu",
+          "strokes": 2,
+          "tip": "Descente à gauche suivie d’une ample boucle ovale, puis barre verticale qui traverse.",
+          "word": "ゆき",
+          "wordRomaji": "yuki",
+          "wordFr": "neige"
+        },
+        {
+          "char": "よ",
+          "romaji": "yo",
+          "strokes": 2,
+          "tip": "Petit trait horizontal vers la droite d’abord, puis verticale + boucle en bas.",
+          "word": "よる",
+          "wordRomaji": "yoru",
+          "wordFr": "nuit"
+        },
+        {
+          "char": "ら",
+          "romaji": "ra",
+          "strokes": 2,
+          "tip": "Petit trait supérieur incliné, puis descente droite suivie d’un bel arc arrondi.",
+          "word": "さくら",
+          "wordRomaji": "sakura",
+          "wordFr": "cerisier"
+        },
+        {
+          "char": "り",
+          "romaji": "ri",
+          "strokes": 2,
+          "tip": "Verticale gauche avec crochet, puis verticale droite plus longue qui courbe vers le bas gauche.",
+          "word": "りょうり",
+          "wordRomaji": "ryōri",
+          "wordFr": "cuisine"
+        },
+        {
+          "char": "る",
+          "romaji": "ru",
+          "strokes": 1,
+          "tip": "Un seul trait : petit zigzag en haut, grand arc et petite boucle fermée à la fin.",
+          "word": "くるま",
+          "wordRomaji": "kuruma",
+          "wordFr": "voiture"
+        },
+        {
+          "char": "れ",
+          "romaji": "re",
+          "strokes": 2,
+          "tip": "Verticale, puis zigzag qui remonte et s’élance vers l’extérieur en bas à droite.",
+          "word": "れきし",
+          "wordRomaji": "rekishi",
+          "wordFr": "histoire"
+        },
+        {
+          "char": "ろ",
+          "romaji": "ro",
+          "strokes": 1,
+          "tip": "Exactement comme る mais sans la boucle finale.",
+          "word": "ろく",
+          "wordRomaji": "roku",
+          "wordFr": "six"
+        },
+        {
+          "char": "わ",
+          "romaji": "wa",
+          "strokes": 2,
+          "tip": "Verticale, puis zigzag qui s’arrondit largement en demi-cercle vers le bas.",
+          "word": "わたし",
+          "wordRomaji": "watashi",
+          "wordFr": "je / moi"
+        },
+        {
+          "char": "を",
+          "romaji": "o (particule)",
+          "strokes": 3,
+          "tip": "Sert uniquement de particule d’objet : horizontale, crochet gauche, puis C arrondi en bas.",
+          "word": "みずを",
+          "wordRomaji": "mizu o",
+          "wordFr": "l’eau (COD)"
+        },
+        {
+          "char": "ん",
+          "romaji": "n",
+          "strokes": 1,
+          "tip": "Un seul trait : descente oblique, remontée centrale en bosse puis relâchement à droite.",
+          "word": "にほん",
+          "wordRomaji": "nihon",
+          "wordFr": "Japon"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Lequel possède une petite boucle en bas à droite ?",
+          "options": [
+            "め",
+            "ろ",
+            "る",
+            "れ"
+          ],
+          "answer": 2
+        },
+        {
+          "prompt": "Par quel trait commence-t-on も (mo) ?",
+          "options": [
+            "Le grand trait vertical courbé",
+            "La barre du haut",
+            "La barre du bas",
+            "Un point"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "À quoi sert principalement を ?",
+          "options": [
+            "Écrire tous les sons « o »",
+            "Marquer la particule d’objet direct",
+            "Terminer les mots",
+            "Doubler une consonne"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "hira-combos",
+      "script": "Hiragana",
+      "title": "Leçon 5 · Accents (゛ ゜), sons contractés & petit っ",
+      "subtitle": "が ぱ きゃ しゅ ちょ っ",
+      "rule": "Les deux petits traits (dakuten ゛) voisent k→g, s→z, t→d, h→b. Le rond (handakuten ゜) transforme h→p. Les petits ゃ ゅ ょ fusionnent avec la colonne -i, et le petit っ double la consonne suivante.",
+      "chars": [
+        {
+          "char": "が",
+          "romaji": "ga",
+          "strokes": 5,
+          "tip": "Trace か (3 traits) puis ajoute les deux petits traits dakuten en haut à droite.",
+          "word": "がくせい",
+          "wordRomaji": "gakusei",
+          "wordFr": "étudiant"
+        },
+        {
+          "char": "ぱ",
+          "romaji": "pa",
+          "strokes": 4,
+          "tip": "Trace は (3 traits) puis ajoute le petit cercle handakuten en haut à droite.",
+          "word": "いっぱい",
+          "wordRomaji": "ippai",
+          "wordFr": "plein / un verre"
+        },
+        {
+          "char": "だ",
+          "romaji": "da",
+          "strokes": 6,
+          "tip": "Trace た (4 traits) puis ajoute les deux petits traits dakuten en haut à droite.",
+          "word": "ともだち",
+          "wordRomaji": "tomodachi",
+          "wordFr": "ami"
+        },
+        {
+          "char": "じゃ",
+          "romaji": "ja",
+          "strokes": 6,
+          "tip": "し + dakuten (じ) suivi d’un や réduit à demi-hauteur en bas à droite.",
+          "word": "じゃあね",
+          "wordRomaji": "jā ne",
+          "wordFr": "à plus !"
+        },
+        {
+          "char": "きゃ",
+          "romaji": "kya",
+          "strokes": 7,
+          "tip": "き en taille normale, suivi d’un petit ゃ aligné dans le quart inférieur.",
+          "word": "おきゃく",
+          "wordRomaji": "okyaku",
+          "wordFr": "client / invité"
+        },
+        {
+          "char": "しゅ",
+          "romaji": "shu",
+          "strokes": 3,
+          "tip": "し en taille normale + petit ゅ (ne se lit pas « shi-yu », mais bien « shu » en une syllabe).",
+          "word": "しゅみ",
+          "wordRomaji": "shumi",
+          "wordFr": "passe-temps"
+        },
+        {
+          "char": "ちょ",
+          "romaji": "cho",
+          "strokes": 4,
+          "tip": "ち + petit ょ en bas à droite (une seule syllabe « cho »).",
+          "word": "ちょっと",
+          "wordRomaji": "chotto",
+          "wordFr": "un instant"
+        },
+        {
+          "char": "っ",
+          "romaji": "(pause · double consonne)",
+          "strokes": 1,
+          "tip": "Écris つ en petit (demi-taille) : marque une courte pause avant la consonne suivante (ex. きって ki-t-te).",
+          "word": "きっぷ",
+          "wordRomaji": "kippu",
+          "wordFr": "billet / ticket"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Que produit le petit rond ゜ sur は (は → ぱ) ?",
+          "options": [
+            "pa",
+            "ba",
+            "ga",
+            "wa"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Comment se lit ちょっと ?",
+          "options": [
+            "chiyoto",
+            "chotto",
+            "shotto",
+            "jotto"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Que fait le petit っ dans きっぷ ?",
+          "options": [
+            "Allonge le i",
+            "Double le p (kippu)",
+            "Ajoute un n final",
+            "Est silencieux"
+          ],
+          "answer": 1
+        }
+      ]
+    },
+    {
+      "id": "kata-core",
+      "script": "Katakana",
+      "title": "Leçon 6 · Katakana — Traits anguleux & pièges célèbres",
+      "subtitle": "ア イ ウ エ オ · カ キ ク ケ コ · シ ツ ソ ン ー",
+      "rule": "Les katakana servent aux mots étrangers, prénoms non japonais et onomatopées. Retiens le sens des traits : シ et ン ont des amorces horizontales et un grand trait qui REMONTE ; ツ et ソ ont des amorces verticales et un grand trait qui DESCEND.",
+      "chars": [
+        {
+          "char": "ア",
+          "romaji": "a",
+          "strokes": 2,
+          "tip": "Barre horizontale avec angle sec vers le bas gauche, puis verticale légèrement courbe.",
+          "word": "アイス",
+          "wordRomaji": "aisu",
+          "wordFr": "glace"
+        },
+        {
+          "char": "イ",
+          "romaji": "i",
+          "strokes": 2,
+          "tip": "Grand trait oblique descendant vers la gauche, puis verticale bien droite partant du milieu.",
+          "word": "イタリア",
+          "wordRomaji": "itaria",
+          "wordFr": "Italie"
+        },
+        {
+          "char": "ウ",
+          "romaji": "u",
+          "strokes": 3,
+          "tip": "Petit trait vertical en haut, barre verticale gauche, puis toit horizontal + grande oblique.",
+          "word": "ウェブ",
+          "wordRomaji": "webu",
+          "wordFr": "web"
+        },
+        {
+          "char": "エ",
+          "romaji": "e",
+          "strokes": 3,
+          "tip": "Barre du haut, tige verticale centrale, et barre du bas plus large.",
+          "word": "エアコン",
+          "wordRomaji": "eakon",
+          "wordFr": "climatisation"
+        },
+        {
+          "char": "オ",
+          "romaji": "o",
+          "strokes": 3,
+          "tip": "Barre horizontale, verticale avec crochet vers la gauche, puis diagonale partant du croisement.",
+          "word": "オレンジ",
+          "wordRomaji": "orenji",
+          "wordFr": "orange"
+        },
+        {
+          "char": "カ",
+          "romaji": "ka",
+          "strokes": 2,
+          "tip": "Comme le hiragana か mais très anguleux et sans le petit trait à droite.",
+          "word": "カメラ",
+          "wordRomaji": "kamera",
+          "wordFr": "appareil photo"
+        },
+        {
+          "char": "ケ",
+          "romaji": "ke",
+          "strokes": 3,
+          "tip": "Oblique gauche, longue horizontale vers la droite, puis courbe descendant depuis le milieu.",
+          "word": "ケン",
+          "wordRomaji": "ken",
+          "wordFr": "Ken (prénom)"
+        },
+        {
+          "char": "コ",
+          "romaji": "ko",
+          "strokes": 2,
+          "tip": "Horizontale + verticale droite en un trait, puis barre du bas qui referme.",
+          "word": "コーヒー",
+          "wordRomaji": "kōhī",
+          "wordFr": "café"
+        },
+        {
+          "char": "シ",
+          "romaji": "shi",
+          "strokes": 3,
+          "tip": "2 points quasi horizontaux empilés à gauche, puis trait qui REMONTE de bas en haut.",
+          "word": "シャツ",
+          "wordRomaji": "shatsu",
+          "wordFr": "chemise"
+        },
+        {
+          "char": "ツ",
+          "romaji": "tsu",
+          "strokes": 3,
+          "tip": "2 traits presque verticaux côte à côte en haut, puis grand trait qui DESCEND (opposé à シ).",
+          "word": "ツアー",
+          "wordRomaji": "tsuā",
+          "wordFr": "circuit / tour"
+        },
+        {
+          "char": "ソ",
+          "romaji": "so",
+          "strokes": 2,
+          "tip": "1 trait presque vertical en haut à gauche, puis trait qui DESCEND d’en haut à droite.",
+          "word": "ソフト",
+          "wordRomaji": "sofuto",
+          "wordFr": "logiciel / doux"
+        },
+        {
+          "char": "ン",
+          "romaji": "n",
+          "strokes": 2,
+          "tip": "1 trait presque horizontal en haut à gauche, puis trait qui REMONTE du bas vers le haut à droite.",
+          "word": "パン",
+          "wordRomaji": "pan",
+          "wordFr": "pain"
+        },
+        {
+          "char": "ー",
+          "romaji": "(voyelle longue)",
+          "strokes": 1,
+          "tip": "Trait horizontal (ou vertical si écriture verticale) qui double la durée de la voyelle précédente.",
+          "word": "コーヒー",
+          "wordRomaji": "kōhī",
+          "wordFr": "café"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Lequel a deux petits traits horizontaux empilés et un trait qui REMONTE ?",
+          "options": [
+            "ツ (tsu)",
+            "シ (shi)",
+            "ソ (so)",
+            "コ (ko)"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Comment s’écrit « Ken » (prénom vu au module 1) ?",
+          "options": [
+            "カン",
+            "ケン",
+            "ケソ",
+            "コン"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "À quoi sert ー dans コーヒー ?",
+          "options": [
+            "Allonger la voyelle",
+            "Couper le mot",
+            "Doubler la consonne",
+            "Prononcer r"
+          ],
+          "answer": 0
+        }
+      ]
+    },
+    {
+      "id": "kanji-a1",
+      "script": "Kanji",
+      "title": "Leçon 7 · Premiers Kanji essentiels (A1)",
+      "subtitle": "一 二 三 日 月 人 本 学 生",
+      "rule": "Chaque kanji occupe un carré imaginaire équilibré. Respecte strictement l’ordre : haut→bas, gauche→droite, extérieur→intérieur avant de refermer la boîte (comme 日).",
+      "chars": [
+        {
+          "char": "一",
+          "romaji": "ichi / hito(tsu) · un",
+          "strokes": 1,
+          "tip": "Un seul trait horizontal ferme, très légèrement montant vers la droite.",
+          "word": "一つ",
+          "wordRomaji": "hitotsu",
+          "wordFr": "un (objet)"
+        },
+        {
+          "char": "二",
+          "romaji": "ni / futa(tsu) · deux",
+          "strokes": 2,
+          "tip": "Trait court en haut, trait plus long en bas.",
+          "word": "二月",
+          "wordRomaji": "nigatsu",
+          "wordFr": "février"
+        },
+        {
+          "char": "三",
+          "romaji": "san / mit(tsu) · trois",
+          "strokes": 3,
+          "tip": "Moyen en haut, court au centre, long à la base.",
+          "word": "三日",
+          "wordRomaji": "mikka",
+          "wordFr": "3 jours / le 3"
+        },
+        {
+          "char": "日",
+          "romaji": "nichi / hi · soleil, jour",
+          "strokes": 4,
+          "tip": "Verticale gauche, angle haut-droit, barre du milieu, puis fermeture en bas.",
+          "word": "日本",
+          "wordRomaji": "nihon",
+          "wordFr": "Japon"
+        },
+        {
+          "char": "月",
+          "romaji": "getsu / tsuki · lune, mois",
+          "strokes": 4,
+          "tip": "Courbe gauche, angle haut-droit avec crochet en bas, puis deux barres horizontales internes.",
+          "word": "月曜日",
+          "wordRomaji": "getsuyōbi",
+          "wordFr": "lundi"
+        },
+        {
+          "char": "人",
+          "romaji": "jin / hito · personne",
+          "strokes": 2,
+          "tip": "Grande courbe à gauche, puis trait d’appui oblique vers la droite qui part à mi-hauteur.",
+          "word": "日本人",
+          "wordRomaji": "nihonjin",
+          "wordFr": "Japonais(e)"
+        },
+        {
+          "char": "本",
+          "romaji": "hon / moto · livre, origine",
+          "strokes": 5,
+          "tip": "Trace 木 (horizontale, verticale, deux obliques) puis ajoute le petit trait en bas.",
+          "word": "日本語",
+          "wordRomaji": "nihongo",
+          "wordFr": "langue japonaise"
+        },
+        {
+          "char": "学",
+          "romaji": "gaku / mana(bu) · étude",
+          "strokes": 8,
+          "tip": "Trois petits traits en haut, toit 冖, puis 子 (tête courbée + crochet + barre horizontale).",
+          "word": "学生",
+          "wordRomaji": "gakusei",
+          "wordFr": "étudiant"
+        },
+        {
+          "char": "生",
+          "romaji": "sei / i(kiru) · vie, naissance",
+          "strokes": 5,
+          "tip": "Petit oblique gauche, barre du haut, tige verticale centrale, barre du milieu, longue base.",
+          "word": "先生",
+          "wordRomaji": "sensei",
+          "wordFr": "professeur"
+        }
+      ],
+      "quiz": [
+        {
+          "prompt": "Que signifie 日本 ?",
+          "options": [
+            "Étudiant",
+            "Japon",
+            "Lundi",
+            "Professeur"
+          ],
+          "answer": 1
+        },
+        {
+          "prompt": "Comment referme-t-on le kanji 日 (soleil / jour) ?",
+          "options": [
+            "En dernier, après la barre du milieu",
+            "En premier",
+            "Il reste ouvert en bas",
+            "D’un cercle"
+          ],
+          "answer": 0
+        },
+        {
+          "prompt": "Quel mot du module 1 s’écrit 学生 ?",
+          "options": [
+            "sensei",
+            "nihonjin",
+            "gakusei",
+            "watashi"
+          ],
+          "answer": 2
+        }
+      ]
+    }
+  ]
 }

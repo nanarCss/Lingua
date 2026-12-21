@@ -1,5 +1,10 @@
 import { speak, createVoiceSelector, attachOralControls } from '../core/audio.js';
 import {
+  getWritingSummary,
+  renderWritingHome,
+  renderWritingLesson,
+} from './writing.js';
+import {
   gradeAnswer,
   isEquivalent,
   buildGapPrompt,
@@ -18,10 +23,11 @@ export class CourseJourney {
     this.onToast = onToast;
 
     this.pack = null;
-    this.screen = 'home'; // 'home' | 'level' | 'module'
+    this.screen = 'home'; // 'home' | 'level' | 'module' | 'writing'
     this.levelIdx = 0;
     this.moduleId = 1;
     this.tabIdx = -1;
+    this.writingLessonIdx = -1;
   }
 
   setPack(pack) {
@@ -30,6 +36,7 @@ export class CourseJourney {
     this.levelIdx = 0;
     this.moduleId = 1;
     this.tabIdx = -1;
+    this.writingLessonIdx = -1;
   }
 
   langProgress() {
@@ -116,6 +123,13 @@ export class CourseJourney {
     }
     this.onboardHost.classList.add('hidden');
 
+    if (this.screen === 'writing') {
+      if (!this.pack.writingLessons?.length) this.screen = 'home';
+      else {
+        this.renderWriting();
+        return;
+      }
+    }
     if (this.screen === 'module') {
       if (!this.canAccess(this.moduleId)) this.screen = 'home';
       else {
@@ -267,6 +281,23 @@ export class CourseJourney {
     prog.max = total;
     prog.value = done;
 
+    if (pack.writingLessons?.length) {
+      const wSum = getWritingSummary(pack, this.langProgress());
+      const wBox = this.el(h, 'section', '');
+      wBox.className = 'card-box writing-banner-card';
+      this.el(wBox, 'h3', '✍ Atelier d’écriture · かな・漢字');
+      this.el(
+        wBox,
+        'p',
+        `Hiragana, katakana et premiers kanji avec grille de tracé interactive et audio (${wSum.doneLessons}/${wSum.totalLessons} leçons · ${wSum.practicedChars}/${wSum.totalChars} tracés).`
+      );
+      this.btn(wBox, 'Ouvrir l’atelier d’écriture', () => {
+        this.writingLessonIdx = -1;
+        this.screen = 'writing';
+        this.render();
+      }, true);
+    }
+
     const stack = this.el(h, 'div', '');
     stack.className = 'stack';
     let startId = 1;
@@ -299,6 +330,48 @@ export class CourseJourney {
         });
       }
     }
+  }
+
+  renderWriting() {
+    const pack = this.pack;
+    const lp = this.langProgress();
+    if (this.writingLessonIdx < 0) {
+      renderWritingHome({
+        host: this.courseHost,
+        pack,
+        langProgress: lp,
+        onBack: () => {
+          this.screen = 'home';
+          this.render();
+        },
+        onOpenLesson: (idx) => {
+          this.writingLessonIdx = idx;
+          this.render();
+        },
+      });
+      return;
+    }
+
+    renderWritingLesson({
+      host: this.courseHost,
+      pack,
+      lessonIdx: this.writingLessonIdx,
+      voiceUri: this.state.voices[pack.locale],
+      langProgress: lp,
+      onProgressChange: () => this.onProgressChange(),
+      onToast: this.onToast,
+      onAwardXp: (pts) => {
+        this.state.xp = (this.state.xp || 0) + pts;
+      },
+      onBackToList: () => {
+        this.writingLessonIdx = -1;
+        this.render();
+      },
+      onNextLesson: (nextIdx) => {
+        this.writingLessonIdx = nextIdx;
+        this.render();
+      },
+    });
   }
 
   renderLevel() {
@@ -438,6 +511,16 @@ export class CourseJourney {
     const s2 = mod.sentences[2] || mod.sentences[0];
 
     if (this.tabIdx === 0) {
+      if (mod.id === 1 && pack.writingLessons?.length) {
+        const wHint = this.el(h, 'div', '');
+        wHint.className = 'card-box controls';
+        this.el(wHint, 'span', 'Nouveau en japonais ? Entraîne-toi d’abord aux hiragana, katakana et kanji.');
+        this.btn(wHint, '✍ Atelier d’écriture', () => {
+          this.writingLessonIdx = 0;
+          this.screen = 'writing';
+          this.render();
+        });
+      }
       this.renderGrammarBox(h, mod);
       const voiceSel = createVoiceSelector(pack.locale, this.state.voices[pack.locale], (uri) => {
         this.state.voices[pack.locale] = uri;

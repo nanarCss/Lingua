@@ -670,3 +670,159 @@ progress { width: 100%; height: 8px; accent-color: var(--theme); margin: 8px 0 1
 @media (max-width: 350px) {
   .lang-grid { grid-template-columns: 1fr; }
 }
+
+/* Atelier d'ecriture japonais */
+.writing-banner-card {
+  margin-bottom: 16px;
+  border-color: color-mix(in srgb, var(--theme) 32%, var(--border));
+}
+.writing-banner-card h3 { margin-top: 0; }
+
+.writing-lesson-card {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px;
+  background: var(--card-box-bg);
+}
+.writing-lesson-card.done {
+  background: var(--done-bg);
+  border-color: var(--done-border);
+}
+.writing-lesson-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.writing-lesson-top .badge { margin-left: 0; }
+.writing-kana-preview {
+  color: var(--muted);
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+.writing-chars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+.writing-char-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  padding: 10px 6px;
+  min-height: 68px;
+  background: var(--card-box-bg);
+}
+.writing-char-tile strong {
+  font-size: 24px;
+  line-height: 1.1;
+}
+.writing-char-tile small {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.writing-char-tile.done {
+  background: var(--done-bg);
+  border-color: var(--done-border);
+}
+.writing-char-tile.active {
+  border-color: var(--theme);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme) 25%, transparent);
+}
+.writing-char-tick {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--done-border);
+}
+
+.writing-studio {
+  display: grid;
+  grid-template-columns: minmax(240px, 310px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.writing-pad-col {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+.writing-pad-wrap {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  justify-items: center;
+}
+.writing-pad {
+  display: block;
+  background: var(--panel);
+  border: 2px solid var(--border-strong);
+  border-radius: 12px;
+  touch-action: none;
+  cursor: crosshair;
+  box-shadow: var(--shadow-sm);
+}
+.writing-pad-tools {
+  justify-content: center;
+}
+
+.writing-info-col {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.writing-hero-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.writing-specimen {
+  width: 80px;
+  height: 80px;
+  display: grid;
+  place-items: center;
+  font-size: 48px;
+  font-weight: 600;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  flex-shrink: 0;
+}
+.writing-specimen-meta {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+.writing-specimen-meta strong { font-size: 20px; }
+.writing-specimen-meta .badge { margin-left: 0; }
+
+.writing-example-box {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+.writing-example-box p { margin: 0; font-weight: 600; }
+
+.writing-quiz-item {
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+.writing-quiz-item:first-of-type { border-top: 0; }
+
+@media (max-width: 760px) {
+  .writing-studio {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
