@@ -1181,7 +1181,7 @@ async fn synthesize_tts(
     let wav_res = tokio::fs::read(&out_path).await;
     let _ = tokio::fs::remove_file(&out_path).await;
 
-    let Ok(wav_bytes) = wav_res.filter(|b| output.status.success() && !b.is_empty()) else {
+    let Some(wav_bytes) = wav_res.ok().filter(|b| output.status.success() && !b.is_empty()) else {
         return api_error(StatusCode::INTERNAL_SERVER_ERROR, "Échec de génération audio.");
     };
 
